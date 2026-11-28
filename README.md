@@ -1,9 +1,10 @@
 ## Tiadiff's Featured Project
 
 ### [VIctory-NVIDIA-LowStutter](https://github.com/tiadiff/VIctory-NVIDIA-LowStutter)
-[![Release](https://img.shields.io/github/v/release/tiadiff/VIctory-NVIDIA-LowStutter?label=release)](https://github.com/tiadiff/VIctory-NVIDIA-LowStutter/releases/latest)
-[![Stars](https://img.shields.io/github/stars/tiadiff/VIctory-NVIDIA-LowStutter?style=flat)](https://github.com/tiadiff/VIctory-NVIDIA-LowStutter/stargazers)
+[![Stars](https://img.shields.io/github/stars/tiadiff/VIctory-NVIDIA-LowStutter?style=flat)](https://github.com/tiadiff/VIctory-NVIDIA-LowStutter/stargazers) 
 [![Fork CI](https://github.com/tiadiff/VIctory-NVIDIA-LowStutter/actions/workflows/fork-ci.yml/badge.svg)](https://github.com/tiadiff/VIctory-NVIDIA-LowStutter/actions/workflows/fork-ci.yml)
+<br>
+[![Release](https://img.shields.io/github/v/release/tiadiff/VIctory-NVIDIA-LowStutter?label=release)](https://github.com/tiadiff/VIctory-NVIDIA-LowStutter/releases/latest)
 
 Low-stutter, FPS-focused fork of `VIctory-NVIDIA` (open-source Xbox Series / Scarlett D3D12 compatibility layer & GFX10-to-DXIL shader recompiler) tuned for NVIDIA RTX 20/30/40/50 GPUs:
 - Packed `u64` bitset dynamic descriptor allocator (`32 KiB` L1-resident)
