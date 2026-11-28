@@ -1,4 +1,4 @@
-# Hi, I'm Mattia (`tiadiff`)
+# Hi, I'm tiadiff
 
 I build performance-focused tooling, emulators, GPU/audio software, and low-level optimizations across Rust, C/C++, Python, and Windows/macOS.
 
