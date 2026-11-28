@@ -1,8 +1,4 @@
-# Hi, I'm tiadiff
-
-I build performance-focused tooling, emulators, GPU/audio software, and low-level optimizations across Rust, C/C++, Python, and Windows/macOS.
-
-## Featured Project
+## Tiadiff's Featured Project
 
 ### [VIctory-NVIDIA-LowStutter](https://github.com/tiadiff/VIctory-NVIDIA-LowStutter)
 [![Release](https://img.shields.io/github/v/release/tiadiff/VIctory-NVIDIA-LowStutter?label=release)](https://github.com/tiadiff/VIctory-NVIDIA-LowStutter/releases/latest)
