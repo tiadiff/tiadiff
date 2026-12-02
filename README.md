@@ -2,7 +2,6 @@
 
 ### [VIctory-NVIDIA-LowStutter](https://github.com/tiadiff/VIctory-NVIDIA-LowStutter)
 [![Stars](https://img.shields.io/github/stars/tiadiff/VIctory-NVIDIA-LowStutter?style=flat)](https://github.com/tiadiff/VIctory-NVIDIA-LowStutter/stargazers) 
-[![Fork CI](https://github.com/tiadiff/VIctory-NVIDIA-LowStutter/actions/workflows/fork-ci.yml/badge.svg)](https://github.com/tiadiff/VIctory-NVIDIA-LowStutter/actions/workflows/fork-ci.yml)
 <br>
 [![Release](https://img.shields.io/github/v/release/tiadiff/VIctory-NVIDIA-LowStutter?label=release)](https://github.com/tiadiff/VIctory-NVIDIA-LowStutter/releases/latest)
 
