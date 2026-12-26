@@ -288,8 +288,8 @@ def render_overview_svg(
     max_clones = max((r["total_clones"] for r in rows), default=1) or 1
     row_pitch = 31
     first_row_y = 274
-    footer_y = first_row_y + max(len(rows) - 1, 0) * row_pitch + 30
-    height = footer_y + 18
+    footer_y = first_row_y + max(len(rows) - 1, 0) * row_pitch + 32
+    height = footer_y + 20
 
     tiles = [
         (
@@ -394,7 +394,7 @@ def render_overview_svg(
     <style>
       .title {{ font: 700 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_primary']}; }}
       .subtitle {{ font: 500 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_secondary']}; }}
-      .footnote {{ font: 400 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_muted']}; }}
+      .footnote {{ font: 400 13.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_muted']}; }}
       .pill-text {{ font: 500 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: {t['text_muted']}; }}
       .scope-tag {{ font: 600 9.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_muted']}; letter-spacing: 0.6px; }}
       .tile-label {{ font: 600 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_secondary']}; }}
@@ -452,8 +452,8 @@ def render_views_svg(
     max_views = max((r["total_views"] for r in rows), default=1) or 1
     row_pitch = 30
     first_row_y = 74
-    footer_y = first_row_y + max(len(rows) - 1, 0) * row_pitch + 28
-    height = max(324, footer_y + 18)
+    footer_y = first_row_y + max(len(rows) - 1, 0) * row_pitch + 30
+    height = max(324, footer_y + 20)
 
     bar_chunks: list[str] = []
     for idx, repo in enumerate(rows):
@@ -496,7 +496,7 @@ def render_views_svg(
     <style>
       .title {{ font: 700 16.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_primary']}; }}
       .subtitle {{ font: 500 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_secondary']}; }}
-      .footnote {{ font: 400 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_muted']}; }}
+      .footnote {{ font: 400 13.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_muted']}; }}
       .scope-tag {{ font: 600 9.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_muted']}; letter-spacing: 0.6px; }}
       .tile-label {{ font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_secondary']}; }}
       .tile-sub {{ font: 400 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_muted']}; }}

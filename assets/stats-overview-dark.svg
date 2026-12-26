@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="601" viewBox="0 0 860 601" role="img" aria-label="Public Repository Activity">
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="605" viewBox="0 0 860 605" role="img" aria-label="Public Repository Activity">
   <defs>
     <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#58a6ff"/>
@@ -7,7 +7,7 @@
     <style>
       .title { font: 700 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f0f6fc; }
       .subtitle { font: 500 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #c9d1d9; }
-      .footnote { font: 400 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8b949e; }
+      .footnote { font: 400 13.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8b949e; }
       .pill-text { font: 500 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #8b949e; }
       .scope-tag { font: 600 9.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8b949e; letter-spacing: 0.6px; }
       .tile-label { font: 600 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #c9d1d9; }
@@ -23,7 +23,7 @@
       .col-zero { font: 400 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8b949e; opacity: 0.55; }
     </style>
   </defs>
-  <rect x="0.5" y="0.5" width="859" height="600" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="859" height="604" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
 
   <text x="28" y="34" class="title">Public Repository Activity</text>
   <text x="28" y="59" class="subtitle">Statistics refer to public repositories only, not private ones (32 private)</text>
@@ -147,5 +147,5 @@
   <text x="752" y="553" text-anchor="end" class="col-green">82</text>
   <text x="832" y="553" text-anchor="end" class="col-amber">3</text>
 
-  <text x="28" y="583" class="footnote">Total clones archived daily since 2026-12-12 vs rolling 14-day window · Downloads &amp; stars are all-time GitHub totals</text>
+  <text x="28" y="585" class="footnote">Total clones archived daily since 2026-12-12 vs rolling 14-day window · Downloads &amp; stars are all-time GitHub totals</text>
 </svg>

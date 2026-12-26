@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="390" viewBox="0 0 860 390" role="img" aria-label="Repository Page Views">
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="394" viewBox="0 0 860 394" role="img" aria-label="Repository Page Views">
   <defs>
     <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#8250df"/>
@@ -7,7 +7,7 @@
     <style>
       .title { font: 700 16.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
       .subtitle { font: 500 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #32383f; }
-      .footnote { font: 400 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #656d76; }
+      .footnote { font: 400 13.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #656d76; }
       .scope-tag { font: 600 9.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #656d76; letter-spacing: 0.6px; }
       .tile-label { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #32383f; }
       .tile-sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #656d76; }
@@ -20,7 +20,7 @@
       .col-muted { font: 500 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #656d76; font-variant-numeric: tabular-nums; }
     </style>
   </defs>
-  <rect x="0.5" y="0.5" width="859" height="389" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="859" height="393" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
 
   <text x="28" y="34" class="title">Repository Page Views</text>
   <text x="28" y="52" class="subtitle">Browser visits to public repo pages</text>
@@ -44,7 +44,7 @@
   <text x="44" y="324" class="tile-value">22</text>
   <text x="44" y="342" class="tile-sub">of 55 active public repos</text>
 
-  <line x1="288" y1="24" x2="288" y2="368" stroke="#e5e9ee" stroke-width="1"/>
+  <line x1="288" y1="24" x2="288" y2="372" stroke="#e5e9ee" stroke-width="1"/>
 
   <text x="312" y="34" class="section-kicker">MOST VISITED PUBLIC REPOSITORIES</text>
   <text x="758" y="34" text-anchor="end" class="col-head">TOTAL</text>
@@ -111,5 +111,5 @@
   <text x="758" y="344" text-anchor="end" class="col-primary">3</text>
   <text x="832" y="344" text-anchor="end" class="col-muted">3</text>
 
-  <text x="312" y="372" class="footnote">Cumulative views archived daily since 2026-12-12 vs rolling 14-day window</text>
+  <text x="312" y="374" class="footnote">Cumulative views archived daily since 2026-12-12 vs rolling 14-day window</text>
 </svg>

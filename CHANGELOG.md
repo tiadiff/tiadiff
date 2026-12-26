@@ -12,3 +12,4 @@
 - Added aligned cumulative total, 14-day, and all-time per-repository columns with scope tags to both SVG stat cards.
 - Excluded `VIctory-NVIDIA-LowStutter` from statistics tracking and expanded both SVG cards to show the top 10 repositories.
 - Updated top SVG card subtitle to clarify public-only scope with dynamic private repository count and enlarged card typography for readability.
+- Increased footnote font size to 13.5px across both SVG cards while preserving muted gray styling.
