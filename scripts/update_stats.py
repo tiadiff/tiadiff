@@ -19,9 +19,10 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 API_BASE = "https://api.github.com"
 API_VERSION = "2022-11-28"
@@ -275,11 +276,44 @@ def format_int(value: int) -> str:
     return f"{value:,}"
 
 
+def _last_sunday_utc(year: int, month: int) -> datetime:
+    """Return the last Sunday of the given month at 01:00 UTC (EU DST switch instant)."""
+    if month == 12:
+        next_month = datetime(year + 1, 1, 1, tzinfo=timezone.utc)
+    else:
+        next_month = datetime(year, month + 1, 1, tzinfo=timezone.utc)
+    last_day = next_month - timedelta(days=1)
+    days_back = (last_day.weekday() + 1) % 7  # Sunday -> 0, Monday -> 1, ...
+    switch_date = last_day - timedelta(days=days_back)
+    return datetime(switch_date.year, switch_date.month, switch_date.day, 1, 0, tzinfo=timezone.utc)
+
+
+def to_europe_rome(dt_utc: datetime) -> tuple[datetime, str]:
+    """Convert a UTC datetime to Europe/Rome (Amsterdam/Rome) time and return (local_dt, 'GMT+1'|'GMT+2')."""
+    utc = dt_utc.astimezone(timezone.utc)
+    try:
+        local_dt = utc.astimezone(ZoneInfo("Europe/Rome"))
+        offset = local_dt.utcoffset() or timedelta(hours=1)
+    except ZoneInfoNotFoundError:
+        dst_start = _last_sunday_utc(utc.year, 3)
+        dst_end = _last_sunday_utc(utc.year, 10)
+        offset = timedelta(hours=2) if dst_start <= utc < dst_end else timedelta(hours=1)
+        local_dt = utc.astimezone(timezone(offset))
+
+    offset_hours = int(offset.total_seconds() // 3600)
+    sign = "+" if offset_hours >= 0 else ""
+    return local_dt, f"GMT{sign}{offset_hours}"
+
+
 def format_timestamps(dt_utc: datetime) -> tuple[str, str]:
-    """Return (short_utc_for_svg, full_utc_and_italian_gmt_for_readme)."""
+    """Return (short_utc_for_svg, full_utc_and_italian_rome_time_for_readme)."""
     short_utc = dt_utc.strftime("%Y-%m-%d %H:%M UTC")
-    italian_gmt = f"{dt_utc.day} {ITALIAN_MONTHS[dt_utc.month]} {dt_utc.year} ore {dt_utc:%H:%M} GMT"
-    return short_utc, f"{short_utc} - {italian_gmt}"
+    rome_dt, gmt_label = to_europe_rome(dt_utc)
+    italian_local = (
+        f"{rome_dt.day} {ITALIAN_MONTHS[rome_dt.month]} {rome_dt.year} "
+        f"ore {rome_dt:%H:%M} {gmt_label}"
+    )
+    return short_utc, f"{short_utc} - {italian_local}"
 
 
 def parse_iso_utc(raw: str) -> datetime:
