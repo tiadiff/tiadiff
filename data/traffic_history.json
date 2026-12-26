@@ -5,14 +5,14 @@
     "tiadiff"
   ],
   "tracking_since": "2026-12-12",
-  "last_updated": "2026-12-26T16:20:30Z",
+  "last_updated": "2026-12-26T18:33:19Z",
   "summary": {
     "public_repos": 56,
     "total_clones": 1575,
     "clones_14d": 1575,
     "total_views": 303,
     "views_14d": 303,
-    "release_downloads": 1012,
+    "release_downloads": 1044,
     "stars": 18,
     "forks": 2
   },
@@ -1503,8 +1503,8 @@
       "archived": false,
       "stars": 0,
       "forks": 0,
-      "releases_count": 11,
-      "release_downloads": 57,
+      "releases_count": 12,
+      "release_downloads": 89,
       "last_14d": {
         "clones": 279,
         "views": 0

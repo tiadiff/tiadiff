@@ -29,7 +29,7 @@
   <text x="28" y="54" class="subtitle">56 active public repos · Clones archived since 2026-12-12 · Downloads, stars &amp; forks all-time</text>
 
   <rect x="616" y="18" width="216" height="26" rx="13" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-  <text x="724" y="35" text-anchor="middle" class="pill-text">Updated 2026-12-26 16:20 UTC</text>
+  <text x="724" y="35" text-anchor="middle" class="pill-text">Updated 2026-12-26 18:33 UTC</text>
 
   <line x1="28" y1="68" x2="832" y2="68" stroke="#e5e9ee" stroke-width="1"/>
 
@@ -43,7 +43,7 @@
   <rect x="248" y="98" width="24" height="3" rx="1.5" fill="#1a7f37"/>
   <text x="408" y="103" text-anchor="end" class="scope-tag">ALL-TIME</text>
   <text x="248" y="122" class="tile-label">Release Downloads</text>
-  <text x="248" y="154" class="tile-value" fill="#1a7f37">1,012</text>
+  <text x="248" y="154" class="tile-value" fill="#1a7f37">1,044</text>
   <text x="248" y="174" class="tile-sub">Published release binaries</text>
   <rect x="436" y="84" width="192" height="104" rx="10" fill="#f6f8fa" stroke="#d8dee4" stroke-width="1"/>
   <rect x="452" y="98" width="24" height="3" rx="1.5" fill="#9a6700"/>
@@ -80,7 +80,7 @@
   <rect x="264" y="289" width="116" height="9" rx="4.5" fill="url(#blueGrad)"/>
   <text x="584" y="298" text-anchor="end" class="col-primary">279</text>
   <text x="652" y="298" text-anchor="end" class="col-muted">279</text>
-  <text x="752" y="298" text-anchor="end" class="col-green">57</text>
+  <text x="752" y="298" text-anchor="end" class="col-green">89</text>
   <text x="832" y="298" text-anchor="end" class="col-zero">—</text>
   <line x1="28" y1="311" x2="832" y2="311" stroke="#e5e9ee" stroke-width="0.75"/>
   <text x="28" y="330" class="repo-name">cline-studio</text>
