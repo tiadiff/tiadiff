@@ -34,6 +34,22 @@ DEFAULT_EXCLUDE_REPOS = "tiadiff,VIctory-NVIDIA-LowStutter"
 MAX_RETRIES = 3
 REQUEST_TIMEOUT = 30
 
+ITALIAN_MONTHS = (
+    "",
+    "gennaio",
+    "febbraio",
+    "marzo",
+    "aprile",
+    "maggio",
+    "giugno",
+    "luglio",
+    "agosto",
+    "settembre",
+    "ottobre",
+    "novembre",
+    "dicembre",
+)
+
 THEMES: dict[str, dict[str, str]] = {
     "dark": {
         "card_bg": "#0d1117",
@@ -259,6 +275,24 @@ def format_int(value: int) -> str:
     return f"{value:,}"
 
 
+def format_timestamps(dt_utc: datetime) -> tuple[str, str]:
+    """Return (short_utc_for_svg, full_utc_and_italian_gmt_for_readme)."""
+    short_utc = dt_utc.strftime("%Y-%m-%d %H:%M UTC")
+    italian_gmt = f"{dt_utc.day} {ITALIAN_MONTHS[dt_utc.month]} {dt_utc.year} ore {dt_utc:%H:%M} GMT"
+    return short_utc, f"{short_utc} - {italian_gmt}"
+
+
+def parse_iso_utc(raw: str) -> datetime:
+    cleaned = raw.strip()
+    if cleaned.endswith("Z"):
+        cleaned = cleaned[:-1] + "+00:00"
+    try:
+        parsed = datetime.fromisoformat(cleaned)
+        return parsed.astimezone(timezone.utc) if parsed.tzinfo else parsed.replace(tzinfo=timezone.utc)
+    except ValueError:
+        return datetime.now(timezone.utc)
+
+
 def format_count(value: int, singular: str, plural: str) -> str:
     word = singular if value == 1 else plural
     return f"{format_int(value)} {word}"
@@ -395,7 +429,7 @@ def render_overview_svg(
       .title {{ font: 700 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_primary']}; }}
       .subtitle {{ font: 500 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_secondary']}; }}
       .footnote {{ font: 400 13.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_muted']}; }}
-      .pill-text {{ font: 500 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: {t['text_muted']}; }}
+      .pill-text {{ font: 500 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: {t['text_muted']}; }}
       .scope-tag {{ font: 600 9.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_muted']}; letter-spacing: 0.6px; }}
       .tile-label {{ font: 600 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_secondary']}; }}
       .tile-value {{ font: 700 26px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-variant-numeric: tabular-nums; }}
@@ -413,12 +447,12 @@ def render_overview_svg(
   <rect x="0.5" y="0.5" width="859" height="{height - 1}" rx="12" fill="{t['card_bg']}" stroke="{t['card_border']}" stroke-width="1"/>
 
   <text x="28" y="34" class="title">Public Repository Activity</text>
-  <text x="28" y="59" class="subtitle">{svg_escape(subtitle)}</text>
+  <text x="28" y="61" class="subtitle">{svg_escape(subtitle)}</text>
 
-  <rect x="608" y="16" width="224" height="26" rx="13" fill="{t['pill_bg']}" stroke="{t['pill_border']}" stroke-width="1"/>
-  <text x="720" y="33" text-anchor="middle" class="pill-text">{svg_escape('Updated ' + updated_at)}</text>
+  <rect x="574" y="14" width="258" height="30" rx="15" fill="{t['pill_bg']}" stroke="{t['pill_border']}" stroke-width="1"/>
+  <text x="703" y="34" text-anchor="middle" class="pill-text">{svg_escape('Updated ' + updated_at)}</text>
 
-  <line x1="28" y1="74" x2="832" y2="74" stroke="{t['divider']}" stroke-width="1"/>
+  <line x1="28" y1="76" x2="832" y2="76" stroke="{t['divider']}" stroke-width="1"/>
 
 {chr(10).join(tile_chunks)}
 
@@ -624,7 +658,8 @@ def build_ranked_lists(repos_data: dict[str, Any]) -> tuple[list[dict[str, Any]]
 def write_outputs(
     *,
     tracking_since: str,
-    updated_at_display: str,
+    updated_at_svg: str,
+    updated_at_readme: str,
     summary: dict[str, int],
     repos_data: dict[str, Any],
     history_payload: dict[str, Any],
@@ -639,14 +674,14 @@ def write_outputs(
     top_viewed = viewed_nonzero[:top_limit] or by_views[:top_limit]
 
     existing_readme = readme_path.read_text(encoding="utf-8") if readme_path.exists() else ""
-    readme_content = update_readme_content(existing_readme, render_readme_stats(updated_at_display))
+    readme_content = update_readme_content(existing_readme, render_readme_stats(updated_at_readme))
 
     svgs = {
         "stats-overview-dark.svg": render_overview_svg(
-            "dark", summary, by_clones, tracking_since, updated_at_display, top_limit=top_limit
+            "dark", summary, by_clones, tracking_since, updated_at_svg, top_limit=top_limit
         ),
         "stats-overview-light.svg": render_overview_svg(
-            "light", summary, by_clones, tracking_since, updated_at_display, top_limit=top_limit
+            "light", summary, by_clones, tracking_since, updated_at_svg, top_limit=top_limit
         ),
         "stats-views-dark.svg": render_views_svg(
             "dark",
@@ -693,7 +728,7 @@ def collect_and_update(
 
     now_utc = datetime.now(timezone.utc)
     updated_at_iso = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
-    updated_at_display = now_utc.strftime("%Y-%m-%d %H:%M UTC")
+    updated_at_svg, updated_at_readme = format_timestamps(now_utc)
     today_utc = now_utc.strftime("%Y-%m-%d")
 
     repos = fetch_public_repos(username, token, exclude_repos)
@@ -832,7 +867,8 @@ def collect_and_update(
 
     write_outputs(
         tracking_since=tracking_since,
-        updated_at_display=updated_at_display,
+        updated_at_svg=updated_at_svg,
+        updated_at_readme=updated_at_readme,
         summary=summary,
         repos_data=sorted_repos_data,
         history_payload=new_history,
@@ -843,7 +879,7 @@ def collect_and_update(
         top_limit=max(1, top_limit),
     )
 
-    return {"summary": summary, "tracking_since": tracking_since, "updated_at": updated_at_display}
+    return {"summary": summary, "tracking_since": tracking_since, "updated_at": updated_at_readme}
 
 
 def render_from_history(
@@ -874,10 +910,8 @@ def render_from_history(
 
     tracking_since = history.get("tracking_since", datetime.now(timezone.utc).strftime("%Y-%m-%d"))
     raw_updated = history.get("last_updated", "")
-    if len(raw_updated) >= 16 and "T" in raw_updated:
-        updated_at_display = f"{raw_updated[:10]} {raw_updated[11:16]} UTC"
-    else:
-        updated_at_display = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    dt_utc = parse_iso_utc(raw_updated) if raw_updated else datetime.now(timezone.utc)
+    updated_at_svg, updated_at_readme = format_timestamps(dt_utc)
 
     summary: dict[str, Any] = {
         "public_repos": len(repos_data),
@@ -896,7 +930,8 @@ def render_from_history(
 
     write_outputs(
         tracking_since=tracking_since,
-        updated_at_display=updated_at_display,
+        updated_at_svg=updated_at_svg,
+        updated_at_readme=updated_at_readme,
         summary=summary,
         repos_data=history["repos"],
         history_payload=history,
@@ -906,7 +941,7 @@ def render_from_history(
         dry_run=False,
         top_limit=max(1, top_limit),
     )
-    return {"summary": summary, "tracking_since": tracking_since, "updated_at": updated_at_display}
+    return {"summary": summary, "tracking_since": tracking_since, "updated_at": updated_at_readme}
 
 
 def parse_args() -> argparse.Namespace:

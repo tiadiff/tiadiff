@@ -11,5 +11,5 @@
   <img alt="Repository Page Views" src="./assets/stats-views-light.svg" width="100%">
 </picture>
 
-<sub>Last updated: **2026-12-26 18:44 UTC**</sub>
+<sub>Last updated: **2026-12-26 18:44 UTC - 26 dicembre 2026 ore 18:44 GMT**</sub>
 <!-- STATS:END -->

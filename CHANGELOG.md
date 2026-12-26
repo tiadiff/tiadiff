@@ -13,3 +13,4 @@
 - Excluded `VIctory-NVIDIA-LowStutter` from statistics tracking and expanded both SVG cards to show the top 10 repositories.
 - Updated top SVG card subtitle to clarify public-only scope with dynamic private repository count and enlarged card typography for readability.
 - Increased footnote font size to 13.5px across both SVG cards while preserving muted gray styling.
+- Added Italian GMT date/time to the README last-updated line and enlarged the top SVG card updated-timestamp pill to 13px.
