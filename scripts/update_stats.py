@@ -363,7 +363,7 @@ def render_overview_svg(
     rows = top_cloned[:top_limit]
     max_clones = max((r["total_clones"] for r in rows), default=1) or 1
     row_pitch = 31
-    first_row_y = 274
+    first_row_y = 247
     footer_y = first_row_y + max(len(rows) - 1, 0) * row_pitch + 32
     height = footer_y + 20
 
@@ -401,7 +401,7 @@ def render_overview_svg(
     tile_chunks: list[str] = []
     for idx, (label, scope_tag, value, caption, accent) in enumerate(tiles):
         tx = 28 + idx * 204
-        ty = 90
+        ty = 63
         tile_chunks.append(
             f'  <rect x="{tx}" y="{ty}" width="192" height="106" rx="10" '
             f'fill="{t["tile_bg"]}" stroke="{t["tile_border"]}" stroke-width="1"/>\n'
@@ -486,21 +486,20 @@ def render_overview_svg(
   </defs>
   <rect x="0.5" y="0.5" width="859" height="{height - 1}" rx="12" fill="{t['card_bg']}" stroke="{t['card_border']}" stroke-width="1"/>
 
-  <text x="28" y="34" class="title">Public Repository Activity</text>
-  <text x="28" y="61" class="subtitle">{svg_escape(subtitle)}</text>
+  <text x="28" y="34" class="subtitle">{svg_escape(subtitle)}</text>
 
-  <line x1="28" y1="76" x2="832" y2="76" stroke="{t['divider']}" stroke-width="1"/>
+  <line x1="28" y1="49" x2="832" y2="49" stroke="{t['divider']}" stroke-width="1"/>
 
 {chr(10).join(tile_chunks)}
 
-  <line x1="28" y1="214" x2="832" y2="214" stroke="{t['divider']}" stroke-width="1"/>
+  <line x1="28" y1="187" x2="832" y2="187" stroke="{t['divider']}" stroke-width="1"/>
 
-  <text x="28" y="240" class="section-kicker">MOST CLONED PUBLIC REPOSITORIES</text>
-  <text x="584" y="240" text-anchor="end" class="col-head">TOTAL</text>
-  <text x="652" y="240" text-anchor="end" class="col-head">14 DAYS</text>
-  <text x="752" y="240" text-anchor="end" class="col-head">DOWNLOADS</text>
-  <text x="832" y="240" text-anchor="end" class="col-head">STARS</text>
-  <line x1="28" y1="250" x2="832" y2="250" stroke="{t['divider']}" stroke-width="0.75"/>
+  <text x="28" y="213" class="section-kicker">MOST CLONED PUBLIC REPOSITORIES</text>
+  <text x="584" y="213" text-anchor="end" class="col-head">TOTAL</text>
+  <text x="652" y="213" text-anchor="end" class="col-head">14 DAYS</text>
+  <text x="752" y="213" text-anchor="end" class="col-head">DOWNLOADS</text>
+  <text x="832" y="213" text-anchor="end" class="col-head">STARS</text>
+  <line x1="28" y1="223" x2="832" y2="223" stroke="{t['divider']}" stroke-width="0.75"/>
 
 {chr(10).join(bar_chunks)}
 

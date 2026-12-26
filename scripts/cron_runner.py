@@ -19,6 +19,7 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+from xml.sax.saxutils import escape as xml_escape
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parent
@@ -39,6 +40,42 @@ def _creation_flags() -> int:
     if os.name == "nt":
         return getattr(subprocess, "CREATE_NO_WINDOW", 0)
     return 0
+
+
+def send_windows_notification(title: str, message: str) -> None:
+    """Display a native Windows toast notification without opening a console window."""
+    if os.name != "nt":
+        return
+    safe_title = xml_escape(title)
+    safe_message = xml_escape(message)
+    ps_script = (
+        "[Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime] | Out-Null; "
+        "[Windows.Data.Xml.Dom.XmlDocument, Windows.Data.Xml.Dom.XmlDocument, ContentType = WindowsRuntime] | Out-Null; "
+        "$xml = New-Object Windows.Data.Xml.Dom.XmlDocument; "
+        "$xml.LoadXml($env:TIADIFF_TOAST_XML); "
+        "$toast = [Windows.UI.Notifications.ToastNotification]::new($xml); "
+        "$appId = '{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\\WindowsPowerShell\\v1.0\\powershell.exe'; "
+        "[Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier($appId).Show($toast);"
+    )
+    toast_xml = (
+        "<toast><visual><binding template='ToastGeneric'>"
+        f"<text>{safe_title}</text>"
+        f"<text>{safe_message}</text>"
+        "</binding></visual></toast>"
+    )
+    env = os.environ.copy()
+    env["TIADIFF_TOAST_XML"] = toast_xml
+    try:
+        subprocess.run(
+            ["powershell.exe", "-NoProfile", "-WindowStyle", "Hidden", "-Command", ps_script],
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=15,
+            creationflags=_creation_flags(),
+        )
+    except Exception:
+        pass
 
 
 def find_executable(preferred_paths: list[str], fallback_name: str) -> str:
@@ -180,6 +217,7 @@ def main() -> int:
     parser.add_argument("--verbose", action="store_true", help="Echo log output to console.")
     parser.add_argument("--dry-run", action="store_true", help="Fetch stats without writing or pushing.")
     parser.add_argument("--no-push", action="store_true", help="Update and commit locally without pushing.")
+    parser.add_argument("--notify", action="store_true", help="Show a Windows toast notification on completion or error.")
     args = parser.parse_args()
 
     logger = Logger(verbose=args.verbose)
@@ -251,6 +289,11 @@ def main() -> int:
 
         if args.no_push:
             logger.log("Skipping git push (--no-push).")
+            if args.notify:
+                send_windows_notification(
+                    "Tiadiff Stats Updated",
+                    f"{s['public_repos']} public repos | Clones: {s['total_clones']} | Views: {s['total_views']} (local only)",
+                )
             return 0
 
         ahead = run_cmd(
@@ -259,12 +302,25 @@ def main() -> int:
         if ahead.isdigit() and int(ahead) > 0:
             run_cmd([git_exe, "push", "origin", args.branch])
             logger.log(f"Pushed {ahead} commit(s) to origin/{args.branch}.")
+            push_note = "pushed to GitHub"
         else:
             logger.log(f"Branch '{args.branch}' is already up to date with origin.")
+            push_note = "up to date"
+
+        if args.notify:
+            send_windows_notification(
+                "Tiadiff Stats Updated",
+                f"{s['public_repos']} repos | Clones: {s['total_clones']} | Views: {s['total_views']} ({push_note})",
+            )
 
         return 0
     except Exception as exc:
         logger.log(f"ERROR: {exc}", error=True)
+        if args.notify:
+            send_windows_notification(
+                "Tiadiff Stats Update Failed",
+                f"{exc} (see logs/stats-cron.log)",
+            )
         return 1
     finally:
         logger.trim()

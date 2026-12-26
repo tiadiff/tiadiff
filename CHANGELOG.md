@@ -5,6 +5,7 @@
 ### Added
 - Automated daily public repository statistics tracker (clones, views, release downloads, stars, and forks) with persistent history and GitHub Actions workflow.
 - One-click Windows scheduled task setup (`setup-cron-stats.bat`) and silent background cron runner (`scripts/cron_runner.py`) with safe cloud workflow fallback.
+- Interactive CLI in `setup-cron-stats.bat` to enable/disable the hidden-window cron job with configurable hourly interval and optional Windows toast notifications (`--notify`).
 
 ### Changed
 - Redesigned profile README layout with theme-aware dark/light SVG cards at the top, removed unique metrics, separated repository page views into a dedicated bottom section, and added clearer concise metric explanations.
@@ -20,6 +21,8 @@
 
 ### Removed
 - Removed the redundant top-right `Updated ... UTC` pill from the Public Repository Activity SVG card.
+- Removed the `Public Repository Activity` title from the top SVG card and tightened vertical spacing.
 
 ### Removed
 - Removed the redundant top-right `Updated ... UTC` pill from the Public Repository Activity SVG card.
+- Removed the `Public Repository Activity` title from the top SVG card and tightened vertical spacing.
