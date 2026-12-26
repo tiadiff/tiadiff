@@ -112,7 +112,7 @@ Low-stutter, FPS-focused fork of `VIctory-NVIDIA` (open-source Xbox Series / Sca
 
 <sub>
 Scope: 56 public repositories owned by <code>tiadiff</code> (excluding <code>tiadiff</code>). Clones and views are tracked cumulatively since 2026-12-12; release downloads, stars, and forks are all-time totals. *14-day unique counts are summed per repository.<br>
-Last updated: 2026-12-26 16:04 UTC
+Last updated: 2026-12-26 16:16 UTC
 </sub>
 <!-- STATS:END -->
 
