@@ -59,7 +59,7 @@ jobs:
         env:
           GITHUB_USERNAME: ${{ github.repository_owner }}
           STATS_TOKEN: ${{ steps.app-token.outputs.token || secrets.TRAFFIC_TOKEN }}
-          EXCLUDE_REPOS: ${{ github.repository_owner }}
+          EXCLUDE_REPOS: ${{ github.repository_owner }},VIctory-NVIDIA-LowStutter
         run: python scripts/update_stats.py
 
       - name: Commit and push updated statistics

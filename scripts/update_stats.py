@@ -29,6 +29,7 @@ USER_AGENT = "github-profile-public-stats"
 
 STATS_START_MARKER = "<!-- STATS:START -->"
 STATS_END_MARKER = "<!-- STATS:END -->"
+DEFAULT_EXCLUDE_REPOS = "tiadiff,VIctory-NVIDIA-LowStutter"
 
 MAX_RETRIES = 3
 REQUEST_TIMEOUT = 30
@@ -260,14 +261,15 @@ def render_overview_svg(
     top_cloned: list[dict[str, Any]],
     tracking_since: str,
     updated_at: str,
+    top_limit: int = 10,
 ) -> str:
     """Render the top Public Repository Activity SVG dashboard card."""
     t = THEMES[theme_name]
-    rows = top_cloned[:5]
+    rows = top_cloned[:top_limit]
     max_clones = max((r["total_clones"] for r in rows), default=1) or 1
-    row_pitch = 32
+    row_pitch = 30
     first_row_y = 266
-    footer_y = first_row_y + max(len(rows) - 1, 0) * row_pitch + 30
+    footer_y = first_row_y + max(len(rows) - 1, 0) * row_pitch + 28
     height = footer_y + 18
 
     tiles = [
@@ -330,7 +332,7 @@ def render_overview_svg(
         stars_cls = "col-amber" if repo["stars"] > 0 else "col-zero"
 
         divider = (
-            f'  <line x1="28" y1="{ry + 13}" x2="832" y2="{ry + 13}" stroke="{t["divider"]}" stroke-width="0.75"/>\n'
+            f'  <line x1="28" y1="{ry + 12}" x2="832" y2="{ry + 12}" stroke="{t["divider"]}" stroke-width="0.75"/>\n'
             if idx < len(rows) - 1
             else ""
         )
@@ -418,19 +420,22 @@ def render_views_svg(
     summary: dict[str, int],
     top_viewed: list[dict[str, Any]],
     tracking_since: str,
+    visited_repos_count: int,
+    top_limit: int = 10,
 ) -> str:
     """Render the dedicated Repository Page Views SVG card."""
     t = THEMES[theme_name]
-    rows = top_viewed[:5]
+    rows = top_viewed[:top_limit]
     max_views = max((r["total_views"] for r in rows), default=1) or 1
-    row_pitch = 32
+    row_pitch = 30
     first_row_y = 74
-    height = 248
+    footer_y = first_row_y + max(len(rows) - 1, 0) * row_pitch + 28
+    height = max(324, footer_y + 18)
 
     bar_chunks: list[str] = []
     for idx, repo in enumerate(rows):
         ry = first_row_y + idx * row_pitch
-        name_label = truncate_text(repo["name"], 27)
+        name_label = truncate_text(repo["name"], 26)
         ratio = repo["total_views"] / max_views if max_views > 0 else 0.0
         bar_w = max(8, round(170 * ratio)) if repo["total_views"] > 0 else 0
 
@@ -438,7 +443,7 @@ def render_views_svg(
         recent_str = format_int(repo["views_14d"])
 
         divider = (
-            f'  <line x1="312" y1="{ry + 13}" x2="832" y2="{ry + 13}" stroke="{t["divider"]}" stroke-width="0.75"/>\n'
+            f'  <line x1="312" y1="{ry + 12}" x2="832" y2="{ry + 12}" stroke="{t["divider"]}" stroke-width="0.75"/>\n'
             if idx < len(rows) - 1
             else ""
         )
@@ -457,6 +462,7 @@ def render_views_svg(
         )
 
     footer_note = f"Cumulative views archived daily since {tracking_since} vs rolling 14-day window"
+    visited_sub = f"of {summary['public_repos']} active public repos"
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="860" height="{height}" viewBox="0 0 860 {height}" role="img" aria-label="Repository Page Views">
   <defs>
@@ -470,6 +476,7 @@ def render_views_svg(
       .footnote {{ font: 400 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_muted']}; }}
       .scope-tag {{ font: 600 9px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_muted']}; letter-spacing: 0.6px; }}
       .tile-label {{ font: 600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_secondary']}; }}
+      .tile-sub {{ font: 400 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_muted']}; }}
       .tile-value-accent {{ font: 700 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['accent_purple']}; font-variant-numeric: tabular-nums; }}
       .tile-value {{ font: 700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_primary']}; font-variant-numeric: tabular-nums; }}
       .section-kicker {{ font: 700 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_muted']}; letter-spacing: 0.7px; }}
@@ -484,19 +491,26 @@ def render_views_svg(
   <text x="28" y="34" class="title">Repository Page Views</text>
   <text x="28" y="52" class="subtitle">Browser visits to public repo pages</text>
 
-  <rect x="28" y="68" width="236" height="72" rx="10" fill="{t['tile_bg']}" stroke="{t['tile_border']}" stroke-width="1"/>
+  <rect x="28" y="68" width="236" height="84" rx="10" fill="{t['tile_bg']}" stroke="{t['tile_border']}" stroke-width="1"/>
   <rect x="44" y="80" width="24" height="3" rx="1.5" fill="{t['accent_purple']}"/>
   <text x="248" y="85" text-anchor="end" class="scope-tag">SINCE {svg_escape(tracking_since)}</text>
   <text x="44" y="102" class="tile-label">Total Page Views</text>
-  <text x="44" y="130" class="tile-value-accent">{svg_escape(format_int(summary['total_views']))}</text>
+  <text x="44" y="134" class="tile-value-accent">{svg_escape(format_int(summary['total_views']))}</text>
 
-  <rect x="28" y="152" width="236" height="72" rx="10" fill="{t['tile_bg']}" stroke="{t['tile_border']}" stroke-width="1"/>
-  <rect x="44" y="164" width="24" height="3" rx="1.5" fill="{t['text_muted']}" opacity="0.45"/>
-  <text x="248" y="169" text-anchor="end" class="scope-tag">ROLLING</text>
-  <text x="44" y="186" class="tile-label">Last 14 Days</text>
-  <text x="44" y="214" class="tile-value">{svg_escape(format_int(summary['views_14d']))}</text>
+  <rect x="28" y="164" width="236" height="84" rx="10" fill="{t['tile_bg']}" stroke="{t['tile_border']}" stroke-width="1"/>
+  <rect x="44" y="176" width="24" height="3" rx="1.5" fill="{t['text_muted']}" opacity="0.45"/>
+  <text x="248" y="181" text-anchor="end" class="scope-tag">ROLLING</text>
+  <text x="44" y="198" class="tile-label">Last 14 Days</text>
+  <text x="44" y="230" class="tile-value">{svg_escape(format_int(summary['views_14d']))}</text>
 
-  <line x1="288" y1="24" x2="288" y2="224" stroke="{t['divider']}" stroke-width="1"/>
+  <rect x="28" y="260" width="236" height="94" rx="10" fill="{t['tile_bg']}" stroke="{t['tile_border']}" stroke-width="1"/>
+  <rect x="44" y="272" width="24" height="3" rx="1.5" fill="{t['accent_blue']}"/>
+  <text x="248" y="277" text-anchor="end" class="scope-tag">REACH</text>
+  <text x="44" y="294" class="tile-label">Visited Repositories</text>
+  <text x="44" y="324" class="tile-value">{svg_escape(format_int(visited_repos_count))}</text>
+  <text x="44" y="342" class="tile-sub">{svg_escape(visited_sub)}</text>
+
+  <line x1="288" y1="24" x2="288" y2="{height - 22}" stroke="{t['divider']}" stroke-width="1"/>
 
   <text x="312" y="34" class="section-kicker">MOST VISITED PUBLIC REPOSITORIES</text>
   <text x="758" y="34" text-anchor="end" class="col-head">TOTAL</text>
@@ -505,7 +519,7 @@ def render_views_svg(
 
 {chr(10).join(bar_chunks)}
 
-  <text x="312" y="230" class="footnote">{svg_escape(footer_note)}</text>
+  <text x="312" y="{footer_y}" class="footnote">{svg_escape(footer_note)}</text>
 </svg>
 """
 
@@ -595,25 +609,37 @@ def write_outputs(
     readme_path: Path,
     assets_dir: Path,
     dry_run: bool,
+    top_limit: int = 10,
 ) -> None:
     by_clones, by_views = build_ranked_lists(repos_data)
-    top_viewed = [r for r in by_views if r["total_views"] > 0][:5] or by_views[:5]
+    viewed_nonzero = [r for r in by_views if r["total_views"] > 0]
+    top_viewed = viewed_nonzero[:top_limit] or by_views[:top_limit]
 
     existing_readme = readme_path.read_text(encoding="utf-8") if readme_path.exists() else ""
     readme_content = update_readme_content(existing_readme, render_readme_stats(updated_at_display))
 
     svgs = {
         "stats-overview-dark.svg": render_overview_svg(
-            "dark", summary, by_clones, tracking_since, updated_at_display
+            "dark", summary, by_clones, tracking_since, updated_at_display, top_limit=top_limit
         ),
         "stats-overview-light.svg": render_overview_svg(
-            "light", summary, by_clones, tracking_since, updated_at_display
+            "light", summary, by_clones, tracking_since, updated_at_display, top_limit=top_limit
         ),
         "stats-views-dark.svg": render_views_svg(
-            "dark", summary, top_viewed, tracking_since
+            "dark",
+            summary,
+            top_viewed,
+            tracking_since,
+            visited_repos_count=len(viewed_nonzero),
+            top_limit=top_limit,
         ),
         "stats-views-light.svg": render_views_svg(
-            "light", summary, top_viewed, tracking_since
+            "light",
+            summary,
+            top_viewed,
+            tracking_since,
+            visited_repos_count=len(viewed_nonzero),
+            top_limit=top_limit,
         ),
     }
 
@@ -636,11 +662,10 @@ def collect_and_update(
     exclude_repos: set[str],
     data_path: Path,
     readme_path: Path,
-    top_limit: int = 5,
+    top_limit: int = 10,
     dry_run: bool = False,
     assets_dir: Path | None = None,
 ) -> dict[str, Any]:
-    del top_limit  # Top-5 cards are fixed by SVG layout.
     resolved_assets_dir = assets_dir or (readme_path.resolve().parent / "assets")
 
     now_utc = datetime.now(timezone.utc)
@@ -785,20 +810,38 @@ def collect_and_update(
         readme_path=readme_path,
         assets_dir=resolved_assets_dir,
         dry_run=dry_run,
+        top_limit=max(1, top_limit),
     )
 
     return {"summary": summary, "tracking_since": tracking_since, "updated_at": updated_at_display}
 
 
-def render_from_history(data_path: Path, readme_path: Path, assets_dir: Path) -> dict[str, Any]:
+def render_from_history(
+    data_path: Path,
+    readme_path: Path,
+    assets_dir: Path,
+    exclude_repos: set[str] | None = None,
+    top_limit: int = 10,
+) -> dict[str, Any]:
     """Re-render SVG cards and README.md directly from existing data/traffic_history.json."""
     history = load_history(data_path)
-    repos_data = history.get("repos") or {}
-    if not repos_data:
+    raw_repos_data = history.get("repos") or {}
+    if not raw_repos_data:
         raise RuntimeError(f"No repository history found in {data_path}.")
 
-    username = history.get("username", "tiadiff")
-    excluded = history.get("excluded_repos", ["tiadiff"])
+    effective_excluded = (
+        {r.lower() for r in exclude_repos}
+        if exclude_repos is not None
+        else {str(r).lower() for r in history.get("excluded_repos", [])}
+    )
+    repos_data = {
+        name: info
+        for name, info in raw_repos_data.items()
+        if name.lower() not in effective_excluded
+    }
+    history["excluded_repos"] = sorted(effective_excluded)
+    history["repos"] = dict(sorted(repos_data.items(), key=lambda kv: kv[0].lower()))
+
     tracking_since = history.get("tracking_since", datetime.now(timezone.utc).strftime("%Y-%m-%d"))
     raw_updated = history.get("last_updated", "")
     if len(raw_updated) >= 16 and "T" in raw_updated:
@@ -822,12 +865,13 @@ def render_from_history(data_path: Path, readme_path: Path, assets_dir: Path) ->
         tracking_since=tracking_since,
         updated_at_display=updated_at_display,
         summary=summary,
-        repos_data=repos_data,
+        repos_data=history["repos"],
         history_payload=history,
         data_path=data_path,
         readme_path=readme_path,
         assets_dir=assets_dir,
         dry_run=False,
+        top_limit=max(1, top_limit),
     )
     return {"summary": summary, "tracking_since": tracking_since, "updated_at": updated_at_display}
 
@@ -841,8 +885,14 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--exclude",
-        default=os.environ.get("EXCLUDE_REPOS", "tiadiff"),
-        help="Comma-separated repository names to exclude (default: tiadiff).",
+        default=os.environ.get("EXCLUDE_REPOS", DEFAULT_EXCLUDE_REPOS),
+        help=f"Comma-separated repository names to exclude (default: {DEFAULT_EXCLUDE_REPOS}).",
+    )
+    parser.add_argument(
+        "--top",
+        type=int,
+        default=int(os.environ.get("TOP_REPOS_LIMIT", "10")),
+        help="Number of repositories displayed in each SVG card (default: 10).",
     )
     parser.add_argument(
         "--data-file",
@@ -874,6 +924,7 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> int:
     args = parse_args()
+    exclude_set = {item.strip().lower() for item in args.exclude.split(",") if item.strip()}
 
     if args.render_only:
         try:
@@ -881,6 +932,8 @@ def main() -> int:
                 data_path=Path(args.data_file),
                 readme_path=Path(args.readme),
                 assets_dir=Path(args.assets_dir),
+                exclude_repos=exclude_set,
+                top_limit=max(1, args.top),
             )
         except Exception as exc:
             print(f"Error: {exc}", file=sys.stderr)
@@ -894,7 +947,6 @@ def main() -> int:
             )
             return 1
 
-        exclude_set = {item.strip().lower() for item in args.exclude.split(",") if item.strip()}
         try:
             result = collect_and_update(
                 username=args.username,
@@ -902,6 +954,7 @@ def main() -> int:
                 exclude_repos=exclude_set,
                 data_path=Path(args.data_file),
                 readme_path=Path(args.readme),
+                top_limit=max(1, args.top),
                 dry_run=args.dry_run,
                 assets_dir=Path(args.assets_dir),
             )

@@ -171,7 +171,10 @@ def get_gh_token(gh_exe: str) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run local GitHub public repo stats update.")
     parser.add_argument("--username", default=os.environ.get("GITHUB_USERNAME", "tiadiff"))
-    parser.add_argument("--exclude", default=os.environ.get("EXCLUDE_REPOS", "tiadiff"))
+    parser.add_argument(
+        "--exclude",
+        default=os.environ.get("EXCLUDE_REPOS", update_stats.DEFAULT_EXCLUDE_REPOS),
+    )
     parser.add_argument("--top", type=int, default=int(os.environ.get("TOP_REPOS_LIMIT", "10")))
     parser.add_argument("--branch", default="main")
     parser.add_argument("--verbose", action="store_true", help="Echo log output to console.")
@@ -209,6 +212,7 @@ def main() -> int:
             data_path=REPO_ROOT / "data" / "traffic_history.json",
             readme_path=REPO_ROOT / "README.md",
             assets_dir=REPO_ROOT / "assets",
+            top_limit=max(1, args.top),
             dry_run=args.dry_run,
         )
 
