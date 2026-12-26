@@ -15,3 +15,6 @@
 - Increased footnote font size to 13.5px across both SVG cards while preserving muted gray styling.
 - Added Italian GMT date/time to the README last-updated line and enlarged the top SVG card updated-timestamp pill to 13px.
 - Converted the Italian README timestamp to Europe/Rome local time with automatic GMT+1/GMT+2 daylight saving support.
+
+### Removed
+- Removed the redundant top-right `Updated ... UTC` pill from the Public Repository Activity SVG card.

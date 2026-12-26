@@ -347,7 +347,6 @@ def render_overview_svg(
     summary: dict[str, int],
     top_cloned: list[dict[str, Any]],
     tracking_since: str,
-    updated_at: str,
     top_limit: int = 10,
 ) -> str:
     """Render the top Public Repository Activity SVG dashboard card."""
@@ -463,7 +462,6 @@ def render_overview_svg(
       .title {{ font: 700 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_primary']}; }}
       .subtitle {{ font: 500 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_secondary']}; }}
       .footnote {{ font: 400 13.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_muted']}; }}
-      .pill-text {{ font: 500 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: {t['text_muted']}; }}
       .scope-tag {{ font: 600 9.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_muted']}; letter-spacing: 0.6px; }}
       .tile-label {{ font: 600 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_secondary']}; }}
       .tile-value {{ font: 700 26px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-variant-numeric: tabular-nums; }}
@@ -482,9 +480,6 @@ def render_overview_svg(
 
   <text x="28" y="34" class="title">Public Repository Activity</text>
   <text x="28" y="61" class="subtitle">{svg_escape(subtitle)}</text>
-
-  <rect x="574" y="14" width="258" height="30" rx="15" fill="{t['pill_bg']}" stroke="{t['pill_border']}" stroke-width="1"/>
-  <text x="703" y="34" text-anchor="middle" class="pill-text">{svg_escape('Updated ' + updated_at)}</text>
 
   <line x1="28" y1="76" x2="832" y2="76" stroke="{t['divider']}" stroke-width="1"/>
 
@@ -712,10 +707,10 @@ def write_outputs(
 
     svgs = {
         "stats-overview-dark.svg": render_overview_svg(
-            "dark", summary, by_clones, tracking_since, updated_at_svg, top_limit=top_limit
+            "dark", summary, by_clones, tracking_since, top_limit=top_limit
         ),
         "stats-overview-light.svg": render_overview_svg(
-            "light", summary, by_clones, tracking_since, updated_at_svg, top_limit=top_limit
+            "light", summary, by_clones, tracking_since, top_limit=top_limit
         ),
         "stats-views-dark.svg": render_views_svg(
             "dark",
