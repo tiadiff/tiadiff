@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="400" viewBox="0 0 860 400" role="img" aria-label="Public Repository Activity">
+  <defs>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#58a6ff"/>
+      <stop offset="100%" stop-color="#1f6feb"/>
+    </linearGradient>
+    <style>
+      .title { font: 700 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f0f6fc; }
+      .subtitle { font: 400 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8b949e; }
+      .pill-text { font: 500 10.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #8b949e; }
+      .tile-label { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #c9d1d9; }
+      .tile-value { font: 700 26px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .tile-sub { font: 400 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8b949e; }
+      .section-kicker { font: 700 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8b949e; letter-spacing: 0.7px; }
+      .repo-name { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f0f6fc; }
+      .repo-stat { font: 500 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #c9d1d9; }
+    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="859" height="399" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+
+  <text x="28" y="34" class="title">Public Repository Activity</text>
+  <text x="28" y="54" class="subtitle">56 active public repos · Clones accumulated since 2026-12-12 · Downloads, stars &amp; forks all-time</text>
+
+  <rect x="616" y="18" width="216" height="26" rx="13" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="724" y="35" text-anchor="middle" class="pill-text">Updated 2026-12-26 16:16 UTC</text>
+
+  <line x1="28" y1="68" x2="832" y2="68" stroke="#21262d" stroke-width="1"/>
+
+  <rect x="28" y="84" width="192" height="100" rx="10" fill="#161b22" stroke="#262c36" stroke-width="1"/>
+  <rect x="44" y="98" width="26" height="3" rx="1.5" fill="#58a6ff"/>
+  <text x="44" y="119" class="tile-label">Git Clones</text>
+  <text x="44" y="151" class="tile-value" fill="#58a6ff">1,575</text>
+  <text x="44" y="170" class="tile-sub">1,575 in the last 14 days</text>
+  <rect x="232" y="84" width="192" height="100" rx="10" fill="#161b22" stroke="#262c36" stroke-width="1"/>
+  <rect x="248" y="98" width="26" height="3" rx="1.5" fill="#3fb950"/>
+  <text x="248" y="119" class="tile-label">Release Downloads</text>
+  <text x="248" y="151" class="tile-value" fill="#3fb950">1,012</text>
+  <text x="248" y="170" class="tile-sub">All-time release binaries</text>
+  <rect x="436" y="84" width="192" height="100" rx="10" fill="#161b22" stroke="#262c36" stroke-width="1"/>
+  <rect x="452" y="98" width="26" height="3" rx="1.5" fill="#d29922"/>
+  <text x="452" y="119" class="tile-label">Stars</text>
+  <text x="452" y="151" class="tile-value" fill="#d29922">18</text>
+  <text x="452" y="170" class="tile-sub">All-time repo bookmarks</text>
+  <rect x="640" y="84" width="192" height="100" rx="10" fill="#161b22" stroke="#262c36" stroke-width="1"/>
+  <rect x="656" y="98" width="26" height="3" rx="1.5" fill="#bc8cff"/>
+  <text x="656" y="119" class="tile-label">Forks</text>
+  <text x="656" y="151" class="tile-value" fill="#bc8cff">2</text>
+  <text x="656" y="170" class="tile-sub">All-time community copies</text>
+
+  <line x1="28" y1="202" x2="832" y2="202" stroke="#21262d" stroke-width="1"/>
+  <text x="28" y="226" class="section-kicker">MOST CLONED PUBLIC REPOSITORIES</text>
+  <text x="832" y="226" text-anchor="end" class="subtitle">Cumulative clones since 2026-12-12</text>
+
+  <text x="28" y="252" class="repo-name">VIctory-NVIDIA-LowStutter</text>
+  <rect x="276" y="242" width="332" height="9" rx="4.5" fill="#21262d"/>
+  <rect x="276" y="242" width="332" height="9" rx="4.5" fill="url(#blueGrad)"/>
+  <text x="832" y="252" text-anchor="end" class="repo-stat">586 clones · 704 downloads</text>
+  <text x="28" y="280" class="repo-name">librecodecs</text>
+  <rect x="276" y="270" width="332" height="9" rx="4.5" fill="#21262d"/>
+  <rect x="276" y="270" width="158" height="9" rx="4.5" fill="url(#blueGrad)"/>
+  <text x="832" y="280" text-anchor="end" class="repo-stat">279 clones · 57 downloads</text>
+  <text x="28" y="308" class="repo-name">cline-studio</text>
+  <rect x="276" y="298" width="332" height="9" rx="4.5" fill="#21262d"/>
+  <rect x="276" y="298" width="59" height="9" rx="4.5" fill="url(#blueGrad)"/>
+  <text x="832" y="308" text-anchor="end" class="repo-stat">104 clones · 3 downloads</text>
+  <text x="28" y="336" class="repo-name">Creality-PrintMelody</text>
+  <rect x="276" y="326" width="332" height="9" rx="4.5" fill="#21262d"/>
+  <rect x="276" y="326" width="50" height="9" rx="4.5" fill="url(#blueGrad)"/>
+  <text x="832" y="336" text-anchor="end" class="repo-stat">89 clones · 10 downloads</text>
+  <text x="28" y="364" class="repo-name">Creality-SparkX-CronoPrint</text>
+  <rect x="276" y="354" width="332" height="9" rx="4.5" fill="#21262d"/>
+  <rect x="276" y="354" width="42" height="9" rx="4.5" fill="url(#blueGrad)"/>
+  <text x="832" y="364" text-anchor="end" class="repo-stat">75 clones · 8 downloads</text>
+</svg>

@@ -208,7 +208,7 @@ def main() -> int:
             exclude_repos=exclude_set,
             data_path=REPO_ROOT / "data" / "traffic_history.json",
             readme_path=REPO_ROOT / "README.md",
-            top_limit=max(1, args.top),
+            assets_dir=REPO_ROOT / "assets",
             dry_run=args.dry_run,
         )
 
@@ -226,7 +226,7 @@ def main() -> int:
             logger.log("Dry run complete; no files or git commits were modified.")
             return 0
 
-        run_cmd([git_exe, "add", "README.md", "data/traffic_history.json"])
+        run_cmd([git_exe, "add", "README.md", "data/traffic_history.json", "assets"])
         diff_check = run_cmd([git_exe, "diff", "--cached", "--quiet"], check=False)
         if diff_check.returncode == 1:
             run_cmd(
@@ -241,7 +241,7 @@ def main() -> int:
                     "chore(stats): update public repository statistics",
                 ]
             )
-            logger.log("Committed updated README.md and data/traffic_history.json.")
+            logger.log("Committed updated README.md, assets/, and data/traffic_history.json.")
         else:
             logger.log("No new stats diff to commit.")
 
