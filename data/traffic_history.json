@@ -15,7 +15,8 @@
     "views_14d": 95,
     "release_downloads": 340,
     "stars": 15,
-    "forks": 2
+    "forks": 2,
+    "private_repos": 32
   },
   "repos": {
     "3dengine-server": {
