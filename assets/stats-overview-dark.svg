@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="400" viewBox="0 0 860 400" role="img" aria-label="Public Repository Activity">
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="442" viewBox="0 0 860 442" role="img" aria-label="Public Repository Activity">
   <defs>
     <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#58a6ff"/>
@@ -7,68 +7,105 @@
     <style>
       .title { font: 700 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f0f6fc; }
       .subtitle { font: 400 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8b949e; }
+      .footnote { font: 400 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8b949e; }
       .pill-text { font: 500 10.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #8b949e; }
+      .scope-tag { font: 600 9px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8b949e; letter-spacing: 0.6px; }
       .tile-label { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #c9d1d9; }
-      .tile-value { font: 700 26px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .tile-value { font: 700 26px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-variant-numeric: tabular-nums; }
       .tile-sub { font: 400 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8b949e; }
       .section-kicker { font: 700 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8b949e; letter-spacing: 0.7px; }
+      .col-head { font: 700 9.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8b949e; letter-spacing: 0.6px; }
       .repo-name { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f0f6fc; }
-      .repo-stat { font: 500 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #c9d1d9; }
+      .col-primary { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f0f6fc; font-variant-numeric: tabular-nums; }
+      .col-muted { font: 500 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8b949e; font-variant-numeric: tabular-nums; }
+      .col-green { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #3fb950; font-variant-numeric: tabular-nums; }
+      .col-amber { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #d29922; font-variant-numeric: tabular-nums; }
+      .col-zero { font: 400 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8b949e; opacity: 0.55; }
     </style>
   </defs>
-  <rect x="0.5" y="0.5" width="859" height="399" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="859" height="441" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
 
   <text x="28" y="34" class="title">Public Repository Activity</text>
-  <text x="28" y="54" class="subtitle">56 active public repos · Clones accumulated since 2026-12-12 · Downloads, stars &amp; forks all-time</text>
+  <text x="28" y="54" class="subtitle">56 active public repos · Clones archived since 2026-12-12 · Downloads, stars &amp; forks all-time</text>
 
   <rect x="616" y="18" width="216" height="26" rx="13" fill="#161b22" stroke="#30363d" stroke-width="1"/>
   <text x="724" y="35" text-anchor="middle" class="pill-text">Updated 2026-12-26 16:20 UTC</text>
 
   <line x1="28" y1="68" x2="832" y2="68" stroke="#21262d" stroke-width="1"/>
 
-  <rect x="28" y="84" width="192" height="100" rx="10" fill="#161b22" stroke="#262c36" stroke-width="1"/>
-  <rect x="44" y="98" width="26" height="3" rx="1.5" fill="#58a6ff"/>
-  <text x="44" y="119" class="tile-label">Git Clones</text>
-  <text x="44" y="151" class="tile-value" fill="#58a6ff">1,575</text>
-  <text x="44" y="170" class="tile-sub">1,575 in the last 14 days</text>
-  <rect x="232" y="84" width="192" height="100" rx="10" fill="#161b22" stroke="#262c36" stroke-width="1"/>
-  <rect x="248" y="98" width="26" height="3" rx="1.5" fill="#3fb950"/>
-  <text x="248" y="119" class="tile-label">Release Downloads</text>
-  <text x="248" y="151" class="tile-value" fill="#3fb950">1,012</text>
-  <text x="248" y="170" class="tile-sub">All-time release binaries</text>
-  <rect x="436" y="84" width="192" height="100" rx="10" fill="#161b22" stroke="#262c36" stroke-width="1"/>
-  <rect x="452" y="98" width="26" height="3" rx="1.5" fill="#d29922"/>
-  <text x="452" y="119" class="tile-label">Stars</text>
-  <text x="452" y="151" class="tile-value" fill="#d29922">18</text>
-  <text x="452" y="170" class="tile-sub">All-time repo bookmarks</text>
-  <rect x="640" y="84" width="192" height="100" rx="10" fill="#161b22" stroke="#262c36" stroke-width="1"/>
-  <rect x="656" y="98" width="26" height="3" rx="1.5" fill="#bc8cff"/>
-  <text x="656" y="119" class="tile-label">Forks</text>
-  <text x="656" y="151" class="tile-value" fill="#bc8cff">2</text>
-  <text x="656" y="170" class="tile-sub">All-time community copies</text>
+  <rect x="28" y="84" width="192" height="104" rx="10" fill="#161b22" stroke="#262c36" stroke-width="1"/>
+  <rect x="44" y="98" width="24" height="3" rx="1.5" fill="#58a6ff"/>
+  <text x="204" y="103" text-anchor="end" class="scope-tag">CUMULATIVE</text>
+  <text x="44" y="122" class="tile-label">Git Clones</text>
+  <text x="44" y="154" class="tile-value" fill="#58a6ff">1,575</text>
+  <text x="44" y="174" class="tile-sub">1,575 in the last 14 days</text>
+  <rect x="232" y="84" width="192" height="104" rx="10" fill="#161b22" stroke="#262c36" stroke-width="1"/>
+  <rect x="248" y="98" width="24" height="3" rx="1.5" fill="#3fb950"/>
+  <text x="408" y="103" text-anchor="end" class="scope-tag">ALL-TIME</text>
+  <text x="248" y="122" class="tile-label">Release Downloads</text>
+  <text x="248" y="154" class="tile-value" fill="#3fb950">1,012</text>
+  <text x="248" y="174" class="tile-sub">Published release binaries</text>
+  <rect x="436" y="84" width="192" height="104" rx="10" fill="#161b22" stroke="#262c36" stroke-width="1"/>
+  <rect x="452" y="98" width="24" height="3" rx="1.5" fill="#d29922"/>
+  <text x="612" y="103" text-anchor="end" class="scope-tag">ALL-TIME</text>
+  <text x="452" y="122" class="tile-label">Stars</text>
+  <text x="452" y="154" class="tile-value" fill="#d29922">18</text>
+  <text x="452" y="174" class="tile-sub">Repository bookmarks</text>
+  <rect x="640" y="84" width="192" height="104" rx="10" fill="#161b22" stroke="#262c36" stroke-width="1"/>
+  <rect x="656" y="98" width="24" height="3" rx="1.5" fill="#bc8cff"/>
+  <text x="816" y="103" text-anchor="end" class="scope-tag">ALL-TIME</text>
+  <text x="656" y="122" class="tile-label">Forks</text>
+  <text x="656" y="154" class="tile-value" fill="#bc8cff">2</text>
+  <text x="656" y="174" class="tile-sub">Community copies</text>
 
-  <line x1="28" y1="202" x2="832" y2="202" stroke="#21262d" stroke-width="1"/>
-  <text x="28" y="226" class="section-kicker">MOST CLONED PUBLIC REPOSITORIES</text>
-  <text x="832" y="226" text-anchor="end" class="subtitle">Cumulative clones since 2026-12-12</text>
+  <line x1="28" y1="206" x2="832" y2="206" stroke="#21262d" stroke-width="1"/>
 
-  <text x="28" y="252" class="repo-name">VIctory-NVIDIA-LowStutter</text>
-  <rect x="276" y="242" width="332" height="9" rx="4.5" fill="#21262d"/>
-  <rect x="276" y="242" width="332" height="9" rx="4.5" fill="url(#blueGrad)"/>
-  <text x="832" y="252" text-anchor="end" class="repo-stat">586 clones · 704 downloads</text>
-  <text x="28" y="280" class="repo-name">librecodecs</text>
-  <rect x="276" y="270" width="332" height="9" rx="4.5" fill="#21262d"/>
-  <rect x="276" y="270" width="158" height="9" rx="4.5" fill="url(#blueGrad)"/>
-  <text x="832" y="280" text-anchor="end" class="repo-stat">279 clones · 57 downloads</text>
-  <text x="28" y="308" class="repo-name">cline-studio</text>
-  <rect x="276" y="298" width="332" height="9" rx="4.5" fill="#21262d"/>
-  <rect x="276" y="298" width="59" height="9" rx="4.5" fill="url(#blueGrad)"/>
-  <text x="832" y="308" text-anchor="end" class="repo-stat">104 clones · 3 downloads</text>
-  <text x="28" y="336" class="repo-name">Creality-PrintMelody</text>
-  <rect x="276" y="326" width="332" height="9" rx="4.5" fill="#21262d"/>
-  <rect x="276" y="326" width="50" height="9" rx="4.5" fill="url(#blueGrad)"/>
-  <text x="832" y="336" text-anchor="end" class="repo-stat">89 clones · 10 downloads</text>
-  <text x="28" y="364" class="repo-name">Creality-SparkX-CronoPrint</text>
-  <rect x="276" y="354" width="332" height="9" rx="4.5" fill="#21262d"/>
-  <rect x="276" y="354" width="42" height="9" rx="4.5" fill="url(#blueGrad)"/>
-  <text x="832" y="364" text-anchor="end" class="repo-stat">75 clones · 8 downloads</text>
+  <text x="28" y="232" class="section-kicker">MOST CLONED PUBLIC REPOSITORIES</text>
+  <text x="584" y="232" text-anchor="end" class="col-head">TOTAL</text>
+  <text x="652" y="232" text-anchor="end" class="col-head">14 DAYS</text>
+  <text x="752" y="232" text-anchor="end" class="col-head">DOWNLOADS</text>
+  <text x="832" y="232" text-anchor="end" class="col-head">STARS</text>
+  <line x1="28" y1="242" x2="832" y2="242" stroke="#21262d" stroke-width="0.75"/>
+
+  <text x="28" y="266" class="repo-name">VIctory-NVIDIA-LowStutter</text>
+  <rect x="264" y="257" width="244" height="9" rx="4.5" fill="#21262d"/>
+  <rect x="264" y="257" width="244" height="9" rx="4.5" fill="url(#blueGrad)"/>
+  <text x="584" y="266" text-anchor="end" class="col-primary">586</text>
+  <text x="652" y="266" text-anchor="end" class="col-muted">586</text>
+  <text x="752" y="266" text-anchor="end" class="col-green">704</text>
+  <text x="832" y="266" text-anchor="end" class="col-amber">3</text>
+  <line x1="28" y1="279" x2="832" y2="279" stroke="#21262d" stroke-width="0.75"/>
+  <text x="28" y="298" class="repo-name">librecodecs</text>
+  <rect x="264" y="289" width="244" height="9" rx="4.5" fill="#21262d"/>
+  <rect x="264" y="289" width="116" height="9" rx="4.5" fill="url(#blueGrad)"/>
+  <text x="584" y="298" text-anchor="end" class="col-primary">279</text>
+  <text x="652" y="298" text-anchor="end" class="col-muted">279</text>
+  <text x="752" y="298" text-anchor="end" class="col-green">57</text>
+  <text x="832" y="298" text-anchor="end" class="col-zero">—</text>
+  <line x1="28" y1="311" x2="832" y2="311" stroke="#21262d" stroke-width="0.75"/>
+  <text x="28" y="330" class="repo-name">cline-studio</text>
+  <rect x="264" y="321" width="244" height="9" rx="4.5" fill="#21262d"/>
+  <rect x="264" y="321" width="43" height="9" rx="4.5" fill="url(#blueGrad)"/>
+  <text x="584" y="330" text-anchor="end" class="col-primary">104</text>
+  <text x="652" y="330" text-anchor="end" class="col-muted">104</text>
+  <text x="752" y="330" text-anchor="end" class="col-green">3</text>
+  <text x="832" y="330" text-anchor="end" class="col-zero">—</text>
+  <line x1="28" y1="343" x2="832" y2="343" stroke="#21262d" stroke-width="0.75"/>
+  <text x="28" y="362" class="repo-name">Creality-PrintMelody</text>
+  <rect x="264" y="353" width="244" height="9" rx="4.5" fill="#21262d"/>
+  <rect x="264" y="353" width="37" height="9" rx="4.5" fill="url(#blueGrad)"/>
+  <text x="584" y="362" text-anchor="end" class="col-primary">89</text>
+  <text x="652" y="362" text-anchor="end" class="col-muted">89</text>
+  <text x="752" y="362" text-anchor="end" class="col-green">10</text>
+  <text x="832" y="362" text-anchor="end" class="col-zero">—</text>
+  <line x1="28" y1="375" x2="832" y2="375" stroke="#21262d" stroke-width="0.75"/>
+  <text x="28" y="394" class="repo-name">Creality-SparkX-CronoPrint</text>
+  <rect x="264" y="385" width="244" height="9" rx="4.5" fill="#21262d"/>
+  <rect x="264" y="385" width="31" height="9" rx="4.5" fill="url(#blueGrad)"/>
+  <text x="584" y="394" text-anchor="end" class="col-primary">75</text>
+  <text x="652" y="394" text-anchor="end" class="col-muted">75</text>
+  <text x="752" y="394" text-anchor="end" class="col-green">8</text>
+  <text x="832" y="394" text-anchor="end" class="col-zero">—</text>
+
+  <text x="28" y="424" class="footnote">Total clones archived daily since 2026-12-12 vs rolling 14-day window · Downloads &amp; stars are all-time GitHub totals</text>
 </svg>

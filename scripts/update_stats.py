@@ -265,79 +265,99 @@ def render_overview_svg(
     t = THEMES[theme_name]
     rows = top_cloned[:5]
     max_clones = max((r["total_clones"] for r in rows), default=1) or 1
-    height = 246 + max(len(rows), 1) * 28 + 14
+    row_pitch = 32
+    first_row_y = 266
+    footer_y = first_row_y + max(len(rows) - 1, 0) * row_pitch + 30
+    height = footer_y + 18
 
     tiles = [
         (
             "Git Clones",
+            "CUMULATIVE",
             format_int(summary["total_clones"]),
             f"{format_int(summary['clones_14d'])} in the last 14 days",
             t["accent_blue"],
         ),
         (
             "Release Downloads",
+            "ALL-TIME",
             format_int(summary["release_downloads"]),
-            "All-time release binaries",
+            "Published release binaries",
             t["accent_green"],
         ),
         (
             "Stars",
+            "ALL-TIME",
             format_int(summary["stars"]),
-            "All-time repo bookmarks",
+            "Repository bookmarks",
             t["accent_amber"],
         ),
         (
             "Forks",
+            "ALL-TIME",
             format_int(summary["forks"]),
-            "All-time community copies",
+            "Community copies",
             t["accent_purple"],
         ),
     ]
 
     tile_chunks: list[str] = []
-    for idx, (label, value, caption, accent) in enumerate(tiles):
+    for idx, (label, scope_tag, value, caption, accent) in enumerate(tiles):
         tx = 28 + idx * 204
         ty = 84
         tile_chunks.append(
-            f'  <rect x="{tx}" y="{ty}" width="192" height="100" rx="10" '
+            f'  <rect x="{tx}" y="{ty}" width="192" height="104" rx="10" '
             f'fill="{t["tile_bg"]}" stroke="{t["tile_border"]}" stroke-width="1"/>\n'
-            f'  <rect x="{tx + 16}" y="{ty + 14}" width="26" height="3" rx="1.5" fill="{accent}"/>\n'
-            f'  <text x="{tx + 16}" y="{ty + 35}" class="tile-label">{svg_escape(label)}</text>\n'
-            f'  <text x="{tx + 16}" y="{ty + 67}" class="tile-value" fill="{accent}">{svg_escape(value)}</text>\n'
-            f'  <text x="{tx + 16}" y="{ty + 86}" class="tile-sub">{svg_escape(caption)}</text>'
+            f'  <rect x="{tx + 16}" y="{ty + 14}" width="24" height="3" rx="1.5" fill="{accent}"/>\n'
+            f'  <text x="{tx + 176}" y="{ty + 19}" text-anchor="end" class="scope-tag">{svg_escape(scope_tag)}</text>\n'
+            f'  <text x="{tx + 16}" y="{ty + 38}" class="tile-label">{svg_escape(label)}</text>\n'
+            f'  <text x="{tx + 16}" y="{ty + 70}" class="tile-value" fill="{accent}">{svg_escape(value)}</text>\n'
+            f'  <text x="{tx + 16}" y="{ty + 90}" class="tile-sub">{svg_escape(caption)}</text>'
         )
 
     bar_chunks: list[str] = []
     for idx, repo in enumerate(rows):
-        ry = 252 + idx * 28
-        name_label = truncate_text(repo["name"], 29)
+        ry = first_row_y + idx * row_pitch
+        name_label = truncate_text(repo["name"], 27)
         ratio = repo["total_clones"] / max_clones if max_clones > 0 else 0.0
-        bar_w = max(8, round(332 * ratio)) if repo["total_clones"] > 0 else 0
-        dl = repo["release_downloads"]
-        if dl > 0:
-            right_text = (
-                f"{format_count(repo['total_clones'], 'clone', 'clones')} · "
-                f"{format_count(dl, 'download', 'downloads')}"
-            )
-        else:
-            right_text = format_count(repo["total_clones"], "clone", "clones")
+        bar_w = max(8, round(244 * ratio)) if repo["total_clones"] > 0 else 0
 
+        total_str = format_int(repo["total_clones"])
+        recent_str = format_int(repo["clones_14d"])
+        dl_str = format_int(repo["release_downloads"]) if repo["release_downloads"] > 0 else "—"
+        dl_cls = "col-green" if repo["release_downloads"] > 0 else "col-zero"
+        stars_str = format_int(repo["stars"]) if repo["stars"] > 0 else "—"
+        stars_cls = "col-amber" if repo["stars"] > 0 else "col-zero"
+
+        divider = (
+            f'  <line x1="28" y1="{ry + 13}" x2="832" y2="{ry + 13}" stroke="{t["divider"]}" stroke-width="0.75"/>\n'
+            if idx < len(rows) - 1
+            else ""
+        )
         bar_fill = (
-            f'  <rect x="276" y="{ry - 10}" width="{bar_w}" height="9" rx="4.5" fill="url(#blueGrad)"/>\n'
+            f'  <rect x="264" y="{ry - 9}" width="{bar_w}" height="9" rx="4.5" fill="url(#blueGrad)"/>\n'
             if bar_w > 0
             else ""
         )
         bar_chunks.append(
             f'  <text x="28" y="{ry}" class="repo-name">{svg_escape(name_label)}</text>\n'
-            f'  <rect x="276" y="{ry - 10}" width="332" height="9" rx="4.5" fill="{t["track_bg"]}"/>\n'
+            f'  <rect x="264" y="{ry - 9}" width="244" height="9" rx="4.5" fill="{t["track_bg"]}"/>\n'
             f"{bar_fill}"
-            f'  <text x="832" y="{ry}" text-anchor="end" class="repo-stat">{svg_escape(right_text)}</text>'
+            f'  <text x="584" y="{ry}" text-anchor="end" class="col-primary">{svg_escape(total_str)}</text>\n'
+            f'  <text x="652" y="{ry}" text-anchor="end" class="col-muted">{svg_escape(recent_str)}</text>\n'
+            f'  <text x="752" y="{ry}" text-anchor="end" class="{dl_cls}">{svg_escape(dl_str)}</text>\n'
+            f'  <text x="832" y="{ry}" text-anchor="end" class="{stars_cls}">{svg_escape(stars_str)}</text>\n'
+            f"{divider}".rstrip("\n")
         )
 
     subtitle = (
         f"{summary['public_repos']} active public repos · "
-        f"Clones accumulated since {tracking_since} · "
+        f"Clones archived since {tracking_since} · "
         "Downloads, stars & forks all-time"
+    )
+    footer_note = (
+        f"Total clones archived daily since {tracking_since} vs rolling 14-day window · "
+        "Downloads & stars are all-time GitHub totals"
     )
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="860" height="{height}" viewBox="0 0 860 {height}" role="img" aria-label="Public Repository Activity">
@@ -349,13 +369,20 @@ def render_overview_svg(
     <style>
       .title {{ font: 700 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_primary']}; }}
       .subtitle {{ font: 400 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_muted']}; }}
+      .footnote {{ font: 400 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_muted']}; }}
       .pill-text {{ font: 500 10.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: {t['text_muted']}; }}
+      .scope-tag {{ font: 600 9px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_muted']}; letter-spacing: 0.6px; }}
       .tile-label {{ font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_secondary']}; }}
-      .tile-value {{ font: 700 26px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }}
+      .tile-value {{ font: 700 26px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-variant-numeric: tabular-nums; }}
       .tile-sub {{ font: 400 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_muted']}; }}
       .section-kicker {{ font: 700 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_muted']}; letter-spacing: 0.7px; }}
+      .col-head {{ font: 700 9.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_muted']}; letter-spacing: 0.6px; }}
       .repo-name {{ font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_primary']}; }}
-      .repo-stat {{ font: 500 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_secondary']}; }}
+      .col-primary {{ font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_primary']}; font-variant-numeric: tabular-nums; }}
+      .col-muted {{ font: 500 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_muted']}; font-variant-numeric: tabular-nums; }}
+      .col-green {{ font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['accent_green']}; font-variant-numeric: tabular-nums; }}
+      .col-amber {{ font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['accent_amber']}; font-variant-numeric: tabular-nums; }}
+      .col-zero {{ font: 400 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_muted']}; opacity: 0.55; }}
     </style>
   </defs>
   <rect x="0.5" y="0.5" width="859" height="{height - 1}" rx="12" fill="{t['card_bg']}" stroke="{t['card_border']}" stroke-width="1"/>
@@ -370,11 +397,18 @@ def render_overview_svg(
 
 {chr(10).join(tile_chunks)}
 
-  <line x1="28" y1="202" x2="832" y2="202" stroke="{t['divider']}" stroke-width="1"/>
-  <text x="28" y="226" class="section-kicker">MOST CLONED PUBLIC REPOSITORIES</text>
-  <text x="832" y="226" text-anchor="end" class="subtitle">Cumulative clones since {svg_escape(tracking_since)}</text>
+  <line x1="28" y1="206" x2="832" y2="206" stroke="{t['divider']}" stroke-width="1"/>
+
+  <text x="28" y="232" class="section-kicker">MOST CLONED PUBLIC REPOSITORIES</text>
+  <text x="584" y="232" text-anchor="end" class="col-head">TOTAL</text>
+  <text x="652" y="232" text-anchor="end" class="col-head">14 DAYS</text>
+  <text x="752" y="232" text-anchor="end" class="col-head">DOWNLOADS</text>
+  <text x="832" y="232" text-anchor="end" class="col-head">STARS</text>
+  <line x1="28" y1="242" x2="832" y2="242" stroke="{t['divider']}" stroke-width="0.75"/>
 
 {chr(10).join(bar_chunks)}
+
+  <text x="28" y="{footer_y}" class="footnote">{svg_escape(footer_note)}</text>
 </svg>
 """
 
@@ -389,28 +423,40 @@ def render_views_svg(
     t = THEMES[theme_name]
     rows = top_viewed[:5]
     max_views = max((r["total_views"] for r in rows), default=1) or 1
-    height = 224
+    row_pitch = 32
+    first_row_y = 74
+    height = 248
 
     bar_chunks: list[str] = []
     for idx, repo in enumerate(rows):
-        ry = 68 + idx * 30
-        name_label = truncate_text(repo["name"], 26)
+        ry = first_row_y + idx * row_pitch
+        name_label = truncate_text(repo["name"], 27)
         ratio = repo["total_views"] / max_views if max_views > 0 else 0.0
-        bar_w = max(8, round(212 * ratio)) if repo["total_views"] > 0 else 0
-        view_word = "view" if repo["total_views"] == 1 else "views"
-        right_text = f"{format_int(repo['total_views'])} {view_word}"
+        bar_w = max(8, round(170 * ratio)) if repo["total_views"] > 0 else 0
 
+        total_str = format_int(repo["total_views"])
+        recent_str = format_int(repo["views_14d"])
+
+        divider = (
+            f'  <line x1="312" y1="{ry + 13}" x2="832" y2="{ry + 13}" stroke="{t["divider"]}" stroke-width="0.75"/>\n'
+            if idx < len(rows) - 1
+            else ""
+        )
         bar_fill = (
-            f'  <rect x="524" y="{ry - 9}" width="{bar_w}" height="9" rx="4.5" fill="url(#purpleGrad)"/>\n'
+            f'  <rect x="518" y="{ry - 9}" width="{bar_w}" height="9" rx="4.5" fill="url(#purpleGrad)"/>\n'
             if bar_w > 0
             else ""
         )
         bar_chunks.append(
-            f'  <text x="308" y="{ry}" class="repo-name">{svg_escape(name_label)}</text>\n'
-            f'  <rect x="524" y="{ry - 9}" width="212" height="9" rx="4.5" fill="{t["track_bg"]}"/>\n'
+            f'  <text x="312" y="{ry}" class="repo-name">{svg_escape(name_label)}</text>\n'
+            f'  <rect x="518" y="{ry - 9}" width="170" height="9" rx="4.5" fill="{t["track_bg"]}"/>\n'
             f"{bar_fill}"
-            f'  <text x="832" y="{ry}" text-anchor="end" class="repo-stat">{svg_escape(right_text)}</text>'
+            f'  <text x="758" y="{ry}" text-anchor="end" class="col-primary">{svg_escape(total_str)}</text>\n'
+            f'  <text x="832" y="{ry}" text-anchor="end" class="col-muted">{svg_escape(recent_str)}</text>\n'
+            f"{divider}".rstrip("\n")
         )
+
+    footer_note = f"Cumulative views archived daily since {tracking_since} vs rolling 14-day window"
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="860" height="{height}" viewBox="0 0 860 {height}" role="img" aria-label="Repository Page Views">
   <defs>
@@ -421,12 +467,16 @@ def render_views_svg(
     <style>
       .title {{ font: 700 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_primary']}; }}
       .subtitle {{ font: 400 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_muted']}; }}
-      .tile-label {{ font: 600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_muted']}; }}
-      .tile-value-accent {{ font: 700 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['accent_purple']}; }}
-      .tile-value {{ font: 700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_primary']}; }}
+      .footnote {{ font: 400 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_muted']}; }}
+      .scope-tag {{ font: 600 9px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_muted']}; letter-spacing: 0.6px; }}
+      .tile-label {{ font: 600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_secondary']}; }}
+      .tile-value-accent {{ font: 700 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['accent_purple']}; font-variant-numeric: tabular-nums; }}
+      .tile-value {{ font: 700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_primary']}; font-variant-numeric: tabular-nums; }}
       .section-kicker {{ font: 700 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_muted']}; letter-spacing: 0.7px; }}
+      .col-head {{ font: 700 9.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_muted']}; letter-spacing: 0.6px; }}
       .repo-name {{ font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_primary']}; }}
-      .repo-stat {{ font: 500 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_secondary']}; }}
+      .col-primary {{ font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_primary']}; font-variant-numeric: tabular-nums; }}
+      .col-muted {{ font: 500 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_muted']}; font-variant-numeric: tabular-nums; }}
     </style>
   </defs>
   <rect x="0.5" y="0.5" width="859" height="{height - 1}" rx="12" fill="{t['card_bg']}" stroke="{t['card_border']}" stroke-width="1"/>
@@ -434,18 +484,28 @@ def render_views_svg(
   <text x="28" y="34" class="title">Repository Page Views</text>
   <text x="28" y="52" class="subtitle">Browser visits to public repo pages</text>
 
-  <rect x="28" y="68" width="232" height="62" rx="10" fill="{t['tile_bg']}" stroke="{t['tile_border']}" stroke-width="1"/>
-  <text x="44" y="88" class="tile-label">Total Views (since {svg_escape(tracking_since)})</text>
-  <text x="44" y="118" class="tile-value-accent">{svg_escape(format_int(summary['total_views']))}</text>
+  <rect x="28" y="68" width="236" height="72" rx="10" fill="{t['tile_bg']}" stroke="{t['tile_border']}" stroke-width="1"/>
+  <rect x="44" y="80" width="24" height="3" rx="1.5" fill="{t['accent_purple']}"/>
+  <text x="248" y="85" text-anchor="end" class="scope-tag">SINCE {svg_escape(tracking_since)}</text>
+  <text x="44" y="102" class="tile-label">Total Page Views</text>
+  <text x="44" y="130" class="tile-value-accent">{svg_escape(format_int(summary['total_views']))}</text>
 
-  <rect x="28" y="142" width="232" height="60" rx="10" fill="{t['tile_bg']}" stroke="{t['tile_border']}" stroke-width="1"/>
-  <text x="44" y="162" class="tile-label">Views in the Last 14 Days</text>
-  <text x="44" y="190" class="tile-value">{svg_escape(format_int(summary['views_14d']))}</text>
+  <rect x="28" y="152" width="236" height="72" rx="10" fill="{t['tile_bg']}" stroke="{t['tile_border']}" stroke-width="1"/>
+  <rect x="44" y="164" width="24" height="3" rx="1.5" fill="{t['text_muted']}" opacity="0.45"/>
+  <text x="248" y="169" text-anchor="end" class="scope-tag">ROLLING</text>
+  <text x="44" y="186" class="tile-label">Last 14 Days</text>
+  <text x="44" y="214" class="tile-value">{svg_escape(format_int(summary['views_14d']))}</text>
 
-  <line x1="284" y1="24" x2="284" y2="200" stroke="{t['divider']}" stroke-width="1"/>
+  <line x1="288" y1="24" x2="288" y2="224" stroke="{t['divider']}" stroke-width="1"/>
 
-  <text x="308" y="34" class="section-kicker">MOST VISITED PUBLIC REPOSITORIES</text>
+  <text x="312" y="34" class="section-kicker">MOST VISITED PUBLIC REPOSITORIES</text>
+  <text x="758" y="34" text-anchor="end" class="col-head">TOTAL</text>
+  <text x="832" y="34" text-anchor="end" class="col-head">14 DAYS</text>
+  <line x1="312" y1="46" x2="832" y2="46" stroke="{t['divider']}" stroke-width="0.75"/>
+
 {chr(10).join(bar_chunks)}
+
+  <text x="312" y="230" class="footnote">{svg_escape(footer_note)}</text>
 </svg>
 """
 

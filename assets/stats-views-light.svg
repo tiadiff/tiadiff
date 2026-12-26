@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="224" viewBox="0 0 860 224" role="img" aria-label="Repository Page Views">
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="248" viewBox="0 0 860 248" role="img" aria-label="Repository Page Views">
   <defs>
     <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#8250df"/>
@@ -7,48 +7,71 @@
     <style>
       .title { font: 700 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
       .subtitle { font: 400 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #656d76; }
-      .tile-label { font: 600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #656d76; }
-      .tile-value-accent { font: 700 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8250df; }
-      .tile-value { font: 700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
+      .footnote { font: 400 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #656d76; }
+      .scope-tag { font: 600 9px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #656d76; letter-spacing: 0.6px; }
+      .tile-label { font: 600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #32383f; }
+      .tile-value-accent { font: 700 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8250df; font-variant-numeric: tabular-nums; }
+      .tile-value { font: 700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; font-variant-numeric: tabular-nums; }
       .section-kicker { font: 700 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #656d76; letter-spacing: 0.7px; }
+      .col-head { font: 700 9.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #656d76; letter-spacing: 0.6px; }
       .repo-name { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
-      .repo-stat { font: 500 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #32383f; }
+      .col-primary { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; font-variant-numeric: tabular-nums; }
+      .col-muted { font: 500 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #656d76; font-variant-numeric: tabular-nums; }
     </style>
   </defs>
-  <rect x="0.5" y="0.5" width="859" height="223" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="859" height="247" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
 
   <text x="28" y="34" class="title">Repository Page Views</text>
   <text x="28" y="52" class="subtitle">Browser visits to public repo pages</text>
 
-  <rect x="28" y="68" width="232" height="62" rx="10" fill="#f6f8fa" stroke="#d8dee4" stroke-width="1"/>
-  <text x="44" y="88" class="tile-label">Total Views (since 2026-12-12)</text>
-  <text x="44" y="118" class="tile-value-accent">303</text>
+  <rect x="28" y="68" width="236" height="72" rx="10" fill="#f6f8fa" stroke="#d8dee4" stroke-width="1"/>
+  <rect x="44" y="80" width="24" height="3" rx="1.5" fill="#8250df"/>
+  <text x="248" y="85" text-anchor="end" class="scope-tag">SINCE 2026-12-12</text>
+  <text x="44" y="102" class="tile-label">Total Page Views</text>
+  <text x="44" y="130" class="tile-value-accent">303</text>
 
-  <rect x="28" y="142" width="232" height="60" rx="10" fill="#f6f8fa" stroke="#d8dee4" stroke-width="1"/>
-  <text x="44" y="162" class="tile-label">Views in the Last 14 Days</text>
-  <text x="44" y="190" class="tile-value">303</text>
+  <rect x="28" y="152" width="236" height="72" rx="10" fill="#f6f8fa" stroke="#d8dee4" stroke-width="1"/>
+  <rect x="44" y="164" width="24" height="3" rx="1.5" fill="#656d76" opacity="0.45"/>
+  <text x="248" y="169" text-anchor="end" class="scope-tag">ROLLING</text>
+  <text x="44" y="186" class="tile-label">Last 14 Days</text>
+  <text x="44" y="214" class="tile-value">303</text>
 
-  <line x1="284" y1="24" x2="284" y2="200" stroke="#e5e9ee" stroke-width="1"/>
+  <line x1="288" y1="24" x2="288" y2="224" stroke="#e5e9ee" stroke-width="1"/>
 
-  <text x="308" y="34" class="section-kicker">MOST VISITED PUBLIC REPOSITORIES</text>
-  <text x="308" y="68" class="repo-name">VIctory-NVIDIA-LowStutter</text>
-  <rect x="524" y="59" width="212" height="9" rx="4.5" fill="#eaeef2"/>
-  <rect x="524" y="59" width="212" height="9" rx="4.5" fill="url(#purpleGrad)"/>
-  <text x="832" y="68" text-anchor="end" class="repo-stat">208 views</text>
-  <text x="308" y="98" class="repo-name">DesktopStreamer</text>
-  <rect x="524" y="89" width="212" height="9" rx="4.5" fill="#eaeef2"/>
-  <rect x="524" y="89" width="25" height="9" rx="4.5" fill="url(#purpleGrad)"/>
-  <text x="832" y="98" text-anchor="end" class="repo-stat">25 views</text>
-  <text x="308" y="128" class="repo-name">MacTorrent</text>
-  <rect x="524" y="119" width="212" height="9" rx="4.5" fill="#eaeef2"/>
-  <rect x="524" y="119" width="20" height="9" rx="4.5" fill="url(#purpleGrad)"/>
-  <text x="832" y="128" text-anchor="end" class="repo-stat">20 views</text>
-  <text x="308" y="158" class="repo-name">Guitar-NeurAmpli</text>
-  <rect x="524" y="149" width="212" height="9" rx="4.5" fill="#eaeef2"/>
-  <rect x="524" y="149" width="8" height="9" rx="4.5" fill="url(#purpleGrad)"/>
-  <text x="832" y="158" text-anchor="end" class="repo-stat">5 views</text>
-  <text x="308" y="188" class="repo-name">WiFi-Sniffer</text>
-  <rect x="524" y="179" width="212" height="9" rx="4.5" fill="#eaeef2"/>
-  <rect x="524" y="179" width="8" height="9" rx="4.5" fill="url(#purpleGrad)"/>
-  <text x="832" y="188" text-anchor="end" class="repo-stat">5 views</text>
+  <text x="312" y="34" class="section-kicker">MOST VISITED PUBLIC REPOSITORIES</text>
+  <text x="758" y="34" text-anchor="end" class="col-head">TOTAL</text>
+  <text x="832" y="34" text-anchor="end" class="col-head">14 DAYS</text>
+  <line x1="312" y1="46" x2="832" y2="46" stroke="#e5e9ee" stroke-width="0.75"/>
+
+  <text x="312" y="74" class="repo-name">VIctory-NVIDIA-LowStutter</text>
+  <rect x="518" y="65" width="170" height="9" rx="4.5" fill="#eaeef2"/>
+  <rect x="518" y="65" width="170" height="9" rx="4.5" fill="url(#purpleGrad)"/>
+  <text x="758" y="74" text-anchor="end" class="col-primary">208</text>
+  <text x="832" y="74" text-anchor="end" class="col-muted">208</text>
+  <line x1="312" y1="87" x2="832" y2="87" stroke="#e5e9ee" stroke-width="0.75"/>
+  <text x="312" y="106" class="repo-name">DesktopStreamer</text>
+  <rect x="518" y="97" width="170" height="9" rx="4.5" fill="#eaeef2"/>
+  <rect x="518" y="97" width="20" height="9" rx="4.5" fill="url(#purpleGrad)"/>
+  <text x="758" y="106" text-anchor="end" class="col-primary">25</text>
+  <text x="832" y="106" text-anchor="end" class="col-muted">25</text>
+  <line x1="312" y1="119" x2="832" y2="119" stroke="#e5e9ee" stroke-width="0.75"/>
+  <text x="312" y="138" class="repo-name">MacTorrent</text>
+  <rect x="518" y="129" width="170" height="9" rx="4.5" fill="#eaeef2"/>
+  <rect x="518" y="129" width="16" height="9" rx="4.5" fill="url(#purpleGrad)"/>
+  <text x="758" y="138" text-anchor="end" class="col-primary">20</text>
+  <text x="832" y="138" text-anchor="end" class="col-muted">20</text>
+  <line x1="312" y1="151" x2="832" y2="151" stroke="#e5e9ee" stroke-width="0.75"/>
+  <text x="312" y="170" class="repo-name">Guitar-NeurAmpli</text>
+  <rect x="518" y="161" width="170" height="9" rx="4.5" fill="#eaeef2"/>
+  <rect x="518" y="161" width="8" height="9" rx="4.5" fill="url(#purpleGrad)"/>
+  <text x="758" y="170" text-anchor="end" class="col-primary">5</text>
+  <text x="832" y="170" text-anchor="end" class="col-muted">5</text>
+  <line x1="312" y1="183" x2="832" y2="183" stroke="#e5e9ee" stroke-width="0.75"/>
+  <text x="312" y="202" class="repo-name">WiFi-Sniffer</text>
+  <rect x="518" y="193" width="170" height="9" rx="4.5" fill="#eaeef2"/>
+  <rect x="518" y="193" width="8" height="9" rx="4.5" fill="url(#purpleGrad)"/>
+  <text x="758" y="202" text-anchor="end" class="col-primary">5</text>
+  <text x="832" y="202" text-anchor="end" class="col-muted">5</text>
+
+  <text x="312" y="230" class="footnote">Cumulative views archived daily since 2026-12-12 vs rolling 14-day window</text>
 </svg>

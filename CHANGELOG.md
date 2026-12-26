@@ -9,3 +9,4 @@
 ### Changed
 - Redesigned profile README layout with theme-aware dark/light SVG cards at the top, removed unique metrics, separated repository page views into a dedicated bottom section, and added clearer concise metric explanations.
 - Simplified README output to display only the two theme-aware stats SVG cards and the last-updated timestamp.
+- Added aligned cumulative total, 14-day, and all-time per-repository columns with scope tags to both SVG stat cards.
