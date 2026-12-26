@@ -1,0 +1,271 @@
+#!/usr/bin/env python3
+"""Silent local cron runner for updating and pushing GitHub public repo stats.
+
+Designed to be invoked by Windows Task Scheduler via pythonw.exe (zero console
+window popup) or interactively via setup-cron-stats.bat (--verbose).
+Uses the already-authenticated GitHub CLI (gh) keyring token in memory so no
+personal access tokens or secrets need to be stored on disk.
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import shutil
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+REPO_ROOT = SCRIPT_DIR.parent
+LOG_DIR = REPO_ROOT / "logs"
+LOG_FILE = LOG_DIR / "stats-cron.log"
+LOCK_FILE = LOG_DIR / ".cron.lock"
+MAX_LOG_LINES = 300
+STALE_LOCK_SECONDS = 30 * 60
+
+BOT_NAME = "github-actions[bot]"
+BOT_EMAIL = "41898282+github-actions[bot]@users.noreply.github.com"
+
+sys.path.insert(0, str(SCRIPT_DIR))
+import update_stats  # noqa: E402
+
+
+def _creation_flags() -> int:
+    if os.name == "nt":
+        return getattr(subprocess, "CREATE_NO_WINDOW", 0)
+    return 0
+
+
+def find_executable(preferred_paths: list[str], fallback_name: str) -> str:
+    for candidate in preferred_paths:
+        if Path(candidate).is_file():
+            return candidate
+    found = shutil.which(fallback_name)
+    if found:
+        return found
+    raise FileNotFoundError(f"Required executable not found: {fallback_name}")
+
+
+def find_git() -> str:
+    return find_executable(
+        [
+            r"C:\Program Files\Git\cmd\git.exe",
+            r"C:\Program Files\Git\bin\git.exe",
+        ],
+        "git",
+    )
+
+
+def find_gh() -> str:
+    return find_executable(
+        [
+            r"C:\Program Files\GitHub CLI\gh.exe",
+            str(Path.home() / "AppData" / "Local" / "Programs" / "GitHub CLI" / "gh.exe"),
+        ],
+        "gh",
+    )
+
+
+class Logger:
+    def __init__(self, verbose: bool) -> None:
+        self.verbose = verbose
+        LOG_DIR.mkdir(parents=True, exist_ok=True)
+
+    def log(self, message: str, *, error: bool = False) -> None:
+        stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+        line = f"[{stamp}] {message}"
+        with LOG_FILE.open("a", encoding="utf-8", newline="\n") as handle:
+            handle.write(line + "\n")
+        if self.verbose:
+            stream = sys.stderr if error else sys.stdout
+            print(line, file=stream, flush=True)
+
+    def trim(self) -> None:
+        if not LOG_FILE.exists():
+            return
+        lines = LOG_FILE.read_text(encoding="utf-8", errors="replace").splitlines()
+        if len(lines) > MAX_LOG_LINES:
+            LOG_FILE.write_text(
+                "\n".join(lines[-MAX_LOG_LINES:]) + "\n",
+                encoding="utf-8",
+                newline="\n",
+            )
+
+
+def acquire_lock() -> bool:
+    LOG_DIR.mkdir(parents=True, exist_ok=True)
+    if LOCK_FILE.exists():
+        age = time.time() - LOCK_FILE.stat().st_mtime
+        if age < STALE_LOCK_SECONDS:
+            return False
+        LOCK_FILE.unlink(missing_ok=True)
+    LOCK_FILE.write_text(str(os.getpid()), encoding="utf-8")
+    return True
+
+
+def release_lock() -> None:
+    LOCK_FILE.unlink(missing_ok=True)
+
+
+def run_cmd(
+    args: list[str],
+    *,
+    cwd: Path = REPO_ROOT,
+    check: bool = True,
+) -> subprocess.CompletedProcess[str]:
+    env = os.environ.copy()
+    env["GIT_TERMINAL_PROMPT"] = "0"
+    result = subprocess.run(
+        args,
+        cwd=str(cwd),
+        env=env,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        creationflags=_creation_flags(),
+    )
+    if check and result.returncode != 0:
+        detail = (result.stderr or result.stdout or "").strip()
+        raise RuntimeError(f"Command failed ({result.returncode}): {' '.join(args)} | {detail}")
+    return result
+
+
+def wait_for_github_network(logger: Logger, max_wait_seconds: int = 60) -> None:
+    """Wait briefly for network connectivity (e.g. right after Windows boot/wake)."""
+    deadline = time.monotonic() + max_wait_seconds
+    attempt = 0
+    while True:
+        attempt += 1
+        req = urllib.request.Request(
+            "https://api.github.com/zen",
+            headers={"User-Agent": "tiadiff-local-cron"},
+            method="GET",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=10):
+                return
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            if time.monotonic() >= deadline:
+                raise RuntimeError(f"GitHub unreachable after {max_wait_seconds}s: {exc}") from exc
+            if attempt == 1:
+                logger.log("Waiting for network connectivity to api.github.com...")
+            time.sleep(5)
+
+
+def get_gh_token(gh_exe: str) -> str:
+    res = run_cmd([gh_exe, "auth", "token"], check=False)
+    token = res.stdout.strip()
+    if res.returncode != 0 or not token:
+        raise RuntimeError(
+            "GitHub CLI is not authenticated. Run 'gh auth login' and try again."
+        )
+    return token
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Run local GitHub public repo stats update.")
+    parser.add_argument("--username", default=os.environ.get("GITHUB_USERNAME", "tiadiff"))
+    parser.add_argument("--exclude", default=os.environ.get("EXCLUDE_REPOS", "tiadiff"))
+    parser.add_argument("--top", type=int, default=int(os.environ.get("TOP_REPOS_LIMIT", "10")))
+    parser.add_argument("--branch", default="main")
+    parser.add_argument("--verbose", action="store_true", help="Echo log output to console.")
+    parser.add_argument("--dry-run", action="store_true", help="Fetch stats without writing or pushing.")
+    parser.add_argument("--no-push", action="store_true", help="Update and commit locally without pushing.")
+    args = parser.parse_args()
+
+    logger = Logger(verbose=args.verbose)
+
+    if not acquire_lock():
+        logger.log("Another stats update is already running; skipping.")
+        return 0
+
+    try:
+        git_exe = find_git()
+        gh_exe = find_gh()
+        logger.log(f"Starting stats update for '{args.username}' (dry_run={args.dry_run}).")
+
+        wait_for_github_network(logger)
+        token = get_gh_token(gh_exe)
+
+        if not args.dry_run:
+            logger.log(f"Syncing local repository with origin/{args.branch}...")
+            try:
+                run_cmd([git_exe, "pull", "--rebase", "--autostash", "origin", args.branch])
+            except Exception:
+                run_cmd([git_exe, "rebase", "--abort"], check=False)
+                raise
+
+        exclude_set = {item.strip().lower() for item in args.exclude.split(",") if item.strip()}
+        result = update_stats.collect_and_update(
+            username=args.username,
+            token=token,
+            exclude_repos=exclude_set,
+            data_path=REPO_ROOT / "data" / "traffic_history.json",
+            readme_path=REPO_ROOT / "README.md",
+            top_limit=max(1, args.top),
+            dry_run=args.dry_run,
+        )
+
+        s = result["summary"]
+        logger.log(
+            f"Stats collected ({s['public_repos']} public repos) | "
+            f"Clones: {s['total_clones']} (14d: {s['clones_14d']}) | "
+            f"Views: {s['total_views']} (14d: {s['views_14d']}) | "
+            f"Release downloads: {s['release_downloads']} | "
+            f"Stars: {s['stars']} | Forks: {s['forks']} | "
+            f"Updated: {result['updated_at']}"
+        )
+
+        if args.dry_run:
+            logger.log("Dry run complete; no files or git commits were modified.")
+            return 0
+
+        run_cmd([git_exe, "add", "README.md", "data/traffic_history.json"])
+        diff_check = run_cmd([git_exe, "diff", "--cached", "--quiet"], check=False)
+        if diff_check.returncode == 1:
+            run_cmd(
+                [
+                    git_exe,
+                    "-c",
+                    f"user.name={BOT_NAME}",
+                    "-c",
+                    f"user.email={BOT_EMAIL}",
+                    "commit",
+                    "-m",
+                    "chore(stats): update public repository statistics",
+                ]
+            )
+            logger.log("Committed updated README.md and data/traffic_history.json.")
+        else:
+            logger.log("No new stats diff to commit.")
+
+        if args.no_push:
+            logger.log("Skipping git push (--no-push).")
+            return 0
+
+        ahead = run_cmd(
+            [git_exe, "rev-list", "--count", f"origin/{args.branch}..HEAD"]
+        ).stdout.strip()
+        if ahead.isdigit() and int(ahead) > 0:
+            run_cmd([git_exe, "push", "origin", args.branch])
+            logger.log(f"Pushed {ahead} commit(s) to origin/{args.branch}.")
+        else:
+            logger.log(f"Branch '{args.branch}' is already up to date with origin.")
+
+        return 0
+    except Exception as exc:
+        logger.log(f"ERROR: {exc}", error=True)
+        return 1
+    finally:
+        logger.trim()
+        release_lock()
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
