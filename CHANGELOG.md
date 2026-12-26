@@ -16,6 +16,10 @@
 - Added Italian GMT date/time to the README last-updated line and enlarged the top SVG card updated-timestamp pill to 13px.
 - Converted the Italian README timestamp to Europe/Rome local time with automatic GMT+1/GMT+2 daylight saving support.
 - Switched SVG repository progress bars from linear to square-root scaling so smaller repositories remain clearly visible alongside top outliers.
+- Replaced gray text with crisp white text across dark-mode SVG cards for maximum readability.
+
+### Removed
+- Removed the redundant top-right `Updated ... UTC` pill from the Public Repository Activity SVG card.
 
 ### Removed
 - Removed the redundant top-right `Updated ... UTC` pill from the Public Repository Activity SVG card.
