@@ -208,8 +208,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command ^
   "$arg = [char]34 + $scriptPath + [char]34; " ^
   "if ($env:ENABLE_NOTIFY -eq '1') { $arg = $arg + ' --notify' }; " ^
   "$hours = [int]$env:INTERVAL_HOURS; " ^
+  "$firstRun = if ($env:RUN_NOW -eq '1') { (Get-Date).AddHours($hours) } else { (Get-Date).AddMinutes(1) }; " ^
   "$action = New-ScheduledTaskAction -Execute $env:PYTHONW_EXE -Argument $arg -WorkingDirectory $env:REPO_DIR; " ^
-  "$trigger = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(1) -RepetitionInterval (New-TimeSpan -Hours $hours); " ^
+  "$trigger = New-ScheduledTaskTrigger -Once -At $firstRun -RepetitionInterval (New-TimeSpan -Hours $hours); " ^
   "$settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 10) -RestartCount 2 -RestartInterval (New-TimeSpan -Minutes 15) -MultipleInstances IgnoreNew; " ^
   "$principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType Interactive -RunLevel Limited; " ^
   "Register-ScheduledTask -TaskName $env:TASK_NAME -Action $action -Trigger $trigger -Settings $settings -Principal $principal -Description ('Silent update of tiadiff public repository traffic and stats every ' + $hours + ' hour(s)') -Force | Out-Null; " ^

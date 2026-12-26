@@ -19,9 +19,15 @@
 - Switched SVG repository progress bars from linear to square-root scaling so smaller repositories remain clearly visible alongside top outliers.
 - Replaced gray text with crisp white text across dark-mode SVG cards for maximum readability.
 
+### Fixed
+- Scheduled first automatic run after the configured hour interval when an immediate sync is selected, preventing lock-file collisions with step 3.
+
 ### Removed
 - Removed the redundant top-right `Updated ... UTC` pill from the Public Repository Activity SVG card.
 - Removed the `Public Repository Activity` title from the top SVG card and tightened vertical spacing.
+
+### Fixed
+- Scheduled first automatic run after the configured hour interval when an immediate sync is selected, preventing lock-file collisions with step 3.
 
 ### Removed
 - Removed the redundant top-right `Updated ... UTC` pill from the Public Repository Activity SVG card.
