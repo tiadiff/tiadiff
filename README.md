@@ -1,4 +1,4 @@
-## Tiadiff's Featured Project
+## Featured Project
 
 ### [VIctory-NVIDIA-LowStutter](https://github.com/tiadiff/VIctory-NVIDIA-LowStutter)
 [![Stars](https://img.shields.io/github/stars/tiadiff/VIctory-NVIDIA-LowStutter?style=flat)](https://github.com/tiadiff/VIctory-NVIDIA-LowStutter/stargazers) 
