@@ -73,7 +73,7 @@
   <line x1="28" y1="286" x2="832" y2="286" stroke="#21262d" stroke-width="0.75"/>
   <text x="28" y="305" class="repo-name">cline-studio</text>
   <rect x="268" y="296" width="240" height="9" rx="4.5" fill="#21262d"/>
-  <rect x="268" y="296" width="89" height="9" rx="4.5" fill="url(#blueGrad)"/>
+  <rect x="268" y="296" width="147" height="9" rx="4.5" fill="url(#blueGrad)"/>
   <text x="584" y="305" text-anchor="end" class="col-primary">104</text>
   <text x="652" y="305" text-anchor="end" class="col-muted">104</text>
   <text x="752" y="305" text-anchor="end" class="col-green">3</text>
@@ -81,7 +81,7 @@
   <line x1="28" y1="317" x2="832" y2="317" stroke="#21262d" stroke-width="0.75"/>
   <text x="28" y="336" class="repo-name">Creality-PrintMelody</text>
   <rect x="268" y="327" width="240" height="9" rx="4.5" fill="#21262d"/>
-  <rect x="268" y="327" width="77" height="9" rx="4.5" fill="url(#blueGrad)"/>
+  <rect x="268" y="327" width="136" height="9" rx="4.5" fill="url(#blueGrad)"/>
   <text x="584" y="336" text-anchor="end" class="col-primary">89</text>
   <text x="652" y="336" text-anchor="end" class="col-muted">89</text>
   <text x="752" y="336" text-anchor="end" class="col-green">10</text>
@@ -89,7 +89,7 @@
   <line x1="28" y1="348" x2="832" y2="348" stroke="#21262d" stroke-width="0.75"/>
   <text x="28" y="367" class="repo-name">Creality-SparkX-CronoPrint</text>
   <rect x="268" y="358" width="240" height="9" rx="4.5" fill="#21262d"/>
-  <rect x="268" y="358" width="65" height="9" rx="4.5" fill="url(#blueGrad)"/>
+  <rect x="268" y="358" width="124" height="9" rx="4.5" fill="url(#blueGrad)"/>
   <text x="584" y="367" text-anchor="end" class="col-primary">75</text>
   <text x="652" y="367" text-anchor="end" class="col-muted">75</text>
   <text x="752" y="367" text-anchor="end" class="col-green">8</text>
@@ -97,7 +97,7 @@
   <line x1="28" y1="379" x2="832" y2="379" stroke="#21262d" stroke-width="0.75"/>
   <text x="28" y="398" class="repo-name">SPARKX-i7-CFS-Nano-CAD-Fi…</text>
   <rect x="268" y="389" width="240" height="9" rx="4.5" fill="#21262d"/>
-  <rect x="268" y="389" width="36" height="9" rx="4.5" fill="url(#blueGrad)"/>
+  <rect x="268" y="389" width="93" height="9" rx="4.5" fill="url(#blueGrad)"/>
   <text x="584" y="398" text-anchor="end" class="col-primary">42</text>
   <text x="652" y="398" text-anchor="end" class="col-muted">42</text>
   <text x="752" y="398" text-anchor="end" class="col-zero">—</text>
@@ -105,7 +105,7 @@
   <line x1="28" y1="410" x2="832" y2="410" stroke="#21262d" stroke-width="0.75"/>
   <text x="28" y="429" class="repo-name">creality-sparkx-widgety</text>
   <rect x="268" y="420" width="240" height="9" rx="4.5" fill="#21262d"/>
-  <rect x="268" y="420" width="28" height="9" rx="4.5" fill="url(#blueGrad)"/>
+  <rect x="268" y="420" width="81" height="9" rx="4.5" fill="url(#blueGrad)"/>
   <text x="584" y="429" text-anchor="end" class="col-primary">32</text>
   <text x="652" y="429" text-anchor="end" class="col-muted">32</text>
   <text x="752" y="429" text-anchor="end" class="col-green">5</text>
@@ -113,7 +113,7 @@
   <line x1="28" y1="441" x2="832" y2="441" stroke="#21262d" stroke-width="0.75"/>
   <text x="28" y="460" class="repo-name">IT_Deliveroo-Rider-P.IVA</text>
   <rect x="268" y="451" width="240" height="9" rx="4.5" fill="#21262d"/>
-  <rect x="268" y="451" width="15" height="9" rx="4.5" fill="url(#blueGrad)"/>
+  <rect x="268" y="451" width="61" height="9" rx="4.5" fill="url(#blueGrad)"/>
   <text x="584" y="460" text-anchor="end" class="col-primary">18</text>
   <text x="652" y="460" text-anchor="end" class="col-muted">18</text>
   <text x="752" y="460" text-anchor="end" class="col-zero">—</text>
@@ -121,7 +121,7 @@
   <line x1="28" y1="472" x2="832" y2="472" stroke="#21262d" stroke-width="0.75"/>
   <text x="28" y="491" class="repo-name">Creality-SparkX-PenPlotter</text>
   <rect x="268" y="482" width="240" height="9" rx="4.5" fill="#21262d"/>
-  <rect x="268" y="482" width="12" height="9" rx="4.5" fill="url(#blueGrad)"/>
+  <rect x="268" y="482" width="54" height="9" rx="4.5" fill="url(#blueGrad)"/>
   <text x="584" y="491" text-anchor="end" class="col-primary">14</text>
   <text x="652" y="491" text-anchor="end" class="col-muted">14</text>
   <text x="752" y="491" text-anchor="end" class="col-green">6</text>
@@ -129,7 +129,7 @@
   <line x1="28" y1="503" x2="832" y2="503" stroke="#21262d" stroke-width="0.75"/>
   <text x="28" y="522" class="repo-name">Guitar-NeurAmpli</text>
   <rect x="268" y="513" width="240" height="9" rx="4.5" fill="#21262d"/>
-  <rect x="268" y="513" width="11" height="9" rx="4.5" fill="url(#blueGrad)"/>
+  <rect x="268" y="513" width="52" height="9" rx="4.5" fill="url(#blueGrad)"/>
   <text x="584" y="522" text-anchor="end" class="col-primary">13</text>
   <text x="652" y="522" text-anchor="end" class="col-muted">13</text>
   <text x="752" y="522" text-anchor="end" class="col-green">16</text>
@@ -137,7 +137,7 @@
   <line x1="28" y1="534" x2="832" y2="534" stroke="#21262d" stroke-width="0.75"/>
   <text x="28" y="553" class="repo-name">MacTorrent</text>
   <rect x="268" y="544" width="240" height="9" rx="4.5" fill="#21262d"/>
-  <rect x="268" y="544" width="10" height="9" rx="4.5" fill="url(#blueGrad)"/>
+  <rect x="268" y="544" width="50" height="9" rx="4.5" fill="url(#blueGrad)"/>
   <text x="584" y="553" text-anchor="end" class="col-primary">12</text>
   <text x="652" y="553" text-anchor="end" class="col-muted">12</text>
   <text x="752" y="553" text-anchor="end" class="col-green">82</text>

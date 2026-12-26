@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import math
 import os
 import re
 import sys
@@ -342,6 +343,14 @@ def svg_escape(text: str) -> str:
     return html.escape(text, quote=True)
 
 
+def bar_width(value: int, max_value: int, track_width: int) -> int:
+    """Compute a square-root scaled bar width so skewed top values do not squash smaller bars."""
+    if value <= 0 or max_value <= 0:
+        return 0
+    ratio = math.sqrt(value / max_value)
+    return max(10, min(track_width, round(track_width * ratio)))
+
+
 def render_overview_svg(
     theme_name: str,
     summary: dict[str, int],
@@ -407,8 +416,7 @@ def render_overview_svg(
     for idx, repo in enumerate(rows):
         ry = first_row_y + idx * row_pitch
         name_label = truncate_text(repo["name"], 26)
-        ratio = repo["total_clones"] / max_clones if max_clones > 0 else 0.0
-        bar_w = max(8, round(240 * ratio)) if repo["total_clones"] > 0 else 0
+        bar_w = bar_width(repo["total_clones"], max_clones, 240)
 
         total_str = format_int(repo["total_clones"])
         recent_str = format_int(repo["clones_14d"])
@@ -522,8 +530,7 @@ def render_views_svg(
     for idx, repo in enumerate(rows):
         ry = first_row_y + idx * row_pitch
         name_label = truncate_text(repo["name"], 26)
-        ratio = repo["total_views"] / max_views if max_views > 0 else 0.0
-        bar_w = max(8, round(170 * ratio)) if repo["total_views"] > 0 else 0
+        bar_w = bar_width(repo["total_views"], max_views, 170)
 
         total_str = format_int(repo["total_views"])
         recent_str = format_int(repo["views_14d"])
