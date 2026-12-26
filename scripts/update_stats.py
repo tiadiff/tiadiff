@@ -27,10 +27,8 @@ API_BASE = "https://api.github.com"
 API_VERSION = "2022-11-28"
 USER_AGENT = "github-profile-public-stats"
 
-TOP_START_MARKER = "<!-- STATS:TOP:START -->"
-TOP_END_MARKER = "<!-- STATS:TOP:END -->"
-VIEWS_START_MARKER = "<!-- STATS:VIEWS:START -->"
-VIEWS_END_MARKER = "<!-- STATS:VIEWS:END -->"
+STATS_START_MARKER = "<!-- STATS:START -->"
+STATS_END_MARKER = "<!-- STATS:END -->"
 
 MAX_RETRIES = 3
 REQUEST_TIMEOUT = 30
@@ -452,133 +450,35 @@ def render_views_svg(
 """
 
 
-def render_top_section(
-    summary: dict[str, int],
-    top_cloned: list[dict[str, Any]],
-    tracking_since: str,
-    updated_at: str,
-) -> str:
-    quick_links = " · ".join(
-        f"[{r['name']}]({r['html_url']}) (`{format_int(r['total_clones'])}`)"
-        for r in top_cloned[:5]
-    )
-
-    lines = [
-        "## Public Activity",
-        "",
-        (
-            f"Aggregated across **{summary['public_repos']} active public repositories** "
-            "(excluding this profile repo). **Git Clones** count total `git clone` operations "
-            f"archived daily since **{tracking_since}** (to go beyond GitHub's 14-day traffic window), "
-            "while **Release Downloads**, **Stars**, and **Forks** reflect all-time totals."
-        ),
-        "",
-        "<picture>",
-        '  <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-overview-dark.svg">',
-        '  <source media="(prefers-color-scheme: light)" srcset="./assets/stats-overview-light.svg">',
-        '  <img alt="Public Repository Activity" src="./assets/stats-overview-light.svg" width="100%">',
-        "</picture>",
-        "",
-        f"**Most cloned:** {quick_links}",
-        "",
-        f"<sub>Last updated: **{updated_at}** · Page views are tracked separately at the bottom of this profile.</sub>",
-    ]
-    return "\n".join(lines)
-
-
-def _format_repo_bullet(repo: dict[str, Any]) -> str:
-    parts: list[str] = []
-    if repo["total_clones"] > 0:
-        clone_str = format_count(repo["total_clones"], "clone", "clones")
-        if repo["clones_14d"] != repo["total_clones"]:
-            parts.append(f"{clone_str} ({format_int(repo['clones_14d'])} in 14d)")
-        else:
-            parts.append(clone_str)
-    if repo["release_downloads"] > 0:
-        parts.append(format_count(repo["release_downloads"], "release download", "release downloads"))
-    if repo["total_views"] > 0:
-        parts.append(format_count(repo["total_views"], "view", "views"))
-    if repo["stars"] > 0:
-        parts.append(format_count(repo["stars"], "star", "stars"))
-    if repo["forks"] > 0:
-        parts.append(format_count(repo["forks"], "fork", "forks"))
-    detail = " · ".join(parts) if parts else "no recorded traffic yet"
-    return f"- **[{repo['name']}]({repo['html_url']})** — {detail}"
-
-
-def render_views_section(
-    username: str,
-    exclude_repos: list[str],
-    summary: dict[str, int],
-    ranked_by_clones: list[dict[str, Any]],
-    ranked_by_views: list[dict[str, Any]],
-    tracking_since: str,
-    updated_at: str,
-) -> str:
-    top_viewed_nonzero = [r for r in ranked_by_views if r["total_views"] > 0][:5]
-    quick_view_links = " · ".join(
-        f"[{r['name']}]({r['html_url']}) (`{format_int(r['total_views'])}`)"
-        for r in top_viewed_nonzero
-    )
-
-    excluded_note = ""
-    if exclude_repos:
-        formatted = ", ".join(f"<code>{r}</code>" for r in sorted(exclude_repos))
-        excluded_note = f" (excluding {formatted})"
-
-    lines: list[str] = [
-        "## Repository Page Views",
-        "",
-        (
-            "Total browser visits to my public repository pages on GitHub — kept separate from "
-            "`git clone` operations and release downloads above. Because GitHub only exposes traffic "
-            f"for the last 14 days, daily page views are archived automatically starting from **{tracking_since}**."
-        ),
-        "",
-        "<picture>",
-        '  <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-views-dark.svg">',
-        '  <source media="(prefers-color-scheme: light)" srcset="./assets/stats-views-light.svg">',
-        '  <img alt="Repository Page Views" src="./assets/stats-views-light.svg" width="100%">',
-        "</picture>",
-    ]
-
-    if quick_view_links:
-        lines.extend(["", f"**Most visited:** {quick_view_links}"])
-
-    if ranked_by_clones:
-        lines.extend(
-            [
-                "",
-                "<details>",
-                f"<summary>Browse all {len(ranked_by_clones)} public repositories (clones, downloads, views)</summary>",
-                "",
-                *(_format_repo_bullet(r) for r in ranked_by_clones),
-                "",
-                "</details>",
-            ]
-        )
-
-    lines.extend(
+def render_readme_stats(updated_at: str) -> str:
+    return "\n".join(
         [
+            "<picture>",
+            '  <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-overview-dark.svg">',
+            '  <source media="(prefers-color-scheme: light)" srcset="./assets/stats-overview-light.svg">',
+            '  <img alt="Public Repository Activity" src="./assets/stats-overview-light.svg" width="100%">',
+            "</picture>",
             "",
-            (
-                f"<sub>Scope: {summary['public_repos']} active public repositories owned by "
-                f"<code>{username}</code>{excluded_note} · Last updated: **{updated_at}**</sub>"
-            ),
+            "<picture>",
+            '  <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-views-dark.svg">',
+            '  <source media="(prefers-color-scheme: light)" srcset="./assets/stats-views-light.svg">',
+            '  <img alt="Repository Page Views" src="./assets/stats-views-light.svg" width="100%">',
+            "</picture>",
+            "",
+            f"<sub>Last updated: **{updated_at}**</sub>",
         ]
     )
-    return "\n".join(lines)
 
 
-def replace_marker_block(content: str, start_marker: str, end_marker: str, body: str) -> str:
-    replacement = f"{start_marker}\n{body}\n{end_marker}"
+def update_readme_content(content: str, body: str) -> str:
+    replacement = f"{STATS_START_MARKER}\n{body}\n{STATS_END_MARKER}"
     pattern = re.compile(
-        rf"{re.escape(start_marker)}.*?{re.escape(end_marker)}",
+        rf"{re.escape(STATS_START_MARKER)}.*?{re.escape(STATS_END_MARKER)}",
         flags=re.DOTALL,
     )
     if pattern.search(content):
         return pattern.sub(lambda _: replacement, content, count=1)
-    raise RuntimeError(f"Missing required README markers: {start_marker} ... {end_marker}")
+    return f"{replacement}\n"
 
 
 def build_ranked_lists(repos_data: dict[str, Any]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
@@ -626,8 +526,6 @@ def build_ranked_lists(repos_data: dict[str, Any]) -> tuple[list[dict[str, Any]]
 
 def write_outputs(
     *,
-    username: str,
-    exclude_repos: list[str],
     tracking_since: str,
     updated_at_display: str,
     summary: dict[str, int],
@@ -641,25 +539,8 @@ def write_outputs(
     by_clones, by_views = build_ranked_lists(repos_data)
     top_viewed = [r for r in by_views if r["total_views"] > 0][:5] or by_views[:5]
 
-    top_md = render_top_section(
-        summary=summary,
-        top_cloned=by_clones,
-        tracking_since=tracking_since,
-        updated_at=updated_at_display,
-    )
-    views_md = render_views_section(
-        username=username,
-        exclude_repos=exclude_repos,
-        summary=summary,
-        ranked_by_clones=by_clones,
-        ranked_by_views=by_views,
-        tracking_since=tracking_since,
-        updated_at=updated_at_display,
-    )
-
-    readme_content = readme_path.read_text(encoding="utf-8")
-    readme_content = replace_marker_block(readme_content, TOP_START_MARKER, TOP_END_MARKER, top_md)
-    readme_content = replace_marker_block(readme_content, VIEWS_START_MARKER, VIEWS_END_MARKER, views_md)
+    existing_readme = readme_path.read_text(encoding="utf-8") if readme_path.exists() else ""
+    readme_content = update_readme_content(existing_readme, render_readme_stats(updated_at_display))
 
     svgs = {
         "stats-overview-dark.svg": render_overview_svg(
@@ -835,8 +716,6 @@ def collect_and_update(
     }
 
     write_outputs(
-        username=username,
-        exclude_repos=sorted(exclude_repos),
         tracking_since=tracking_since,
         updated_at_display=updated_at_display,
         summary=summary,
@@ -880,8 +759,6 @@ def render_from_history(data_path: Path, readme_path: Path, assets_dir: Path) ->
     history["summary"] = summary
 
     write_outputs(
-        username=username,
-        exclude_repos=list(excluded),
         tracking_since=tracking_since,
         updated_at_display=updated_at_display,
         summary=summary,
