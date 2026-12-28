@@ -212,7 +212,8 @@ def main() -> int:
         "--exclude",
         default=os.environ.get("EXCLUDE_REPOS", update_stats.DEFAULT_EXCLUDE_REPOS),
     )
-    parser.add_argument("--top", type=int, default=int(os.environ.get("TOP_REPOS_LIMIT", "10")))
+    parser.add_argument("--top", type=int, help=argparse.SUPPRESS)
+    parser.add_argument("--prepare", action="store_true", help="Update files only, with no Git operations.")
     parser.add_argument("--branch", default="main")
     parser.add_argument("--verbose", action="store_true", help="Echo log output to console.")
     parser.add_argument("--dry-run", action="store_true", help="Fetch stats without writing or pushing.")
@@ -232,15 +233,30 @@ def main() -> int:
         logger.log(f"Starting stats update for '{args.username}' (dry_run={args.dry_run}).")
 
         wait_for_github_network(logger)
+        account = run_cmd([gh_exe, "api", "--hostname", "github.com", "user", "--jq", ".login"]).stdout.strip()
+        if account.casefold() != args.username.casefold():
+            raise RuntimeError("GitHub CLI is not signed in as the requested profile owner.")
         token = get_gh_token(gh_exe)
-
-        if not args.dry_run:
-            logger.log(f"Syncing local repository with origin/{args.branch}...")
-            try:
-                run_cmd([git_exe, "pull", "--rebase", "--autostash", "origin", args.branch])
-            except Exception:
-                run_cmd([git_exe, "rebase", "--abort"], check=False)
-                raise
+        outputs = [
+            "README.md", "data/traffic_history.json",
+            "assets/stats-views-light.svg", "assets/stats-views-dark.svg",
+            "assets/stats-overview-light.svg", "assets/stats-overview-dark.svg",
+        ]
+        if not args.dry_run and not args.prepare:
+            branch = run_cmd([git_exe, "branch", "--show-current"]).stdout.strip()
+            destination = run_cmd([git_exe, "remote", "get-url", "--push", "origin"]).stdout.strip()
+            slug = f"{args.username}/{args.username}".casefold()
+            if branch != args.branch or destination.removesuffix(".git").casefold() not in {
+                f"https://github.com/{slug}", f"git@github.com:{slug}",
+            }:
+                raise RuntimeError("Check the profile branch and origin before publishing.")
+            if run_cmd([git_exe, "status", "--porcelain", "--untracked-files=no"]).stdout.strip():
+                raise RuntimeError("Tracked edits are present. Commit or save them before updating.")
+            logger.log(f"Syncing with origin/{args.branch}...")
+            run_cmd([git_exe, "pull", "--ff-only", "origin", args.branch])
+            ahead = run_cmd([git_exe, "rev-list", "--count", f"origin/{args.branch}..HEAD"]).stdout.strip()
+            if ahead != "0":
+                raise RuntimeError("Local commits are pending. Review and push them manually first.")
 
         exclude_set = {item.strip().lower() for item in args.exclude.split(",") if item.strip()}
         result = update_stats.collect_and_update(
@@ -250,10 +266,10 @@ def main() -> int:
             data_path=REPO_ROOT / "data" / "traffic_history.json",
             readme_path=REPO_ROOT / "README.md",
             assets_dir=REPO_ROOT / "assets",
-            top_limit=max(1, args.top),
             dry_run=args.dry_run,
         )
 
+        logger.log("Featured apps: " + ", ".join(result["featured"]))
         s = result["summary"]
         logger.log(
             f"Stats collected ({s['public_repos']} public repos) | "
@@ -268,8 +284,12 @@ def main() -> int:
             logger.log("Dry run complete; no files or git commits were modified.")
             return 0
 
-        run_cmd([git_exe, "add", "README.md", "data/traffic_history.json", "assets"])
-        diff_check = run_cmd([git_exe, "diff", "--cached", "--quiet"], check=False)
+        if args.prepare:
+            logger.log("Files generated locally. No Git operations performed.")
+            return 0
+
+        run_cmd([git_exe, "add", "--", *outputs])
+        diff_check = run_cmd([git_exe, "diff", "--cached", "--quiet", "--", *outputs], check=False)
         if diff_check.returncode == 1:
             run_cmd(
                 [
@@ -280,7 +300,8 @@ def main() -> int:
                     f"user.email={BOT_EMAIL}",
                     "commit",
                     "-m",
-                    "chore(stats): update public repository statistics",
+                    "chore(stats): refresh six featured apps and traffic",
+                    "--only", "--", *outputs,
                 ]
             )
             logger.log("Committed updated README.md, assets/, and data/traffic_history.json.")

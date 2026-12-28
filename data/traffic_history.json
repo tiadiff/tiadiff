@@ -1,26 +1,26 @@
 {
-  "version": 1,
+  "version": 2,
   "username": "tiadiff",
-  "excluded_repos": [
-    "tiadiff",
-    "victory-nvidia-lowstutter"
-  ],
+  "excluded_repos": [],
   "tracking_since": "2026-12-12",
-  "last_updated": "2026-12-28T19:29:42Z",
+  "last_updated": "2026-12-28T20:46:18Z",
   "summary": {
-    "public_repos": 55,
-    "total_clones": 1739,
-    "clones_14d": 1703,
+    "public_repos": 51,
+    "total_clones": 1708,
+    "clones_14d": 1674,
     "total_views": 125,
     "views_14d": 112,
-    "release_downloads": 482,
-    "stars": 17,
-    "forks": 2,
-    "private_repos": 32
+    "release_downloads": 491,
+    "stars": 18,
+    "forks": 2
   },
   "repos": {
     "3dengine-server": {
+      "id": 1259325645,
       "html_url": "https://github.com/tiadiff/3dengine-server",
+      "pinned": false,
+      "description": "",
+      "release_tag": "",
       "language": "JavaScript",
       "fork": false,
       "archived": false,
@@ -30,7 +30,9 @@
       "release_downloads": 0,
       "last_14d": {
         "clones": 8,
-        "views": 2
+        "views": 2,
+        "unique_visitors": 2,
+        "unique_cloners": 8
       },
       "totals": {
         "clones": 9,
@@ -70,7 +72,11 @@
       }
     },
     "A10aPrintStudio": {
+      "id": 1515335935,
       "html_url": "https://github.com/tiadiff/A10aPrintStudio",
+      "pinned": false,
+      "description": "Free open-source Windows 10/11 Direct-USB driverless studio for A10a / PeriPage A4 portable thermal printers (VID_353D&PID_1341) sold on Temu, AliExpress, Wish & Amazon — zero Print Spooler lockups, 55mm/58mm/A4 roll simulator, PDF & 203 DPI WYSIWYG preview.",
+      "release_tag": "v2.0.0",
       "language": "C#",
       "fork": false,
       "archived": false,
@@ -80,7 +86,9 @@
       "release_downloads": 1,
       "last_14d": {
         "clones": 0,
-        "views": 0
+        "views": 0,
+        "unique_visitors": 0,
+        "unique_cloners": 0
       },
       "totals": {
         "clones": 0,
@@ -90,7 +98,11 @@
       "views_daily": {}
     },
     "AegisPulse-Process-Scanner": {
+      "id": 1246971621,
       "html_url": "https://github.com/tiadiff/AegisPulse-Process-Scanner",
+      "pinned": false,
+      "description": " Combining rapid local digital signature analysis with deep Microsoft Defender security checks, it delivers a modern, cozy, and ultra-responsive process threat scanner with zero cloud dependencies or API keys.",
+      "release_tag": "v1.0.0",
       "language": "C#",
       "fork": false,
       "archived": false,
@@ -100,7 +112,9 @@
       "release_downloads": 2,
       "last_14d": {
         "clones": 10,
-        "views": 0
+        "views": 0,
+        "unique_visitors": 0,
+        "unique_cloners": 8
       },
       "totals": {
         "clones": 12,
@@ -143,7 +157,11 @@
       "views_daily": {}
     },
     "Ai-SceneExplainer": {
+      "id": 1390695387,
       "html_url": "https://github.com/tiadiff/Ai-SceneExplainer",
+      "pinned": false,
+      "description": "Opera GX Extension to instantly explain movie scenes from streaming sites using Google Gemini Advanced.",
+      "release_tag": "v1.2.2",
       "language": "JavaScript",
       "fork": false,
       "archived": false,
@@ -153,7 +171,9 @@
       "release_downloads": 7,
       "last_14d": {
         "clones": 12,
-        "views": 0
+        "views": 0,
+        "unique_visitors": 0,
+        "unique_cloners": 9
       },
       "totals": {
         "clones": 13,
@@ -196,98 +216,12 @@
         }
       }
     },
-    "AutoSkip-Safari-Ad": {
-      "html_url": "https://github.com/tiadiff/AutoSkip-Safari-Ad",
-      "language": "Swift",
-      "fork": false,
-      "archived": false,
-      "stars": 0,
-      "forks": 0,
-      "releases_count": 0,
-      "release_downloads": 0,
-      "last_14d": {
-        "clones": 7,
-        "views": 0
-      },
-      "totals": {
-        "clones": 7,
-        "views": 0
-      },
-      "clones_daily": {
-        "2026-12-14": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-17": {
-          "count": 2,
-          "uniques": 1
-        },
-        "2026-12-18": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-21": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-23": {
-          "count": 2,
-          "uniques": 2
-        }
-      },
-      "views_daily": {}
-    },
-    "clamav-windows-smart-scanner": {
-      "html_url": "https://github.com/tiadiff/clamav-windows-smart-scanner",
-      "language": "Batchfile",
-      "fork": false,
-      "archived": false,
-      "stars": 0,
-      "forks": 0,
-      "releases_count": 0,
-      "release_downloads": 0,
-      "last_14d": {
-        "clones": 7,
-        "views": 0
-      },
-      "totals": {
-        "clones": 9,
-        "views": 0
-      },
-      "clones_daily": {
-        "2026-12-12": {
-          "count": 2,
-          "uniques": 2
-        },
-        "2026-12-14": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-15": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-18": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-20": {
-          "count": 2,
-          "uniques": 1
-        },
-        "2026-12-22": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-23": {
-          "count": 1,
-          "uniques": 1
-        }
-      },
-      "views_daily": {}
-    },
     "cline-studio": {
+      "id": 1468015340,
       "html_url": "https://github.com/tiadiff/cline-studio",
+      "pinned": false,
+      "description": "Minimal dark grayscale fork of Cline with full-window Studio panel, inline model & context window controls, per-message tok/s telemetry, and redesigned settings",
+      "release_tag": "v1.0.1",
       "language": "TypeScript",
       "fork": false,
       "archived": false,
@@ -297,7 +231,9 @@
       "release_downloads": 5,
       "last_14d": {
         "clones": 172,
-        "views": 0
+        "views": 0,
+        "unique_visitors": 0,
+        "unique_cloners": 31
       },
       "totals": {
         "clones": 173,
@@ -364,7 +300,11 @@
       "views_daily": {}
     },
     "Creality-Print-VisionAI": {
+      "id": 1449357112,
       "html_url": "https://github.com/tiadiff/Creality-Print-VisionAI",
+      "pinned": false,
+      "description": "Real-Time DirectML GPU Real-ESRGAN super-resolution, Stringing AI watchdog with auto-pause, live nozzle telemetry, and supervisor for Creality Print.",
+      "release_tag": "v1.1.3",
       "language": "Python",
       "fork": false,
       "archived": false,
@@ -374,7 +314,9 @@
       "release_downloads": 7,
       "last_14d": {
         "clones": 22,
-        "views": 0
+        "views": 0,
+        "unique_visitors": 0,
+        "unique_cloners": 15
       },
       "totals": {
         "clones": 23,
@@ -413,7 +355,11 @@
       "views_daily": {}
     },
     "Creality-PrintMelody": {
+      "id": 1456540411,
       "html_url": "https://github.com/tiadiff/Creality-PrintMelody",
+      "pinned": false,
+      "description": "Compose a custom start/end print melody for the Creality SPARKX i7 and install it over SSH (C#, WinForms)",
+      "release_tag": "v1.7.0",
       "language": "C#",
       "fork": false,
       "archived": false,
@@ -423,7 +369,9 @@
       "release_downloads": 10,
       "last_14d": {
         "clones": 106,
-        "views": 0
+        "views": 0,
+        "unique_visitors": 0,
+        "unique_cloners": 59
       },
       "totals": {
         "clones": 106,
@@ -479,7 +427,11 @@
       }
     },
     "Creality-SparkX-CronoPrint": {
+      "id": 1448192462,
       "html_url": "https://github.com/tiadiff/Creality-SparkX-CronoPrint",
+      "pinned": false,
+      "description": "High-performance print history console, real-time chamber monitoring, and telemetry suite for Creality SparkX i7 3D printers via Moonraker API and DirectML.",
+      "release_tag": "v1.6.0",
       "language": "C#",
       "fork": false,
       "archived": false,
@@ -489,7 +441,9 @@
       "release_downloads": 8,
       "last_14d": {
         "clones": 77,
-        "views": 1
+        "views": 1,
+        "unique_visitors": 1,
+        "unique_cloners": 39
       },
       "totals": {
         "clones": 77,
@@ -545,7 +499,11 @@
       }
     },
     "Creality-SparkX-Optimizer": {
+      "id": 1452362829,
       "html_url": "https://github.com/tiadiff/Creality-SparkX-Optimizer",
+      "pinned": false,
+      "description": "High-performance startup tuner, KLSIM crash fixer, and junk cleaner for Creality Print 7.3",
+      "release_tag": "v1.0.2",
       "language": "C#",
       "fork": false,
       "archived": false,
@@ -555,7 +513,9 @@
       "release_downloads": 2,
       "last_14d": {
         "clones": 24,
-        "views": 0
+        "views": 0,
+        "unique_visitors": 0,
+        "unique_cloners": 19
       },
       "totals": {
         "clones": 24,
@@ -594,7 +554,11 @@
       "views_daily": {}
     },
     "Creality-SparkX-PenPlotter": {
+      "id": 1449178853,
       "html_url": "https://github.com/tiadiff/Creality-SparkX-PenPlotter",
+      "pinned": true,
+      "description": "Industrial-grade 2D CNC vector plotting and Klipper micro-kinematics for the Creality SparkX i7",
+      "release_tag": "v1.1.0",
       "language": "C#",
       "fork": false,
       "archived": false,
@@ -604,7 +568,9 @@
       "release_downloads": 6,
       "last_14d": {
         "clones": 27,
-        "views": 1
+        "views": 1,
+        "unique_visitors": 1,
+        "unique_cloners": 20
       },
       "totals": {
         "clones": 28,
@@ -656,7 +622,11 @@
       }
     },
     "creality-sparkx-widgety": {
+      "id": 1454000306,
       "html_url": "https://github.com/tiadiff/creality-sparkx-widgety",
+      "pinned": false,
+      "description": "A lightweight, borderless Windows System Tray telemetry flyout widget for Creality SparkX i7 3D printers via Moonraker (Klipper)",
+      "release_tag": "v1.1.0",
       "language": "C#",
       "fork": false,
       "archived": false,
@@ -666,7 +636,9 @@
       "release_downloads": 5,
       "last_14d": {
         "clones": 42,
-        "views": 0
+        "views": 0,
+        "unique_visitors": 0,
+        "unique_cloners": 25
       },
       "totals": {
         "clones": 43,
@@ -713,7 +685,11 @@
       "views_daily": {}
     },
     "Crono-Copy": {
+      "id": 1144643426,
       "html_url": "https://github.com/tiadiff/Crono-Copy",
+      "pinned": false,
+      "description": "Automatically save any text you copy with CMD+C to your MacOS for easy recovery",
+      "release_tag": "",
       "language": "Swift",
       "fork": false,
       "archived": false,
@@ -723,7 +699,9 @@
       "release_downloads": 0,
       "last_14d": {
         "clones": 8,
-        "views": 0
+        "views": 0,
+        "unique_visitors": 0,
+        "unique_cloners": 7
       },
       "totals": {
         "clones": 8,
@@ -762,7 +740,11 @@
       "views_daily": {}
     },
     "Crono-Copy-Windows": {
+      "id": 1365989869,
       "html_url": "https://github.com/tiadiff/Crono-Copy-Windows",
+      "pinned": false,
+      "description": "Windows application that sits in the system tray, monitors the clipboard (Ctrl+C), and keeps a history of copied text. Right-clicking the tray icon will show this history, and clicking an item will copy it back to the clipboard.",
+      "release_tag": "v1.0.0",
       "language": "C#",
       "fork": false,
       "archived": false,
@@ -772,7 +754,9 @@
       "release_downloads": 0,
       "last_14d": {
         "clones": 12,
-        "views": 0
+        "views": 0,
+        "unique_visitors": 0,
+        "unique_cloners": 11
       },
       "totals": {
         "clones": 13,
@@ -811,7 +795,11 @@
       "views_daily": {}
     },
     "DailyWallpaper": {
+      "id": 1325127590,
       "html_url": "https://github.com/tiadiff/DailyWallpaper",
+      "pinned": false,
+      "description": "",
+      "release_tag": "v1.0.2",
       "language": "C#",
       "fork": false,
       "archived": false,
@@ -821,7 +809,9 @@
       "release_downloads": 1,
       "last_14d": {
         "clones": 7,
-        "views": 0
+        "views": 0,
+        "unique_visitors": 0,
+        "unique_cloners": 7
       },
       "totals": {
         "clones": 8,
@@ -856,7 +846,11 @@
       "views_daily": {}
     },
     "DesktopStreamer": {
+      "id": 1374931685,
       "html_url": "https://github.com/tiadiff/DesktopStreamer",
+      "pinned": false,
+      "description": "Streams your desktop screen and system audio over a local network directly to a web browser",
+      "release_tag": "v1.0.3",
       "language": "C#",
       "fork": false,
       "archived": false,
@@ -866,7 +860,9 @@
       "release_downloads": 27,
       "last_14d": {
         "clones": 12,
-        "views": 20
+        "views": 20,
+        "unique_visitors": 8,
+        "unique_cloners": 7
       },
       "totals": {
         "clones": 13,
@@ -934,7 +930,11 @@
       }
     },
     "disk-speedtest": {
+      "id": 1385146476,
       "html_url": "https://github.com/tiadiff/disk-speedtest",
+      "pinned": false,
+      "description": "A simple C# application to test the read and write speeds of SSDs, HDDs, or USB drives.",
+      "release_tag": "v1.0.0",
       "language": "C#",
       "fork": false,
       "archived": false,
@@ -944,7 +944,9 @@
       "release_downloads": 0,
       "last_14d": {
         "clones": 13,
-        "views": 0
+        "views": 0,
+        "unique_visitors": 0,
+        "unique_cloners": 11
       },
       "totals": {
         "clones": 13,
@@ -983,7 +985,11 @@
       "views_daily": {}
     },
     "Easy-VideoTrimmer": {
+      "id": 1322799228,
       "html_url": "https://github.com/tiadiff/Easy-VideoTrimmer",
+      "pinned": false,
+      "description": "Windows desktop app in C# .NET 8 to preview and trim MP4 videos using FFmpeg and LibVLC.",
+      "release_tag": "v1.0.1",
       "language": "C#",
       "fork": false,
       "archived": false,
@@ -993,7 +999,9 @@
       "release_downloads": 2,
       "last_14d": {
         "clones": 25,
-        "views": 0
+        "views": 0,
+        "unique_visitors": 0,
+        "unique_cloners": 16
       },
       "totals": {
         "clones": 26,
@@ -1032,7 +1040,11 @@
       "views_daily": {}
     },
     "Escape-Orbit-2D": {
+      "id": 1098347904,
       "html_url": "https://github.com/tiadiff/Escape-Orbit-2D",
+      "pinned": false,
+      "description": "Ispirato all'interfaccia e alle meccaniche del celebre videogioco Kerbal Space Program, il simulatore permette all'utente di pilotare un razzo spaziale all'interno di un sistema solare semplificato, gestendo orbite, manovre, risorse ed esperimenti scientifici in tempo reale.",
+      "release_tag": "escape-orbit",
       "language": "JavaScript",
       "fork": false,
       "archived": false,
@@ -1042,7 +1054,9 @@
       "release_downloads": 3,
       "last_14d": {
         "clones": 8,
-        "views": 0
+        "views": 0,
+        "unique_visitors": 0,
+        "unique_cloners": 7
       },
       "totals": {
         "clones": 9,
@@ -1081,7 +1095,11 @@
       "views_daily": {}
     },
     "Fast-SystemEqualizer": {
+      "id": 1314791660,
       "html_url": "https://github.com/tiadiff/Fast-SystemEqualizer",
+      "pinned": false,
+      "description": "System tray application that provides a 10-band graphic equalizer interface for Equalizer APO, including built-in presets and real-time updates.",
+      "release_tag": "v1.0.1",
       "language": "C#",
       "fork": false,
       "archived": false,
@@ -1091,7 +1109,9 @@
       "release_downloads": 2,
       "last_14d": {
         "clones": 27,
-        "views": 2
+        "views": 2,
+        "unique_visitors": 1,
+        "unique_cloners": 15
       },
       "totals": {
         "clones": 27,
@@ -1127,7 +1147,11 @@
       }
     },
     "FrameInterpolation-macOS": {
+      "id": 1164723102,
       "html_url": "https://github.com/tiadiff/FrameInterpolation-macOS",
+      "pinned": false,
+      "description": "This Framgen provides a borderless overlay that sits directly on top of the target window. Support and track window movement.",
+      "release_tag": "v1.0.0",
       "language": "Swift",
       "fork": false,
       "archived": false,
@@ -1137,7 +1161,9 @@
       "release_downloads": 45,
       "last_14d": {
         "clones": 5,
-        "views": 4
+        "views": 4,
+        "unique_visitors": 3,
+        "unique_cloners": 5
       },
       "totals": {
         "clones": 5,
@@ -1181,7 +1207,11 @@
       }
     },
     "FreePDF": {
+      "id": 1340589258,
       "html_url": "https://github.com/tiadiff/FreePDF",
+      "pinned": false,
+      "description": "FreePDF is a sleek, offline-first Windows app to add text to any PDF with millimeter precision. Because filling a PDF shouldn't be a premium feature.",
+      "release_tag": "1.0.0",
       "language": "C#",
       "fork": false,
       "archived": false,
@@ -1191,7 +1221,9 @@
       "release_downloads": 0,
       "last_14d": {
         "clones": 9,
-        "views": 0
+        "views": 0,
+        "unique_visitors": 0,
+        "unique_cloners": 9
       },
       "totals": {
         "clones": 9,
@@ -1230,7 +1262,11 @@
       "views_daily": {}
     },
     "GameBoy-Emulator": {
+      "id": 1413039672,
       "html_url": "https://github.com/tiadiff/GameBoy-Emulator",
+      "pinned": false,
+      "description": "A retro Game Boy handheld emulator frontend built with .NET 10 WinForms and GonFox.",
+      "release_tag": "v1.0.0",
       "language": "C#",
       "fork": false,
       "archived": false,
@@ -1240,7 +1276,9 @@
       "release_downloads": 3,
       "last_14d": {
         "clones": 9,
-        "views": 2
+        "views": 2,
+        "unique_visitors": 2,
+        "unique_cloners": 9
       },
       "totals": {
         "clones": 11,
@@ -1292,7 +1330,11 @@
       }
     },
     "GBA-Emulator-HelpWanted": {
+      "id": 1266648582,
       "html_url": "https://github.com/tiadiff/GBA-Emulator-HelpWanted",
+      "pinned": false,
+      "description": "A collaborative project to build a GBA emulator from scratch in VB.NET. Join us and help bring classic games to life! 🚀",
+      "release_tag": "",
       "language": "Visual Basic .NET",
       "fork": false,
       "archived": false,
@@ -1302,7 +1344,9 @@
       "release_downloads": 0,
       "last_14d": {
         "clones": 34,
-        "views": 3
+        "views": 3,
+        "unique_visitors": 3,
+        "unique_cloners": 22
       },
       "totals": {
         "clones": 35,
@@ -1358,7 +1402,11 @@
       }
     },
     "Guitar-NeurAmpli": {
+      "id": 1195555095,
       "html_url": "https://github.com/tiadiff/Guitar-NeurAmpli",
+      "pinned": true,
+      "description": "A minimal & powerful Guitar Amp Simulator. Zero-Latency WASAPI, Asymmetric Tube Bias distortion, Multi-Stage Cabinet Simulator, and a full custom high-resolution DSP chain.",
+      "release_tag": "v2.9.8",
       "language": "Visual Basic .NET",
       "fork": false,
       "archived": false,
@@ -1368,7 +1416,9 @@
       "release_downloads": 16,
       "last_14d": {
         "clones": 30,
-        "views": 5
+        "views": 5,
+        "unique_visitors": 3,
+        "unique_cloners": 21
       },
       "totals": {
         "clones": 34,
@@ -1424,7 +1474,11 @@
       }
     },
     "ILI9341-Display-diagnose": {
+      "id": 1162157524,
       "html_url": "https://github.com/tiadiff/ILI9341-Display-diagnose",
+      "pinned": false,
+      "description": "Simple test sketch to verify the correct operation of an ILI9341 display connected to an **ESP32** using the `TFT_eSPI` library.",
+      "release_tag": "",
       "language": "C++",
       "fork": false,
       "archived": false,
@@ -1434,7 +1488,9 @@
       "release_downloads": 0,
       "last_14d": {
         "clones": 5,
-        "views": 2
+        "views": 2,
+        "unique_visitors": 2,
+        "unique_cloners": 5
       },
       "totals": {
         "clones": 5,
@@ -1474,7 +1530,11 @@
       }
     },
     "Intelligent-Photo-Deleter": {
+      "id": 1209864837,
       "html_url": "https://github.com/tiadiff/Intelligent-Photo-Deleter",
+      "pinned": false,
+      "description": "Designed for bulk cleaning of camera rolls, with HEIC support, video and a modern interface.",
+      "release_tag": "v1.0.0",
       "language": "Visual Basic .NET",
       "fork": false,
       "archived": false,
@@ -1484,7 +1544,9 @@
       "release_downloads": 2,
       "last_14d": {
         "clones": 20,
-        "views": 2
+        "views": 2,
+        "unique_visitors": 2,
+        "unique_cloners": 13
       },
       "totals": {
         "clones": 20,
@@ -1528,7 +1590,11 @@
       }
     },
     "IT_Deliveroo-Rider-P.IVA": {
+      "id": 1339569090,
       "html_url": "https://github.com/tiadiff/IT_Deliveroo-Rider-P.IVA",
+      "pinned": false,
+      "description": "Track work sessions (earnings, km, deliveries) with automatic calculation of real net income and tax/INPS provision. Offers detailed statistics and an Efficiency Score to optimize fuel usage.",
+      "release_tag": "v1.0.1",
       "language": "Visual Basic .NET",
       "fork": false,
       "archived": false,
@@ -1538,7 +1604,9 @@
       "release_downloads": 0,
       "last_14d": {
         "clones": 24,
-        "views": 4
+        "views": 4,
+        "unique_visitors": 4,
+        "unique_cloners": 10
       },
       "totals": {
         "clones": 24,
@@ -1590,7 +1658,11 @@
       }
     },
     "IT_Deliveroo-Rider-PrestazioneOccasionale": {
+      "id": 1339539557,
       "html_url": "https://github.com/tiadiff/IT_Deliveroo-Rider-PrestazioneOccasionale",
+      "pinned": false,
+      "description": "Deliveroo rider dashboard for tracking work sessions, automatic calculation of net earnings (including taxes and fuel consumption), and statistical performance analysis.",
+      "release_tag": "v1.0.3",
       "language": "Visual Basic .NET",
       "fork": false,
       "archived": false,
@@ -1600,7 +1672,9 @@
       "release_downloads": 0,
       "last_14d": {
         "clones": 17,
-        "views": 1
+        "views": 1,
+        "unique_visitors": 1,
+        "unique_cloners": 12
       },
       "totals": {
         "clones": 17,
@@ -1636,17 +1710,23 @@
       }
     },
     "librecodecs-HEVC_HEIC_AV1_MPEG2_DTS": {
+      "id": 1509201669,
       "html_url": "https://github.com/tiadiff/librecodecs-HEVC_HEIC_AV1_MPEG2_DTS",
+      "pinned": true,
+      "description": "HEVC, HEIC, & More LibreCodec - Open HEVC, HEIC, AV1, MPEG-2, ProRes, DTS and other formats in Media Player, Photos, File Explorer and other Windows 10 and 11 apps.",
+      "release_tag": "v0.13.0",
       "language": "C++",
       "fork": false,
       "archived": false,
-      "stars": 2,
+      "stars": 3,
       "forks": 0,
       "releases_count": 3,
-      "release_downloads": 221,
+      "release_downloads": 230,
       "last_14d": {
         "clones": 607,
-        "views": 20
+        "views": 20,
+        "unique_visitors": 7,
+        "unique_cloners": 151
       },
       "totals": {
         "clones": 607,
@@ -1686,7 +1766,11 @@
       }
     },
     "livesub-ultra": {
+      "id": 1234888263,
       "html_url": "https://github.com/tiadiff/livesub-ultra",
+      "pinned": false,
+      "description": "Real-time AI subtitle generator for system audio powered by Whisper. Featuring a sleek overlay, system tray integration, and extreme performance stacking",
+      "release_tag": "",
       "language": "Python",
       "fork": false,
       "archived": false,
@@ -1696,7 +1780,9 @@
       "release_downloads": 0,
       "last_14d": {
         "clones": 5,
-        "views": 1
+        "views": 1,
+        "unique_visitors": 1,
+        "unique_cloners": 5
       },
       "totals": {
         "clones": 7,
@@ -1736,7 +1822,11 @@
       }
     },
     "Local-VPN": {
+      "id": 1143845475,
       "html_url": "https://github.com/tiadiff/Local-VPN",
+      "pinned": false,
+      "description": "Custom VPN and Proxy, featuring TLS 1.3 encryption, built-in ad/tracker blocking, and automated macOS integration. Privacy Shield Edition 🛡️",
+      "release_tag": "",
       "language": "Go",
       "fork": false,
       "archived": false,
@@ -1746,7 +1836,9 @@
       "release_downloads": 0,
       "last_14d": {
         "clones": 8,
-        "views": 3
+        "views": 3,
+        "unique_visitors": 2,
+        "unique_cloners": 7
       },
       "totals": {
         "clones": 10,
@@ -1802,7 +1894,11 @@
       }
     },
     "MacTorrent": {
+      "id": 1149795820,
       "html_url": "https://github.com/tiadiff/MacTorrent",
+      "pinned": true,
+      "description": "MacTorrent is a minimal BitTorrent client, powered by the transmission-daemon. Real-time stats, drag-and-drop support, and native performance for macOS 15+.",
+      "release_tag": "1.0.1",
       "language": "Swift",
       "fork": false,
       "archived": false,
@@ -1812,7 +1908,9 @@
       "release_downloads": 82,
       "last_14d": {
         "clones": 14,
-        "views": 20
+        "views": 20,
+        "unique_visitors": 17,
+        "unique_cloners": 13
       },
       "totals": {
         "clones": 14,
@@ -1916,7 +2014,11 @@
       }
     },
     "MathPuzzle-Game": {
+      "id": 1176377518,
       "html_url": "https://github.com/tiadiff/MathPuzzle-Game",
+      "pinned": false,
+      "description": "A minimal and elegant macOS puzzle game built with SwiftUI.  Procedural level generation, persistence, and a native macOS feel.",
+      "release_tag": "v1.0.0",
       "language": "Swift",
       "fork": false,
       "archived": false,
@@ -1926,7 +2028,9 @@
       "release_downloads": 1,
       "last_14d": {
         "clones": 10,
-        "views": 0
+        "views": 0,
+        "unique_visitors": 0,
+        "unique_cloners": 9
       },
       "totals": {
         "clones": 10,
@@ -1965,7 +2069,11 @@
       "views_daily": {}
     },
     "Nintendo-DS-Emulator": {
+      "id": 1410778907,
       "html_url": "https://github.com/tiadiff/Nintendo-DS-Emulator",
+      "pinned": true,
+      "description": "A highly optimized, native Windows frontend for Nintendo DS emulation powered by C#, WinForms, and Libretro.",
+      "release_tag": "v1.0.0",
       "language": "C",
       "fork": false,
       "archived": false,
@@ -1975,7 +2083,9 @@
       "release_downloads": 10,
       "last_14d": {
         "clones": 14,
-        "views": 0
+        "views": 0,
+        "unique_visitors": 0,
+        "unique_cloners": 10
       },
       "totals": {
         "clones": 14,
@@ -2010,7 +2120,11 @@
       "views_daily": {}
     },
     "PauseMediaKey": {
+      "id": 1450312704,
       "html_url": "https://github.com/tiadiff/PauseMediaKey",
+      "pinned": false,
+      "description": "Minimalist dark-themed Windows utility to remap the Pause/Break key into a global Media Play/Pause control for Opera GX, Spotify, YouTube and Windows audio.",
+      "release_tag": "v1.0.1",
       "language": "C#",
       "fork": false,
       "archived": false,
@@ -2020,7 +2134,9 @@
       "release_downloads": 7,
       "last_14d": {
         "clones": 5,
-        "views": 0
+        "views": 0,
+        "unique_visitors": 0,
+        "unique_cloners": 5
       },
       "totals": {
         "clones": 5,
@@ -2046,49 +2162,12 @@
       },
       "views_daily": {}
     },
-    "PortScanner": {
-      "html_url": "https://github.com/tiadiff/PortScanner",
-      "language": "Swift",
-      "fork": false,
-      "archived": false,
-      "stars": 0,
-      "forks": 0,
-      "releases_count": 1,
-      "release_downloads": 0,
-      "last_14d": {
-        "clones": 6,
-        "views": 0
-      },
-      "totals": {
-        "clones": 6,
-        "views": 0
-      },
-      "clones_daily": {
-        "2026-12-14": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-15": {
-          "count": 2,
-          "uniques": 1
-        },
-        "2026-12-18": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-22": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-23": {
-          "count": 1,
-          "uniques": 1
-        }
-      },
-      "views_daily": {}
-    },
     "Prisma-Code-Editor": {
+      "id": 1101589082,
       "html_url": "https://github.com/tiadiff/Prisma-Code-Editor",
+      "pinned": false,
+      "description": "Scrivi HTML, CSS e JS con evidenziazione della sintassi, formattazione automatica e anteprima live in tempo reale. Include cronologia locale, export in file singolo e funziona interamente nel browser senza backend.",
+      "release_tag": "",
       "language": "HTML",
       "fork": false,
       "archived": false,
@@ -2098,7 +2177,9 @@
       "release_downloads": 0,
       "last_14d": {
         "clones": 5,
-        "views": 1
+        "views": 1,
+        "unique_visitors": 1,
+        "unique_cloners": 5
       },
       "totals": {
         "clones": 5,
@@ -2134,7 +2215,11 @@
       }
     },
     "Prolific-PL2303-USB-to-RS232-serial-adapters": {
+      "id": 1150203796,
       "html_url": "https://github.com/tiadiff/Prolific-PL2303-USB-to-RS232-serial-adapters",
+      "pinned": false,
+      "description": "Detect, connect to, and communicate with Prolific PL2303 USB-to-RS232 serial adapters. The app will provide a GUI to list devices, configure connection settings (baud rate, etc.), and a terminal interface to send and receive data.",
+      "release_tag": "",
       "language": "Swift",
       "fork": false,
       "archived": false,
@@ -2144,7 +2229,9 @@
       "release_downloads": 0,
       "last_14d": {
         "clones": 7,
-        "views": 1
+        "views": 1,
+        "unique_visitors": 1,
+        "unique_cloners": 6
       },
       "totals": {
         "clones": 7,
@@ -2183,57 +2270,12 @@
         }
       }
     },
-    "RAM-sudopurge": {
-      "html_url": "https://github.com/tiadiff/RAM-sudopurge",
-      "language": "Shell",
-      "fork": false,
-      "archived": false,
-      "stars": 0,
-      "forks": 0,
-      "releases_count": 1,
-      "release_downloads": 0,
-      "last_14d": {
-        "clones": 9,
-        "views": 0
-      },
-      "totals": {
-        "clones": 9,
-        "views": 0
-      },
-      "clones_daily": {
-        "2026-12-14": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-15": {
-          "count": 3,
-          "uniques": 2
-        },
-        "2026-12-17": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-18": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-22": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-23": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-25": {
-          "count": 1,
-          "uniques": 1
-        }
-      },
-      "views_daily": {}
-    },
     "SPARKX-i7-CFS-Nano-CAD-Files": {
+      "id": 1509441622,
       "html_url": "https://github.com/tiadiff/SPARKX-i7-CFS-Nano-CAD-Files",
+      "pinned": false,
+      "description": "Creality SPARKX i7 3D printer reference models with and without CFS Nano. Unofficial FreeCAD and STL files for accessory design, workbench layout and visualization in Blender.",
+      "release_tag": "",
       "language": null,
       "fork": false,
       "archived": false,
@@ -2243,7 +2285,9 @@
       "release_downloads": 0,
       "last_14d": {
         "clones": 52,
-        "views": 3
+        "views": 3,
+        "unique_visitors": 1,
+        "unique_cloners": 35
       },
       "totals": {
         "clones": 52,
@@ -2275,7 +2319,11 @@
       }
     },
     "Text-To-Speech-Opera-GX-Extension": {
+      "id": 1243952216,
       "html_url": "https://github.com/tiadiff/Text-To-Speech-Opera-GX-Extension",
+      "pinned": false,
+      "description": "Text-to-Speech browser extension designed for Opera GX. Cuda GPU powered.",
+      "release_tag": "",
       "language": "JavaScript",
       "fork": false,
       "archived": false,
@@ -2285,7 +2333,9 @@
       "release_downloads": 0,
       "last_14d": {
         "clones": 10,
-        "views": 5
+        "views": 5,
+        "unique_visitors": 5,
+        "unique_cloners": 7
       },
       "totals": {
         "clones": 11,
@@ -2333,7 +2383,11 @@
       }
     },
     "TextFlodder": {
+      "id": 1159574047,
       "html_url": "https://github.com/tiadiff/TextFlodder",
+      "pinned": false,
+      "description": "Simple tool to send bursts of messages or commands in automatic mode to any active window",
+      "release_tag": "v0.0.2",
       "language": "Swift",
       "fork": false,
       "archived": false,
@@ -2343,7 +2397,9 @@
       "release_downloads": 2,
       "last_14d": {
         "clones": 9,
-        "views": 1
+        "views": 1,
+        "unique_visitors": 1,
+        "unique_cloners": 6
       },
       "totals": {
         "clones": 9,
@@ -2383,7 +2439,11 @@
       }
     },
     "Track-Instagram-UnFollowers": {
+      "id": 1101487335,
       "html_url": "https://github.com/tiadiff/Track-Instagram-UnFollowers",
+      "pinned": false,
+      "description": "Ultra-lightweight and secure JavaScript script to analyze your Instagram profile directly from your browser and find out who isn't following you back.",
+      "release_tag": "",
       "language": "JavaScript",
       "fork": false,
       "archived": false,
@@ -2393,7 +2453,9 @@
       "release_downloads": 0,
       "last_14d": {
         "clones": 5,
-        "views": 0
+        "views": 0,
+        "unique_visitors": 0,
+        "unique_cloners": 5
       },
       "totals": {
         "clones": 6,
@@ -2428,7 +2490,11 @@
       "views_daily": {}
     },
     "UserFingerPrint": {
+      "id": 1158468563,
       "html_url": "https://github.com/tiadiff/UserFingerPrint",
+      "pinned": false,
+      "description": "Uniquely identifies a Web user, simply by analyzing the hardware characteristics of the device used. Consistency cross-browser, VPN and incognito modes.",
+      "release_tag": "v1.0.0",
       "language": "TypeScript",
       "fork": false,
       "archived": false,
@@ -2438,7 +2504,9 @@
       "release_downloads": 1,
       "last_14d": {
         "clones": 34,
-        "views": 0
+        "views": 0,
+        "unique_visitors": 0,
+        "unique_cloners": 19
       },
       "totals": {
         "clones": 34,
@@ -2473,7 +2541,11 @@
       "views_daily": {}
     },
     "vscode-cline-studio": {
+      "id": 1468015366,
       "html_url": "https://github.com/tiadiff/vscode-cline-studio",
+      "pinned": false,
+      "description": "Official VS Code fork tailored as a minimal dark grayscale AI workspace for Cline Agent Studio with isolated profile, project picker, single-file editor, and custom icon",
+      "release_tag": "v1.0.0",
       "language": "TypeScript",
       "fork": true,
       "archived": false,
@@ -2483,7 +2555,9 @@
       "release_downloads": 2,
       "last_14d": {
         "clones": 25,
-        "views": 0
+        "views": 0,
+        "unique_visitors": 0,
+        "unique_cloners": 19
       },
       "totals": {
         "clones": 25,
@@ -2522,7 +2596,11 @@
       "views_daily": {}
     },
     "WiFi-Sniffer": {
+      "id": 1144621059,
       "html_url": "https://github.com/tiadiff/WiFi-Sniffer",
+      "pinned": false,
+      "description": "Real-time interception and analysis of network traffic of devices connected to your Wi-Fi. Automated macOS integration.",
+      "release_tag": "",
       "language": "Python",
       "fork": false,
       "archived": false,
@@ -2532,7 +2610,9 @@
       "release_downloads": 0,
       "last_14d": {
         "clones": 9,
-        "views": 5
+        "views": 5,
+        "unique_visitors": 4,
+        "unique_cloners": 8
       },
       "totals": {
         "clones": 9,
@@ -2592,7 +2672,11 @@
       }
     },
     "Windows-Use": {
+      "id": 1492798510,
       "html_url": "https://github.com/tiadiff/Windows-Use",
+      "pinned": false,
+      "description": "🖥️Open-source Computer-Use for Windows",
+      "release_tag": "v0.3.1",
       "language": "Python",
       "fork": true,
       "archived": false,
@@ -2602,7 +2686,9 @@
       "release_downloads": 2,
       "last_14d": {
         "clones": 25,
-        "views": 0
+        "views": 0,
+        "unique_visitors": 0,
+        "unique_cloners": 13
       },
       "totals": {
         "clones": 31,
@@ -2633,7 +2719,11 @@
       "views_daily": {}
     },
     "YouTube-Auto-Loop-Opera-GX-Extension": {
+      "id": 1239728747,
       "html_url": "https://github.com/tiadiff/YouTube-Auto-Loop-Opera-GX-Extension",
+      "pinned": false,
+      "description": "A lightweight, native-looking browser extension for Opera GX that adds a dedicated loop button directly into the YouTube video player controls.",
+      "release_tag": "",
       "language": "JavaScript",
       "fork": false,
       "archived": false,
@@ -2643,7 +2733,9 @@
       "release_downloads": 0,
       "last_14d": {
         "clones": 10,
-        "views": 2
+        "views": 2,
+        "unique_visitors": 2,
+        "unique_cloners": 7
       },
       "totals": {
         "clones": 11,
@@ -2691,7 +2783,11 @@
       }
     },
     "YouTube-mp3-4-Downloader": {
+      "id": 1323838570,
       "html_url": "https://github.com/tiadiff/YouTube-mp3-4-Downloader",
+      "pinned": false,
+      "description": "Bbrowser extension that allows you to easily download YouTube videos in MP3 or MP4 formats.",
+      "release_tag": "",
       "language": "JavaScript",
       "fork": false,
       "archived": false,
@@ -2701,7 +2797,9 @@
       "release_downloads": 0,
       "last_14d": {
         "clones": 5,
-        "views": 0
+        "views": 0,
+        "unique_visitors": 0,
+        "unique_cloners": 5
       },
       "totals": {
         "clones": 5,
@@ -2732,7 +2830,11 @@
       "views_daily": {}
     },
     "YouTube-NonStop-Opera-GX-Extension": {
+      "id": 1247457737,
       "html_url": "https://github.com/tiadiff/YouTube-NonStop-Opera-GX-Extension",
+      "pinned": false,
+      "description": " A premium, high-performance Opera GX-themed browser extension that automatically confirms YouTube's inactivity prompts with zero CPU overhead.",
+      "release_tag": "",
       "language": "JavaScript",
       "fork": false,
       "archived": false,
@@ -2742,7 +2844,9 @@
       "release_downloads": 0,
       "last_14d": {
         "clones": 12,
-        "views": 0
+        "views": 0,
+        "unique_visitors": 0,
+        "unique_cloners": 8
       },
       "totals": {
         "clones": 12,
@@ -2777,7 +2881,11 @@
       "views_daily": {}
     },
     "YouTube-Search-Lyr-Extension": {
+      "id": 1320067527,
       "html_url": "https://github.com/tiadiff/YouTube-Search-Lyr-Extension",
+      "pinned": false,
+      "description": "Browser extension that adds a button to YouTube videos to quickly search for their lyrics on Google.",
+      "release_tag": "",
       "language": "JavaScript",
       "fork": false,
       "archived": false,
@@ -2787,7 +2895,9 @@
       "release_downloads": 0,
       "last_14d": {
         "clones": 9,
-        "views": 0
+        "views": 0,
+        "unique_visitors": 0,
+        "unique_cloners": 7
       },
       "totals": {
         "clones": 10,
@@ -2822,7 +2932,11 @@
       "views_daily": {}
     },
     "yt-auto-not-interested": {
+      "id": 1305088691,
       "html_url": "https://github.com/tiadiff/yt-auto-not-interested",
+      "pinned": false,
+      "description": "Automatically removes already-appeared videos from your YouTube homepage.",
+      "release_tag": "",
       "language": "JavaScript",
       "fork": false,
       "archived": false,
@@ -2832,7 +2946,9 @@
       "release_downloads": 0,
       "last_14d": {
         "clones": 25,
-        "views": 1
+        "views": 1,
+        "unique_visitors": 1,
+        "unique_cloners": 13
       },
       "totals": {
         "clones": 25,
@@ -2864,7 +2980,11 @@
       }
     },
     "ZoomScreen": {
+      "id": 1264910517,
       "html_url": "https://github.com/tiadiff/ZoomScreen",
+      "pinned": false,
+      "description": "Windows utility that enables smooth full-screen magnification using the native Magnification API, controlled via Shift + Mouse Wheel scroll.",
+      "release_tag": "v1.0.0",
       "language": "C#",
       "fork": false,
       "archived": false,
@@ -2874,7 +2994,9 @@
       "release_downloads": 0,
       "last_14d": {
         "clones": 4,
-        "views": 0
+        "views": 0,
+        "unique_visitors": 0,
+        "unique_cloners": 4
       },
       "totals": {
         "clones": 4,
