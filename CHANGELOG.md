@@ -5,6 +5,7 @@
 ### Changed
 - Restored the full-width two-card SVG dashboard README layout with improved dark-mode text hierarchy, card header alignment, wider repository name columns, and refined footnote sizing.
 - Compacted SVG dashboard typography on a 980px canvas, expanded top KPIs to 5 tiles, and added a dedicated Top Release Downloads section plus extra clone/download columns in Page Views.
+- Consolidated all repository statistics into a single duplicate-free 860px SVG card with 4 KPI tiles (removing Forks) and one unified Top 8 release downloads table showing downloads, clones, views, and stars.
 
 ## 2026-12-26
 

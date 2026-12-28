@@ -212,7 +212,7 @@ def main() -> int:
         "--exclude",
         default=os.environ.get("EXCLUDE_REPOS", update_stats.DEFAULT_EXCLUDE_REPOS),
     )
-    parser.add_argument("--top", type=int, default=int(os.environ.get("TOP_REPOS_LIMIT", "10")))
+    parser.add_argument("--top", type=int, default=int(os.environ.get("TOP_REPOS_LIMIT", "8")))
     parser.add_argument("--prepare", action="store_true", help="Update files only, with no Git operations.")
     parser.add_argument("--branch", default="main")
     parser.add_argument("--verbose", action="store_true", help="Echo log output to console.")
@@ -239,7 +239,6 @@ def main() -> int:
         token = get_gh_token(gh_exe)
         outputs = [
             "README.md", "data/traffic_history.json",
-            "assets/stats-views-light.svg", "assets/stats-views-dark.svg",
             "assets/stats-overview-light.svg", "assets/stats-overview-dark.svg",
         ]
         if not args.dry_run and not args.prepare:
