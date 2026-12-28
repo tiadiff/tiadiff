@@ -1,16 +1,19 @@
 {
   "version": 2,
   "username": "tiadiff",
-  "excluded_repos": [],
+  "excluded_repos": [
+    "tiadiff",
+    "victory-nvidia-lowstutter"
+  ],
   "tracking_since": "2026-12-12",
-  "last_updated": "2026-12-28T20:54:29Z",
+  "last_updated": "2026-12-28T20:59:28Z",
   "summary": {
-    "public_repos": 51,
-    "total_clones": 1708,
-    "clones_14d": 1674,
+    "public_repos": 42,
+    "total_clones": 1624,
+    "clones_14d": 1596,
     "total_views": 125,
     "views_14d": 112,
-    "release_downloads": 493,
+    "release_downloads": 486,
     "stars": 18,
     "forks": 2
   },
@@ -95,65 +98,6 @@
         "views": 0
       },
       "clones_daily": {},
-      "views_daily": {}
-    },
-    "AegisPulse-Process-Scanner": {
-      "id": 1246971621,
-      "html_url": "https://github.com/tiadiff/AegisPulse-Process-Scanner",
-      "pinned": false,
-      "description": " Combining rapid local digital signature analysis with deep Microsoft Defender security checks, it delivers a modern, cozy, and ultra-responsive process threat scanner with zero cloud dependencies or API keys.",
-      "release_tag": "v1.0.0",
-      "language": "C#",
-      "fork": false,
-      "archived": false,
-      "stars": 0,
-      "forks": 0,
-      "releases_count": 1,
-      "release_downloads": 2,
-      "last_14d": {
-        "clones": 10,
-        "views": 0,
-        "unique_visitors": 0,
-        "unique_cloners": 8
-      },
-      "totals": {
-        "clones": 12,
-        "views": 0
-      },
-      "clones_daily": {
-        "2026-12-12": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-13": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-15": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-18": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-20": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-21": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-23": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-27": {
-          "count": 5,
-          "uniques": 3
-        }
-      },
       "views_daily": {}
     },
     "Ai-SceneExplainer": {
@@ -794,57 +738,6 @@
       },
       "views_daily": {}
     },
-    "DailyWallpaper": {
-      "id": 1325127590,
-      "html_url": "https://github.com/tiadiff/DailyWallpaper",
-      "pinned": false,
-      "description": "",
-      "release_tag": "v1.0.2",
-      "language": "C#",
-      "fork": false,
-      "archived": false,
-      "stars": 0,
-      "forks": 0,
-      "releases_count": 1,
-      "release_downloads": 1,
-      "last_14d": {
-        "clones": 7,
-        "views": 0,
-        "unique_visitors": 0,
-        "unique_cloners": 7
-      },
-      "totals": {
-        "clones": 8,
-        "views": 0
-      },
-      "clones_daily": {
-        "2026-12-13": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-15": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-16": {
-          "count": 3,
-          "uniques": 3
-        },
-        "2026-12-18": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-22": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-23": {
-          "count": 1,
-          "uniques": 1
-        }
-      },
-      "views_daily": {}
-    },
     "DesktopStreamer": {
       "id": 1374931685,
       "html_url": "https://github.com/tiadiff/DesktopStreamer",
@@ -929,61 +822,6 @@
         }
       }
     },
-    "disk-speedtest": {
-      "id": 1385146476,
-      "html_url": "https://github.com/tiadiff/disk-speedtest",
-      "pinned": false,
-      "description": "A simple C# application to test the read and write speeds of SSDs, HDDs, or USB drives.",
-      "release_tag": "v1.0.0",
-      "language": "C#",
-      "fork": false,
-      "archived": false,
-      "stars": 0,
-      "forks": 0,
-      "releases_count": 1,
-      "release_downloads": 0,
-      "last_14d": {
-        "clones": 13,
-        "views": 0,
-        "unique_visitors": 0,
-        "unique_cloners": 11
-      },
-      "totals": {
-        "clones": 13,
-        "views": 0
-      },
-      "clones_daily": {
-        "2026-12-15": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-17": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-19": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-22": {
-          "count": 2,
-          "uniques": 2
-        },
-        "2026-12-23": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-24": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-27": {
-          "count": 6,
-          "uniques": 4
-        }
-      },
-      "views_daily": {}
-    },
     "Easy-VideoTrimmer": {
       "id": 1322799228,
       "html_url": "https://github.com/tiadiff/Easy-VideoTrimmer",
@@ -1035,61 +873,6 @@
         "2026-12-27": {
           "count": 19,
           "uniques": 10
-        }
-      },
-      "views_daily": {}
-    },
-    "Escape-Orbit-2D": {
-      "id": 1098347904,
-      "html_url": "https://github.com/tiadiff/Escape-Orbit-2D",
-      "pinned": false,
-      "description": "Ispirato all'interfaccia e alle meccaniche del celebre videogioco Kerbal Space Program, il simulatore permette all'utente di pilotare un razzo spaziale all'interno di un sistema solare semplificato, gestendo orbite, manovre, risorse ed esperimenti scientifici in tempo reale.",
-      "release_tag": "escape-orbit",
-      "language": "JavaScript",
-      "fork": false,
-      "archived": false,
-      "stars": 0,
-      "forks": 0,
-      "releases_count": 1,
-      "release_downloads": 3,
-      "last_14d": {
-        "clones": 8,
-        "views": 0,
-        "unique_visitors": 0,
-        "unique_cloners": 7
-      },
-      "totals": {
-        "clones": 9,
-        "views": 0
-      },
-      "clones_daily": {
-        "2026-12-12": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-14": {
-          "count": 2,
-          "uniques": 2
-        },
-        "2026-12-18": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-19": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-21": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-23": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-27": {
-          "count": 2,
-          "uniques": 1
         }
       },
       "views_daily": {}
@@ -2013,61 +1796,6 @@
         }
       }
     },
-    "MathPuzzle-Game": {
-      "id": 1176377518,
-      "html_url": "https://github.com/tiadiff/MathPuzzle-Game",
-      "pinned": false,
-      "description": "A minimal and elegant macOS puzzle game built with SwiftUI.  Procedural level generation, persistence, and a native macOS feel.",
-      "release_tag": "v1.0.0",
-      "language": "Swift",
-      "fork": false,
-      "archived": false,
-      "stars": 0,
-      "forks": 0,
-      "releases_count": 1,
-      "release_downloads": 1,
-      "last_14d": {
-        "clones": 10,
-        "views": 0,
-        "unique_visitors": 0,
-        "unique_cloners": 9
-      },
-      "totals": {
-        "clones": 10,
-        "views": 0
-      },
-      "clones_daily": {
-        "2026-12-14": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-15": {
-          "count": 3,
-          "uniques": 3
-        },
-        "2026-12-18": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-19": {
-          "count": 2,
-          "uniques": 1
-        },
-        "2026-12-21": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-23": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-24": {
-          "count": 1,
-          "uniques": 1
-        }
-      },
-      "views_daily": {}
-    },
     "Nintendo-DS-Emulator": {
       "id": 1410778907,
       "html_url": "https://github.com/tiadiff/Nintendo-DS-Emulator",
@@ -2438,57 +2166,6 @@
         }
       }
     },
-    "Track-Instagram-UnFollowers": {
-      "id": 1101487335,
-      "html_url": "https://github.com/tiadiff/Track-Instagram-UnFollowers",
-      "pinned": false,
-      "description": "Ultra-lightweight and secure JavaScript script to analyze your Instagram profile directly from your browser and find out who isn't following you back.",
-      "release_tag": "",
-      "language": "JavaScript",
-      "fork": false,
-      "archived": false,
-      "stars": 0,
-      "forks": 0,
-      "releases_count": 1,
-      "release_downloads": 0,
-      "last_14d": {
-        "clones": 5,
-        "views": 0,
-        "unique_visitors": 0,
-        "unique_cloners": 5
-      },
-      "totals": {
-        "clones": 6,
-        "views": 0
-      },
-      "clones_daily": {
-        "2026-12-12": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-14": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-15": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-18": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-22": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-23": {
-          "count": 1,
-          "uniques": 1
-        }
-      },
-      "views_daily": {}
-    },
     "UserFingerPrint": {
       "id": 1158468563,
       "html_url": "https://github.com/tiadiff/UserFingerPrint",
@@ -2829,108 +2506,6 @@
       },
       "views_daily": {}
     },
-    "YouTube-NonStop-Opera-GX-Extension": {
-      "id": 1247457737,
-      "html_url": "https://github.com/tiadiff/YouTube-NonStop-Opera-GX-Extension",
-      "pinned": false,
-      "description": " A premium, high-performance Opera GX-themed browser extension that automatically confirms YouTube's inactivity prompts with zero CPU overhead.",
-      "release_tag": "",
-      "language": "JavaScript",
-      "fork": false,
-      "archived": false,
-      "stars": 0,
-      "forks": 0,
-      "releases_count": 0,
-      "release_downloads": 0,
-      "last_14d": {
-        "clones": 12,
-        "views": 0,
-        "unique_visitors": 0,
-        "unique_cloners": 8
-      },
-      "totals": {
-        "clones": 12,
-        "views": 0
-      },
-      "clones_daily": {
-        "2026-12-15": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-18": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-20": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-22": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-25": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-27": {
-          "count": 7,
-          "uniques": 3
-        }
-      },
-      "views_daily": {}
-    },
-    "YouTube-Search-Lyr-Extension": {
-      "id": 1320067527,
-      "html_url": "https://github.com/tiadiff/YouTube-Search-Lyr-Extension",
-      "pinned": false,
-      "description": "Browser extension that adds a button to YouTube videos to quickly search for their lyrics on Google.",
-      "release_tag": "",
-      "language": "JavaScript",
-      "fork": false,
-      "archived": false,
-      "stars": 0,
-      "forks": 0,
-      "releases_count": 0,
-      "release_downloads": 0,
-      "last_14d": {
-        "clones": 9,
-        "views": 0,
-        "unique_visitors": 0,
-        "unique_cloners": 7
-      },
-      "totals": {
-        "clones": 10,
-        "views": 0
-      },
-      "clones_daily": {
-        "2026-12-12": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-16": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-18": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-22": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-24": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-27": {
-          "count": 5,
-          "uniques": 3
-        }
-      },
-      "views_daily": {}
-    },
     "yt-auto-not-interested": {
       "id": 1305088691,
       "html_url": "https://github.com/tiadiff/yt-auto-not-interested",
@@ -2978,45 +2553,6 @@
           "uniques": 1
         }
       }
-    },
-    "ZoomScreen": {
-      "id": 1264910517,
-      "html_url": "https://github.com/tiadiff/ZoomScreen",
-      "pinned": false,
-      "description": "Windows utility that enables smooth full-screen magnification using the native Magnification API, controlled via Shift + Mouse Wheel scroll.",
-      "release_tag": "v1.0.0",
-      "language": "C#",
-      "fork": false,
-      "archived": false,
-      "stars": 0,
-      "forks": 0,
-      "releases_count": 1,
-      "release_downloads": 0,
-      "last_14d": {
-        "clones": 4,
-        "views": 0,
-        "unique_visitors": 0,
-        "unique_cloners": 4
-      },
-      "totals": {
-        "clones": 4,
-        "views": 0
-      },
-      "clones_daily": {
-        "2026-12-15": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-18": {
-          "count": 2,
-          "uniques": 2
-        },
-        "2026-12-21": {
-          "count": 1,
-          "uniques": 1
-        }
-      },
-      "views_daily": {}
     }
   }
 }

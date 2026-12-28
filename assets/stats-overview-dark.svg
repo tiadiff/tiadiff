@@ -1,39 +1,147 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="430" height="249" viewBox="0 0 430 249" role="img">
-<title>Unique cloners by application over the past 14 days</title>
-<rect x=".5" y=".5" width="429" height="248" rx="13" fill="#0d1117" stroke="#30363d"/>
-<g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" fill="#f0f6fc">
-<circle cx="22" cy="25" r="5" fill="#79adff"/>
-<text x="36" y="31" font-size="18" font-weight="600">Unique cloners</text>
-<text x="410" y="30" font-size="13" text-anchor="end" fill="#a5b2c0">14 DAYS</text>
-<g><title>DesktopStreamer: 7</title>
-<text x="18" y="64" font-size="15">DesktopStreamer</text>
-<rect x="194" y="54" width="151" height="9" rx="4.5" fill="#222d38"/>
-<rect x="194" y="54" width="18" height="9" rx="4.5" fill="#79adff"/>
-<text x="410" y="64" font-size="15" font-weight="600" text-anchor="end">7</text></g>
-<g><title>FrameInterpolation-macOS: 5</title>
-<text x="18" y="96" font-size="15">FrameInterpolation</text>
-<rect x="194" y="86" width="151" height="9" rx="4.5" fill="#222d38"/>
-<rect x="194" y="86" width="13" height="9" rx="4.5" fill="#79adff"/>
-<text x="410" y="96" font-size="15" font-weight="600" text-anchor="end">5</text></g>
-<g><title>Creality-SparkX-CronoPrint: 39</title>
-<text x="18" y="128" font-size="15">CronoPrint</text>
-<rect x="194" y="118" width="151" height="9" rx="4.5" fill="#222d38"/>
-<rect x="194" y="118" width="100" height="9" rx="4.5" fill="#79adff"/>
-<text x="410" y="128" font-size="15" font-weight="600" text-anchor="end">39</text></g>
-<g><title>Creality-PrintMelody: 59</title>
-<text x="18" y="160" font-size="15">PrintMelody</text>
-<rect x="194" y="150" width="151" height="9" rx="4.5" fill="#222d38"/>
-<rect x="194" y="150" width="151" height="9" rx="4.5" fill="#79adff"/>
-<text x="410" y="160" font-size="15" font-weight="600" text-anchor="end">59</text></g>
-<g><title>GameBoy-Emulator: 9</title>
-<text x="18" y="192" font-size="15">GameBoy Emulator</text>
-<rect x="194" y="182" width="151" height="9" rx="4.5" fill="#222d38"/>
-<rect x="194" y="182" width="23" height="9" rx="4.5" fill="#79adff"/>
-<text x="410" y="192" font-size="15" font-weight="600" text-anchor="end">9</text></g>
-<g><title>cline-studio: 31</title>
-<text x="18" y="224" font-size="15">Cline Studio</text>
-<rect x="194" y="214" width="151" height="9" rx="4.5" fill="#222d38"/>
-<rect x="194" y="214" width="79" height="9" rx="4.5" fill="#79adff"/>
-<text x="410" y="224" font-size="15" font-weight="600" text-anchor="end">31</text></g>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="606" viewBox="0 0 860 606" role="img" aria-label="Public Repository Activity">
+  <defs>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#58a6ff"/>
+      <stop offset="100%" stop-color="#1f6feb"/>
+    </linearGradient>
+    <style>
+      .title { font: 700 17px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f0f6fc; }
+      .subtitle { font: 500 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8b949e; }
+      .footnote { font: 400 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8b949e; }
+      .scope-tag { font: 600 9.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8b949e; letter-spacing: 0.6px; }
+      .tile-label { font: 600 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #c9d1d9; }
+      .tile-value { font: 700 26px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-variant-numeric: tabular-nums; }
+      .tile-sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8b949e; }
+      .section-kicker { font: 700 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8b949e; letter-spacing: 0.7px; }
+      .col-head { font: 700 10px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8b949e; letter-spacing: 0.6px; }
+      .repo-name { font: 600 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f0f6fc; }
+      .col-primary { font: 700 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f0f6fc; font-variant-numeric: tabular-nums; }
+      .col-muted { font: 500 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8b949e; font-variant-numeric: tabular-nums; }
+      .col-green { font: 600 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #3fb950; font-variant-numeric: tabular-nums; }
+      .col-amber { font: 600 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #d29922; font-variant-numeric: tabular-nums; }
+      .col-zero { font: 400 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8b949e; opacity: 0.55; }
+    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="859" height="605" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+
+  <text x="28" y="34" class="title">Public Repository Activity</text>
+  <text x="28" y="53" class="subtitle">Statistics refer to public repositories only, not private ones</text>
+
+  <line x1="28" y1="67" x2="832" y2="67" stroke="#21262d" stroke-width="1"/>
+
+  <rect x="28" y="81" width="192" height="106" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <rect x="44" y="95" width="24" height="3" rx="1.5" fill="#58a6ff"/>
+  <text x="204" y="100" text-anchor="end" class="scope-tag">CUMULATIVE</text>
+  <text x="44" y="120" class="tile-label">Git Clones</text>
+  <text x="44" y="153" class="tile-value" fill="#58a6ff">1,624</text>
+  <text x="44" y="174" class="tile-sub">1,596 in the last 14 days</text>
+  <rect x="232" y="81" width="192" height="106" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <rect x="248" y="95" width="24" height="3" rx="1.5" fill="#3fb950"/>
+  <text x="408" y="100" text-anchor="end" class="scope-tag">ALL-TIME</text>
+  <text x="248" y="120" class="tile-label">Release Downloads</text>
+  <text x="248" y="153" class="tile-value" fill="#3fb950">486</text>
+  <text x="248" y="174" class="tile-sub">Published release binaries</text>
+  <rect x="436" y="81" width="192" height="106" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <rect x="452" y="95" width="24" height="3" rx="1.5" fill="#d29922"/>
+  <text x="612" y="100" text-anchor="end" class="scope-tag">ALL-TIME</text>
+  <text x="452" y="120" class="tile-label">Stars</text>
+  <text x="452" y="153" class="tile-value" fill="#d29922">18</text>
+  <text x="452" y="174" class="tile-sub">Repository bookmarks</text>
+  <rect x="640" y="81" width="192" height="106" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <rect x="656" y="95" width="24" height="3" rx="1.5" fill="#bc8cff"/>
+  <text x="816" y="100" text-anchor="end" class="scope-tag">ALL-TIME</text>
+  <text x="656" y="120" class="tile-label">Forks</text>
+  <text x="656" y="153" class="tile-value" fill="#bc8cff">2</text>
+  <text x="656" y="174" class="tile-sub">Community copies</text>
+
+  <line x1="28" y1="205" x2="832" y2="205" stroke="#21262d" stroke-width="1"/>
+
+  <text x="28" y="231" class="section-kicker">MOST CLONED PUBLIC REPOSITORIES</text>
+  <text x="584" y="231" text-anchor="end" class="col-head">TOTAL</text>
+  <text x="652" y="231" text-anchor="end" class="col-head">14 DAYS</text>
+  <text x="752" y="231" text-anchor="end" class="col-head">DOWNLOADS</text>
+  <text x="832" y="231" text-anchor="end" class="col-head">STARS</text>
+  <line x1="28" y1="241" x2="832" y2="241" stroke="#21262d" stroke-width="0.75"/>
+
+  <text x="28" y="266" class="repo-name">librecodecs-HEVC_HEIC_AV1_MPEG2_D…</text>
+  <rect x="316" y="257" width="196" height="9" rx="4.5" fill="#21262d"/>
+  <rect x="316" y="257" width="196" height="9" rx="4.5" fill="url(#blueGrad)"/>
+  <text x="584" y="266" text-anchor="end" class="col-primary">607</text>
+  <text x="652" y="266" text-anchor="end" class="col-muted">607</text>
+  <text x="752" y="266" text-anchor="end" class="col-green">232</text>
+  <text x="832" y="266" text-anchor="end" class="col-amber">3</text>
+  <line x1="28" y1="278" x2="832" y2="278" stroke="#21262d" stroke-width="0.75"/>
+  <text x="28" y="298" class="repo-name">cline-studio</text>
+  <rect x="316" y="289" width="196" height="9" rx="4.5" fill="#21262d"/>
+  <rect x="316" y="289" width="105" height="9" rx="4.5" fill="url(#blueGrad)"/>
+  <text x="584" y="298" text-anchor="end" class="col-primary">173</text>
+  <text x="652" y="298" text-anchor="end" class="col-muted">172</text>
+  <text x="752" y="298" text-anchor="end" class="col-green">5</text>
+  <text x="832" y="298" text-anchor="end" class="col-zero">—</text>
+  <line x1="28" y1="310" x2="832" y2="310" stroke="#21262d" stroke-width="0.75"/>
+  <text x="28" y="330" class="repo-name">Creality-PrintMelody</text>
+  <rect x="316" y="321" width="196" height="9" rx="4.5" fill="#21262d"/>
+  <rect x="316" y="321" width="82" height="9" rx="4.5" fill="url(#blueGrad)"/>
+  <text x="584" y="330" text-anchor="end" class="col-primary">106</text>
+  <text x="652" y="330" text-anchor="end" class="col-muted">106</text>
+  <text x="752" y="330" text-anchor="end" class="col-green">10</text>
+  <text x="832" y="330" text-anchor="end" class="col-zero">—</text>
+  <line x1="28" y1="342" x2="832" y2="342" stroke="#21262d" stroke-width="0.75"/>
+  <text x="28" y="362" class="repo-name">Creality-SparkX-CronoPrint</text>
+  <rect x="316" y="353" width="196" height="9" rx="4.5" fill="#21262d"/>
+  <rect x="316" y="353" width="70" height="9" rx="4.5" fill="url(#blueGrad)"/>
+  <text x="584" y="362" text-anchor="end" class="col-primary">77</text>
+  <text x="652" y="362" text-anchor="end" class="col-muted">77</text>
+  <text x="752" y="362" text-anchor="end" class="col-green">8</text>
+  <text x="832" y="362" text-anchor="end" class="col-zero">—</text>
+  <line x1="28" y1="374" x2="832" y2="374" stroke="#21262d" stroke-width="0.75"/>
+  <text x="28" y="394" class="repo-name">SPARKX-i7-CFS-Nano-CAD-Files</text>
+  <rect x="316" y="385" width="196" height="9" rx="4.5" fill="#21262d"/>
+  <rect x="316" y="385" width="57" height="9" rx="4.5" fill="url(#blueGrad)"/>
+  <text x="584" y="394" text-anchor="end" class="col-primary">52</text>
+  <text x="652" y="394" text-anchor="end" class="col-muted">52</text>
+  <text x="752" y="394" text-anchor="end" class="col-zero">—</text>
+  <text x="832" y="394" text-anchor="end" class="col-zero">—</text>
+  <line x1="28" y1="406" x2="832" y2="406" stroke="#21262d" stroke-width="0.75"/>
+  <text x="28" y="426" class="repo-name">creality-sparkx-widgety</text>
+  <rect x="316" y="417" width="196" height="9" rx="4.5" fill="#21262d"/>
+  <rect x="316" y="417" width="52" height="9" rx="4.5" fill="url(#blueGrad)"/>
+  <text x="584" y="426" text-anchor="end" class="col-primary">43</text>
+  <text x="652" y="426" text-anchor="end" class="col-muted">42</text>
+  <text x="752" y="426" text-anchor="end" class="col-green">5</text>
+  <text x="832" y="426" text-anchor="end" class="col-zero">—</text>
+  <line x1="28" y1="438" x2="832" y2="438" stroke="#21262d" stroke-width="0.75"/>
+  <text x="28" y="458" class="repo-name">GBA-Emulator-HelpWanted</text>
+  <rect x="316" y="449" width="196" height="9" rx="4.5" fill="#21262d"/>
+  <rect x="316" y="449" width="47" height="9" rx="4.5" fill="url(#blueGrad)"/>
+  <text x="584" y="458" text-anchor="end" class="col-primary">35</text>
+  <text x="652" y="458" text-anchor="end" class="col-muted">34</text>
+  <text x="752" y="458" text-anchor="end" class="col-zero">—</text>
+  <text x="832" y="458" text-anchor="end" class="col-zero">—</text>
+  <line x1="28" y1="470" x2="832" y2="470" stroke="#21262d" stroke-width="0.75"/>
+  <text x="28" y="490" class="repo-name">Guitar-NeurAmpli</text>
+  <rect x="316" y="481" width="196" height="9" rx="4.5" fill="#21262d"/>
+  <rect x="316" y="481" width="46" height="9" rx="4.5" fill="url(#blueGrad)"/>
+  <text x="584" y="490" text-anchor="end" class="col-primary">34</text>
+  <text x="652" y="490" text-anchor="end" class="col-muted">30</text>
+  <text x="752" y="490" text-anchor="end" class="col-green">16</text>
+  <text x="832" y="490" text-anchor="end" class="col-amber">4</text>
+  <line x1="28" y1="502" x2="832" y2="502" stroke="#21262d" stroke-width="0.75"/>
+  <text x="28" y="522" class="repo-name">UserFingerPrint</text>
+  <rect x="316" y="513" width="196" height="9" rx="4.5" fill="#21262d"/>
+  <rect x="316" y="513" width="46" height="9" rx="4.5" fill="url(#blueGrad)"/>
+  <text x="584" y="522" text-anchor="end" class="col-primary">34</text>
+  <text x="652" y="522" text-anchor="end" class="col-muted">34</text>
+  <text x="752" y="522" text-anchor="end" class="col-green">1</text>
+  <text x="832" y="522" text-anchor="end" class="col-zero">—</text>
+  <line x1="28" y1="534" x2="832" y2="534" stroke="#21262d" stroke-width="0.75"/>
+  <text x="28" y="554" class="repo-name">Windows-Use</text>
+  <rect x="316" y="545" width="196" height="9" rx="4.5" fill="#21262d"/>
+  <rect x="316" y="545" width="44" height="9" rx="4.5" fill="url(#blueGrad)"/>
+  <text x="584" y="554" text-anchor="end" class="col-primary">31</text>
+  <text x="652" y="554" text-anchor="end" class="col-muted">25</text>
+  <text x="752" y="554" text-anchor="end" class="col-green">2</text>
+  <text x="832" y="554" text-anchor="end" class="col-zero">—</text>
+
+  <text x="28" y="586" class="footnote">Total clones archived daily since 2026-12-12 vs rolling 14-day window · Downloads &amp; stars are all-time GitHub totals</text>
 </svg>

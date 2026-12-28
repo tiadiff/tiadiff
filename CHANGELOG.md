@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-28
+
+### Changed
+- Restored the full-width two-card SVG dashboard README layout with improved dark-mode text hierarchy, card header alignment, wider repository name columns, and refined footnote sizing.
+
 ## 2026-12-26
 
 ### Added

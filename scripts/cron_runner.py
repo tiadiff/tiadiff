@@ -212,7 +212,7 @@ def main() -> int:
         "--exclude",
         default=os.environ.get("EXCLUDE_REPOS", update_stats.DEFAULT_EXCLUDE_REPOS),
     )
-    parser.add_argument("--top", type=int, help=argparse.SUPPRESS)
+    parser.add_argument("--top", type=int, default=int(os.environ.get("TOP_REPOS_LIMIT", "10")))
     parser.add_argument("--prepare", action="store_true", help="Update files only, with no Git operations.")
     parser.add_argument("--branch", default="main")
     parser.add_argument("--verbose", action="store_true", help="Echo log output to console.")
@@ -266,10 +266,10 @@ def main() -> int:
             data_path=REPO_ROOT / "data" / "traffic_history.json",
             readme_path=REPO_ROOT / "README.md",
             assets_dir=REPO_ROOT / "assets",
+            top_limit=max(1, args.top),
             dry_run=args.dry_run,
         )
 
-        logger.log("Featured apps: " + ", ".join(result["featured"]))
         s = result["summary"]
         logger.log(
             f"Stats collected ({s['public_repos']} public repos) | "
@@ -300,7 +300,7 @@ def main() -> int:
                     f"user.email={BOT_EMAIL}",
                     "commit",
                     "-m",
-                    "chore(stats): refresh six featured apps and traffic",
+                    "chore(stats): update public repository statistics",
                     "--only", "--", *outputs,
                 ]
             )
