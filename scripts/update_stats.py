@@ -631,6 +631,19 @@ def render_overview_svg(
             f'  <text x="{tx + 14}" y="{ty + 80}" class="tile-sub">{svg_escape(caption)}</text>'
         )
 
+    # Keep the header, icon and value in the same reading order in each theme.
+    # Each metric carries its label, data key, accent, icon and offset from the right edge.
+    cloners = ("UNIQUE CLONERS", "total_unique_cloners", "blue", _svg_icon_person, 52)
+    releases = ("RELEASES", "releases_count", "purple", _svg_icon_tag, 38)
+    if theme_name == "dark":
+        metric_columns = ((550, releases), (666, cloners))
+    else:
+        metric_columns = ((584, cloners), (666, releases))
+    metric_headers = "\n".join(
+        f'  <text x="{x}" y="{header_y}" text-anchor="end" class="col-head">{label}</text>'
+        for x, (label, *_) in metric_columns
+    )
+
     icon_defs: list[str] = []
     row_chunks: list[str] = []
     for idx, repo in enumerate(rows):
@@ -644,15 +657,16 @@ def render_overview_svg(
         total_clones_cls = "col-cyan" if total_clones_val > 0 else "col-zero"
         total_clones_ico_color = t["accent_cyan"] if total_clones_val > 0 else t["text_muted"]
 
-        cloners_val = repo["total_unique_cloners"]
-        cloners_str = format_int(cloners_val) if cloners_val > 0 else "—"
-        cloners_cls = "col-blue" if cloners_val > 0 else "col-zero"
-        cloners_ico_color = t["accent_blue"] if cloners_val > 0 else t["text_muted"]
-
-        rel_val = repo["releases_count"]
-        rel_str = format_int(rel_val) if rel_val > 0 else "—"
-        rel_cls = "col-purple" if rel_val > 0 else "col-zero"
-        rel_ico_color = t["accent_purple"] if rel_val > 0 else t["text_muted"]
+        metric_cells: list[str] = []
+        for x, (_, field, color, icon, icon_offset) in metric_columns:
+            value = repo[field]
+            display = format_int(value) if value > 0 else "—"
+            css_class = f"col-{color}" if value > 0 else "col-zero"
+            stroke = t[f"accent_{color}"] if value > 0 else t["text_muted"]
+            metric_cells.append(icon(x - icon_offset, ry - 10.5, stroke, 12))
+            metric_cells.append(
+                f'  <text x="{x}" y="{ry}" text-anchor="end" class="{css_class}">{svg_escape(display)}</text>'
+            )
 
         latest_str = format_extended_date(repo.get("latest_release_at"))
         latest_cls = "col-date" if latest_str != "—" else "col-zero"
@@ -679,10 +693,7 @@ def render_overview_svg(
             f'  <text x="392" y="{ry}" text-anchor="end" class="col-green">{svg_escape(dl_str)}</text>\n'
             f"{_svg_icon_clones(420, ry - 10.5, total_clones_ico_color, 12)}\n"
             f'  <text x="468" y="{ry}" text-anchor="end" class="{total_clones_cls}">{svg_escape(total_clones_str)}</text>\n'
-            f"{_svg_icon_person(532, ry - 10.5, cloners_ico_color, 12)}\n"
-            f'  <text x="584" y="{ry}" text-anchor="end" class="{cloners_cls}">{svg_escape(cloners_str)}</text>\n'
-            f"{_svg_icon_tag(628, ry - 10.5, rel_ico_color, 12)}\n"
-            f'  <text x="666" y="{ry}" text-anchor="end" class="{rel_cls}">{svg_escape(rel_str)}</text>\n'
+            f"{chr(10).join(metric_cells)}\n"
             f"{_svg_icon_calendar(692, ry - 10.5, t['text_muted'], 12)}\n"
             f'  <text x="709" y="{ry}" class="{latest_cls}">{svg_escape(latest_str)}</text>\n'
             f"{divider}".rstrip("\n")
@@ -745,8 +756,7 @@ def render_overview_svg(
   <text x="24" y="{header_y}" class="section-kicker">MOST DOWNLOADED RELEASES</text>
   <text x="392" y="{header_y}" text-anchor="end" class="col-head">DOWNLOADS</text>
   <text x="468" y="{header_y}" text-anchor="end" class="col-head">CLONES</text>
-  <text x="584" y="{header_y}" text-anchor="end" class="col-head">UNIQUE CLONERS</text>
-  <text x="666" y="{header_y}" text-anchor="end" class="col-head">RELEASES</text>
+{metric_headers}
   <text x="692" y="{header_y}" class="col-head">LATEST RELEASE</text>
   <line x1="24" y1="{header_y + 10}" x2="836" y2="{header_y + 10}" stroke="{t['divider']}" stroke-width="0.75"/>
 
