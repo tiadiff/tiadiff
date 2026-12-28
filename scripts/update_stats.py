@@ -404,6 +404,17 @@ def _svg_icon_download(x: float, y: float, color: str, size: float = 12) -> str:
     )
 
 
+def _svg_icon_clones(x: float, y: float, color: str, size: float = 12) -> str:
+    s = size / 12.0
+    return (
+        f'  <g transform="translate({x:.1f},{y:.1f}) scale({s:.3f})" '
+        f'fill="none" stroke="{color}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">\n'
+        '    <rect x="4.2" y="4.2" width="6.2" height="6.2" rx="1.2"/>\n'
+        '    <path d="M2.8 7.8H2.2a1 1 0 0 1-1-1V2.2a1 1 0 0 1 1-1h4.6a1 1 0 0 1 1 1v.6"/>\n'
+        "  </g>"
+    )
+
+
 def _svg_icon_person(x: float, y: float, color: str, size: float = 12) -> str:
     s = size / 12.0
     return (
@@ -575,7 +586,7 @@ def render_overview_svg(
             "Unique Cloners",
             "ALL-TIME",
             format_int(summary["total_unique_cloners"]),
-            f"Across {format_int(cloned_repos_count)} cloned repos",
+            f"{format_int(summary['total_clones'])} total clones · {format_int(cloned_repos_count)} repos",
             t["accent_blue"],
             "person",
         ),
@@ -624,10 +635,15 @@ def render_overview_svg(
     row_chunks: list[str] = []
     for idx, repo in enumerate(rows):
         ry = first_row_y + idx * row_pitch
-        name_label = truncate_text(repo["name"], 36)
-        bar_w = bar_width(repo["release_downloads"], max_dl, 100)
+        name_label = truncate_text(repo["name"], 26)
+        bar_w = bar_width(repo["release_downloads"], max_dl, 82)
 
         dl_str = format_int(repo["release_downloads"])
+        total_clones_val = repo["total_clones"]
+        total_clones_str = format_int(total_clones_val) if total_clones_val > 0 else "—"
+        total_clones_cls = "col-cyan" if total_clones_val > 0 else "col-zero"
+        total_clones_ico_color = t["accent_cyan"] if total_clones_val > 0 else t["text_muted"]
+
         cloners_val = repo["total_unique_cloners"]
         cloners_str = format_int(cloners_val) if cloners_val > 0 else "—"
         cloners_cls = "col-blue" if cloners_val > 0 else "col-zero"
@@ -650,19 +666,21 @@ def render_overview_svg(
             else ""
         )
         bar_fill = (
-            f'  <rect x="292" y="{ry - 8.5}" width="{bar_w}" height="8" rx="4" fill="url(#greenGrad)"/>\n'
+            f'  <rect x="234" y="{ry - 8.5}" width="{bar_w}" height="8" rx="4" fill="url(#greenGrad)"/>\n'
             if bar_w > 0
             else ""
         )
         row_chunks.append(
             f"{repo_icon_svg}\n"
             f'  <text x="52" y="{ry}" class="repo-name">{svg_escape(name_label)}</text>\n'
-            f'  <rect x="292" y="{ry - 8.5}" width="100" height="8" rx="4" fill="{t["track_bg"]}"/>\n'
+            f'  <rect x="234" y="{ry - 8.5}" width="82" height="8" rx="4" fill="{t["track_bg"]}"/>\n'
             f"{bar_fill}"
-            f"{_svg_icon_download(414, ry - 10.5, t['accent_green'], 12)}\n"
-            f'  <text x="470" y="{ry}" text-anchor="end" class="col-green">{svg_escape(dl_str)}</text>\n'
+            f"{_svg_icon_download(338, ry - 10.5, t['accent_green'], 12)}\n"
+            f'  <text x="392" y="{ry}" text-anchor="end" class="col-green">{svg_escape(dl_str)}</text>\n'
+            f"{_svg_icon_clones(420, ry - 10.5, total_clones_ico_color, 12)}\n"
+            f'  <text x="468" y="{ry}" text-anchor="end" class="{total_clones_cls}">{svg_escape(total_clones_str)}</text>\n'
             f"{_svg_icon_person(532, ry - 10.5, cloners_ico_color, 12)}\n"
-            f'  <text x="586" y="{ry}" text-anchor="end" class="{cloners_cls}">{svg_escape(cloners_str)}</text>\n'
+            f'  <text x="584" y="{ry}" text-anchor="end" class="{cloners_cls}">{svg_escape(cloners_str)}</text>\n'
             f"{_svg_icon_tag(628, ry - 10.5, rel_ico_color, 12)}\n"
             f'  <text x="666" y="{ry}" text-anchor="end" class="{rel_cls}">{svg_escape(rel_str)}</text>\n'
             f"{_svg_icon_calendar(692, ry - 10.5, t['text_muted'], 12)}\n"
@@ -707,13 +725,13 @@ def render_overview_svg(
       .col-head {{ font: 700 9.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_muted']}; letter-spacing: 0.45px; }}
       .repo-name {{ font: 600 11.8px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_primary']}; }}
       .col-green {{ font: 700 12.2px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['accent_green']}; font-variant-numeric: tabular-nums; }}
+      .col-cyan {{ font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['accent_cyan']}; font-variant-numeric: tabular-nums; }}
       .col-blue {{ font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['accent_blue']}; font-variant-numeric: tabular-nums; }}
       .col-purple {{ font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['accent_purple']}; font-variant-numeric: tabular-nums; }}
       .col-date {{ font: 500 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_secondary']}; font-variant-numeric: tabular-nums; }}
       .col-zero {{ font: 400 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_muted']}; opacity: 0.45; }}
     </style>
   </defs>
-  <rect x="0.5" y="0.5" width="859" height="{height - 1}" rx="12" fill="{t['card_bg']}" stroke="{t['card_border']}" stroke-width="1"/>
 
   <text x="24" y="33" class="title">Public Repository Stats</text>
   <text x="836" y="33" text-anchor="end" class="meta">{svg_escape(scope_right)}</text>
@@ -725,8 +743,9 @@ def render_overview_svg(
   <line x1="24" y1="168" x2="836" y2="168" stroke="{t['divider']}" stroke-width="1"/>
 
   <text x="24" y="{header_y}" class="section-kicker">MOST DOWNLOADED RELEASES</text>
-  <text x="470" y="{header_y}" text-anchor="end" class="col-head">DOWNLOADS</text>
-  <text x="586" y="{header_y}" text-anchor="end" class="col-head">UNIQUE CLONERS</text>
+  <text x="392" y="{header_y}" text-anchor="end" class="col-head">DOWNLOADS</text>
+  <text x="468" y="{header_y}" text-anchor="end" class="col-head">CLONES</text>
+  <text x="584" y="{header_y}" text-anchor="end" class="col-head">UNIQUE CLONERS</text>
   <text x="666" y="{header_y}" text-anchor="end" class="col-head">RELEASES</text>
   <text x="692" y="{header_y}" class="col-head">LATEST RELEASE</text>
   <line x1="24" y1="{header_y + 10}" x2="836" y2="{header_y + 10}" stroke="{t['divider']}" stroke-width="0.75"/>
