@@ -334,14 +334,15 @@ def to_europe_rome(dt_utc: datetime) -> tuple[datetime, str]:
 
 
 def format_timestamps(dt_utc: datetime) -> tuple[str, str]:
-    """Return (short_utc_for_svg, full_utc_and_italian_rome_time_for_readme)."""
-    short_utc = dt_utc.strftime("%Y-%m-%d %H:%M UTC")
+    """Return (extended_english_date_for_svg, extended_date_and_rome_time_for_readme)."""
     rome_dt, gmt_label = to_europe_rome(dt_utc)
-    italian_local = (
-        f"{rome_dt.day} {ITALIAN_MONTHS[rome_dt.month]} {rome_dt.year} "
-        f"ore {rome_dt:%H:%M} {gmt_label}"
-    )
-    return short_utc, f"{short_utc} - {italian_local}"
+    day = rome_dt.day
+    if 11 <= (day % 100) <= 13:
+        suffix = "th"
+    else:
+        suffix = {1: "st", 2: "nd", 3: "rd"}.get(day % 10, "th")
+    extended_date = f"{day}{suffix} {ENGLISH_MONTHS[rome_dt.month]} {rome_dt.year}"
+    return extended_date, f"{extended_date} · {rome_dt:%H:%M} {gmt_label}"
 
 
 def parse_iso_utc(raw: str) -> datetime:
@@ -540,8 +541,10 @@ def render_overview_svg(
     theme_name: str,
     summary: dict[str, int],
     top_downloads: list[dict[str, Any]],
-    tracking_since: str,
+    updated_at_svg: str,
     repos_with_downloads_count: int,
+    cloned_repos_count: int,
+    visited_repos_count: int,
     top_limit: int = 8,
     icons_dir: Path | None = None,
 ) -> str:
@@ -568,17 +571,17 @@ def render_overview_svg(
         ),
         (
             "Unique Cloners",
-            "CUMULATIVE",
+            "ALL-TIME",
             format_int(summary["total_unique_cloners"]),
-            f"{format_int(summary['unique_cloners_14d'])} in the last 14 days",
+            f"Across {format_int(cloned_repos_count)} cloned repos",
             t["accent_blue"],
             "person",
         ),
         (
             "Page Views",
-            "CUMULATIVE",
+            "ALL-TIME",
             format_int(summary["total_views"]),
-            f"{format_int(summary['views_14d'])} in the last 14 days",
+            f"Across {format_int(visited_repos_count)} visited repos",
             t["accent_purple"],
             "eye",
         ),
@@ -677,10 +680,11 @@ def render_overview_svg(
     shown_dl = sum(r["release_downloads"] for r in rows)
     total_dl = summary["release_downloads"]
     share_pct = round((shown_dl / total_dl) * 100) if total_dl > 0 else 0
-    footer_note = (
-        f"Top {len(rows)} account for {format_int(shown_dl)} of {format_int(total_dl)} "
-        f"release downloads ({share_pct}%) · Unique cloners tracked since {tracking_since}"
+    footer_left = (
+        f"Top {len(rows)} of {format_int(repos_with_downloads_count)} repos with releases · "
+        f"{format_int(shown_dl)} / {format_int(total_dl)} downloads ({share_pct}%)"
     )
+    footer_right = f"Last updated {updated_at_svg}"
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="860" height="{height}" viewBox="0 0 860 {height}" role="img" aria-label="Public Repository Stats">
   <defs>
@@ -727,7 +731,8 @@ def render_overview_svg(
 
 {chr(10).join(row_chunks)}
 
-  <text x="24" y="{footer_y}" class="footnote">{svg_escape(footer_note)}</text>
+  <text x="24" y="{footer_y}" class="footnote">{svg_escape(footer_left)}</text>
+  <text x="836" y="{footer_y}" text-anchor="end" class="footnote">{svg_escape(footer_right)}</text>
 </svg>
 """
 
@@ -842,8 +847,10 @@ def write_outputs(
     dry_run: bool,
     top_limit: int = 8,
 ) -> None:
-    by_downloads, _by_clones, _by_views = build_ranked_lists(repos_data)
+    by_downloads, by_clones, by_views = build_ranked_lists(repos_data)
     dl_nonzero = [r for r in by_downloads if r["release_downloads"] > 0]
+    cloned_nonzero = [r for r in by_clones if r["total_unique_cloners"] > 0]
+    viewed_nonzero = [r for r in by_views if r["total_views"] > 0]
     top_downloads = dl_nonzero[:top_limit] or by_downloads[:top_limit]
 
     existing_readme = readme_path.read_text(encoding="utf-8") if readme_path.exists() else ""
@@ -855,8 +862,10 @@ def write_outputs(
             "dark",
             summary,
             top_downloads,
-            tracking_since,
+            updated_at_svg,
             repos_with_downloads_count=len(dl_nonzero),
+            cloned_repos_count=len(cloned_nonzero),
+            visited_repos_count=len(viewed_nonzero),
             top_limit=top_limit,
             icons_dir=icons_dir,
         ),
@@ -864,8 +873,10 @@ def write_outputs(
             "light",
             summary,
             top_downloads,
-            tracking_since,
+            updated_at_svg,
             repos_with_downloads_count=len(dl_nonzero),
+            cloned_repos_count=len(cloned_nonzero),
+            visited_repos_count=len(viewed_nonzero),
             top_limit=top_limit,
             icons_dir=icons_dir,
         ),

@@ -5,5 +5,5 @@
   <img alt="Public Repository Stats" src="./assets/stats-overview-light.svg" width="100%">
 </picture>
 
-<sub>Last updated: **2026-12-28 21:58 UTC - 28 dicembre 2026 ore 22:58 GMT+1**</sub>
+<sub>Last updated: **28th December 2026 · 22:58 GMT+1**</sub>
 <!-- STATS:END -->

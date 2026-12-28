@@ -7,6 +7,7 @@
 - Compacted SVG dashboard typography on a 980px canvas, expanded top KPIs to 5 tiles, and added a dedicated Top Release Downloads section plus extra clone/download columns in Page Views.
 - Consolidated all repository statistics into a single duplicate-free 860px SVG card with 4 KPI tiles (removing Forks) and one unified Top 8 release downloads table showing downloads, clones, views, and stars.
 - Upgraded the unified SVG card with per-repository app icons, inline metric icons, shortened progress bars, unique cloners tracking, release counts, and extended ordinal latest-release dates.
+- Standardized all KPI tiles to all-time totals (removing 14-day windows), clarified the footer release-share text, and added the extended-format last-updated date inside the SVG card footer.
 
 ## 2026-12-26
 
