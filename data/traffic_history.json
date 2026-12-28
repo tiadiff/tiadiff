@@ -6,14 +6,14 @@
     "victory-nvidia-lowstutter"
   ],
   "tracking_since": "2026-12-12",
-  "last_updated": "2026-12-28T13:29:46Z",
+  "last_updated": "2026-12-28T16:29:39Z",
   "summary": {
     "public_repos": 55,
-    "total_clones": 1742,
-    "clones_14d": 1706,
+    "total_clones": 1739,
+    "clones_14d": 1703,
     "total_views": 125,
     "views_14d": 112,
-    "release_downloads": 416,
+    "release_downloads": 452,
     "stars": 17,
     "forks": 2,
     "private_repos": 32
@@ -68,6 +68,26 @@
           "uniques": 2
         }
       }
+    },
+    "A10aPrintStudio": {
+      "html_url": "https://github.com/tiadiff/A10aPrintStudio",
+      "language": "C#",
+      "fork": false,
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "releases_count": 1,
+      "release_downloads": 1,
+      "last_14d": {
+        "clones": 0,
+        "views": 0
+      },
+      "totals": {
+        "clones": 0,
+        "views": 0
+      },
+      "clones_daily": {},
+      "views_daily": {}
     },
     "AegisPulse-Process-Scanner": {
       "html_url": "https://github.com/tiadiff/AegisPulse-Process-Scanner",
@@ -1337,39 +1357,6 @@
         }
       }
     },
-    "gta6-tracker": {
-      "html_url": "https://github.com/tiadiff/gta6-tracker",
-      "language": null,
-      "fork": true,
-      "archived": false,
-      "stars": 0,
-      "forks": 0,
-      "releases_count": 0,
-      "release_downloads": 0,
-      "last_14d": {
-        "clones": 3,
-        "views": 0
-      },
-      "totals": {
-        "clones": 3,
-        "views": 0
-      },
-      "clones_daily": {
-        "2026-12-17": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-22": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-27": {
-          "count": 1,
-          "uniques": 1
-        }
-      },
-      "views_daily": {}
-    },
     "Guitar-NeurAmpli": {
       "html_url": "https://github.com/tiadiff/Guitar-NeurAmpli",
       "language": "Visual Basic .NET",
@@ -1655,8 +1642,8 @@
       "archived": false,
       "stars": 2,
       "forks": 0,
-      "releases_count": 5,
-      "release_downloads": 158,
+      "releases_count": 3,
+      "release_downloads": 191,
       "last_14d": {
         "clones": 607,
         "views": 20
@@ -2611,8 +2598,8 @@
       "archived": false,
       "stars": 0,
       "forks": 0,
-      "releases_count": 0,
-      "release_downloads": 0,
+      "releases_count": 1,
+      "release_downloads": 2,
       "last_14d": {
         "clones": 25,
         "views": 0
