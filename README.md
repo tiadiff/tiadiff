@@ -42,7 +42,7 @@ Work with local AI models in a full-window coding panel.<br>
 
 ### Release downloads
 
-**491** file downloads across **34** tracked public projects. <sub>All versions · Updated 2026-12-28 20:46 UTC</sub>
+**493** file downloads across **34** tracked public projects. <sub>All versions · Updated 2026-12-28 20:54 UTC</sub>
 
 <details>
 <summary>Unique visitors and cloners · last 14 days</summary>
