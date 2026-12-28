@@ -6,15 +6,15 @@
     "victory-nvidia-lowstutter"
   ],
   "tracking_since": "2026-12-12",
-  "last_updated": "2026-12-28T10:29:39Z",
+  "last_updated": "2026-12-28T13:29:46Z",
   "summary": {
     "public_repos": 55,
     "total_clones": 1742,
     "clones_14d": 1706,
     "total_views": 125,
     "views_14d": 112,
-    "release_downloads": 386,
-    "stars": 16,
+    "release_downloads": 416,
+    "stars": 17,
     "forks": 2,
     "private_repos": 32
   },
@@ -274,7 +274,7 @@
       "stars": 0,
       "forks": 0,
       "releases_count": 2,
-      "release_downloads": 4,
+      "release_downloads": 5,
       "last_14d": {
         "clones": 172,
         "views": 0
@@ -1648,15 +1648,15 @@
         }
       }
     },
-    "librecodecs": {
-      "html_url": "https://github.com/tiadiff/librecodecs",
+    "librecodecs-HEVC_HEIC_AV1_MPEG2_DTS": {
+      "html_url": "https://github.com/tiadiff/librecodecs-HEVC_HEIC_AV1_MPEG2_DTS",
       "language": "C++",
       "fork": false,
       "archived": false,
-      "stars": 1,
+      "stars": 2,
       "forks": 0,
       "releases_count": 5,
-      "release_downloads": 129,
+      "release_downloads": 158,
       "last_14d": {
         "clones": 607,
         "views": 20
