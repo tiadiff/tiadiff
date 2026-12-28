@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import hashlib
 import html
 import json
 import math
@@ -334,7 +335,7 @@ def to_europe_rome(dt_utc: datetime) -> tuple[datetime, str]:
 
 
 def format_timestamps(dt_utc: datetime) -> tuple[str, str]:
-    """Return (extended_english_date_for_svg, extended_date_and_rome_time_for_readme)."""
+    """Return (extended_date_and_rome_time_for_svg, extended_date_and_rome_time_for_readme)."""
     rome_dt, gmt_label = to_europe_rome(dt_utc)
     day = rome_dt.day
     if 11 <= (day % 100) <= 13:
@@ -342,7 +343,8 @@ def format_timestamps(dt_utc: datetime) -> tuple[str, str]:
     else:
         suffix = {1: "st", 2: "nd", 3: "rd"}.get(day % 10, "th")
     extended_date = f"{day}{suffix} {ENGLISH_MONTHS[rome_dt.month]} {rome_dt.year}"
-    return extended_date, f"{extended_date} · {rome_dt:%H:%M} {gmt_label}"
+    full_label = f"{extended_date} · {rome_dt:%H:%M} {gmt_label}"
+    return full_label, full_label
 
 
 def parse_iso_utc(raw: str) -> datetime:
@@ -737,16 +739,15 @@ def render_overview_svg(
 """
 
 
-def render_readme_stats(updated_at: str) -> str:
+def render_readme_stats(cache_bust: str) -> str:
+    suffix = f"?v={cache_bust}" if cache_bust else ""
     return "\n".join(
         [
             "<picture>",
-            '  <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-overview-dark.svg">',
-            '  <source media="(prefers-color-scheme: light)" srcset="./assets/stats-overview-light.svg">',
-            '  <img alt="Public Repository Stats" src="./assets/stats-overview-light.svg" width="100%">',
+            f'  <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-overview-dark.svg{suffix}">',
+            f'  <source media="(prefers-color-scheme: light)" srcset="./assets/stats-overview-light.svg{suffix}">',
+            f'  <img alt="Public Repository Stats" src="./assets/stats-overview-light.svg{suffix}" width="100%">',
             "</picture>",
-            "",
-            f"<sub>Last updated: **{updated_at}**</sub>",
         ]
     )
 
@@ -853,9 +854,6 @@ def write_outputs(
     viewed_nonzero = [r for r in by_views if r["total_views"] > 0]
     top_downloads = dl_nonzero[:top_limit] or by_downloads[:top_limit]
 
-    existing_readme = readme_path.read_text(encoding="utf-8") if readme_path.exists() else ""
-    readme_content = update_readme_content(existing_readme, render_readme_stats(updated_at_readme))
-
     icons_dir = assets_dir / "repo-icons"
     svgs = {
         "stats-overview-dark.svg": render_overview_svg(
@@ -881,6 +879,10 @@ def write_outputs(
             icons_dir=icons_dir,
         ),
     }
+
+    cache_bust = hashlib.sha256(svgs["stats-overview-dark.svg"].encode("utf-8")).hexdigest()[:8]
+    existing_readme = readme_path.read_text(encoding="utf-8") if readme_path.exists() else ""
+    readme_content = update_readme_content(existing_readme, render_readme_stats(cache_bust))
 
     if not dry_run:
         data_path.parent.mkdir(parents=True, exist_ok=True)

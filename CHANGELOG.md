@@ -9,6 +9,9 @@
 - Upgraded the unified SVG card with per-repository app icons, inline metric icons, shortened progress bars, unique cloners tracking, release counts, and extended ordinal latest-release dates.
 - Standardized all KPI tiles to all-time totals (removing 14-day windows), clarified the footer release-share text, and added the extended-format last-updated date inside the SVG card footer.
 
+### Fixed
+- Added content-hash cache-busting query strings to README SVG asset URLs so GitHub immediately serves updated cards, and consolidated the extended last-updated timestamp into the SVG card footer.
+
 ## 2026-12-26
 
 ### Added
