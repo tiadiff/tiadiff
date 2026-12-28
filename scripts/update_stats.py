@@ -10,6 +10,7 @@ merged monotonically into data/traffic_history.json to build cumulative totals.
 from __future__ import annotations
 
 import argparse
+import base64
 import html
 import json
 import math
@@ -50,6 +51,22 @@ ITALIAN_MONTHS = (
     "ottobre",
     "novembre",
     "dicembre",
+)
+
+ENGLISH_MONTHS = (
+    "",
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
 )
 
 THEMES: dict[str, dict[str, str]] = {
@@ -215,18 +232,24 @@ def fetch_private_repos_count(username: str, token: str) -> int | None:
     )
 
 
-def fetch_release_downloads(owner: str, repo_name: str, token: str) -> tuple[int, int]:
-    """Return (releases_count, total_asset_downloads) for a repository."""
+def fetch_release_downloads(owner: str, repo_name: str, token: str) -> tuple[int, int, str | None]:
+    """Return (releases_count, total_asset_downloads, latest_release_at) for a repository."""
     url = (
         f"{API_BASE}/repos/{urllib.parse.quote(owner)}/"
         f"{urllib.parse.quote(repo_name)}/releases?per_page=100"
     )
     releases = github_get_paginated(url, token)
     downloads = 0
+    latest_release_at: str | None = None
     for release in releases:
+        if release.get("draft", False):
+            continue
+        ts = release.get("published_at") or release.get("created_at")
+        if ts and (latest_release_at is None or str(ts) > latest_release_at):
+            latest_release_at = str(ts)
         for asset in release.get("assets") or []:
             downloads += int(asset.get("download_count", 0))
-    return len(releases), downloads
+    return len(releases), downloads, latest_release_at
 
 
 def normalize_day(timestamp: str) -> str:
@@ -355,6 +378,164 @@ def bar_width(value: int, max_value: int, track_width: int) -> int:
     return max(10, min(track_width, round(track_width * ratio)))
 
 
+def format_extended_date(raw: str | None) -> str:
+    """Format an ISO timestamp as an extended English ordinal date (e.g., 27th December 2026)."""
+    if not raw:
+        return "—"
+    dt = parse_iso_utc(raw)
+    day = dt.day
+    if 11 <= (day % 100) <= 13:
+        suffix = "th"
+    else:
+        suffix = {1: "st", 2: "nd", 3: "rd"}.get(day % 10, "th")
+    return f"{day}{suffix} {ENGLISH_MONTHS[dt.month]} {dt.year}"
+
+
+def _svg_icon_download(x: float, y: float, color: str, size: float = 12) -> str:
+    s = size / 12.0
+    return (
+        f'  <g transform="translate({x:.1f},{y:.1f}) scale({s:.3f})" '
+        f'fill="none" stroke="{color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">\n'
+        '    <path d="M6 1.75v6.25M3.5 5.6 6 8.1l2.5-2.5M2 10.25h8"/>\n'
+        "  </g>"
+    )
+
+
+def _svg_icon_person(x: float, y: float, color: str, size: float = 12) -> str:
+    s = size / 12.0
+    return (
+        f'  <g transform="translate({x:.1f},{y:.1f}) scale({s:.3f})" '
+        f'fill="none" stroke="{color}" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">\n'
+        '    <circle cx="6" cy="3.8" r="2.1"/>\n'
+        '    <path d="M2.2 10.4c0-1.95 1.65-3.15 3.8-3.15s3.8 1.2 3.8 3.15"/>\n'
+        "  </g>"
+    )
+
+
+def _svg_icon_tag(x: float, y: float, color: str, size: float = 12) -> str:
+    s = size / 12.0
+    return (
+        f'  <g transform="translate({x:.1f},{y:.1f}) scale({s:.3f})" '
+        f'fill="none" stroke="{color}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">\n'
+        '    <path d="M2 5.9V2.8a.8.8 0 0 1 .8-.8h3.1l4.15 4.15a.8.8 0 0 1 0 1.13L7.28 10.05a.8.8 0 0 1-1.13 0L2 5.9Z"/>\n'
+        f'    <circle cx="4.4" cy="4.4" r="0.65" fill="{color}" stroke="none"/>\n'
+        "  </g>"
+    )
+
+
+def _svg_icon_calendar(x: float, y: float, color: str, size: float = 12) -> str:
+    s = size / 12.0
+    return (
+        f'  <g transform="translate({x:.1f},{y:.1f}) scale({s:.3f})" '
+        f'fill="none" stroke="{color}" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">\n'
+        '    <rect x="1.75" y="2.6" width="8.5" height="7.7" rx="1.4"/>\n'
+        '    <path d="M1.75 5.3h8.5M4.2 1.35v2.2M7.8 1.35v2.2"/>\n'
+        "  </g>"
+    )
+
+
+def _svg_icon_eye(x: float, y: float, color: str, size: float = 13) -> str:
+    s = size / 12.0
+    return (
+        f'  <g transform="translate({x:.1f},{y:.1f}) scale({s:.3f})" '
+        f'fill="none" stroke="{color}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">\n'
+        '    <path d="M1.2 6s1.8-3.3 4.8-3.3S10.8 6 10.8 6 9 9.3 6 9.3 1.2 6 1.2 6Z"/>\n'
+        '    <circle cx="6" cy="6" r="1.4"/>\n'
+        "  </g>"
+    )
+
+
+def _svg_icon_star(x: float, y: float, color: str, size: float = 13) -> str:
+    s = size / 12.0
+    return (
+        f'  <g transform="translate({x:.1f},{y:.1f}) scale({s:.3f})" '
+        f'fill="none" stroke="{color}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">\n'
+        '    <path d="m6 1.4 1.35 2.75 3.05.45-2.2 2.15.52 3.05L6 8.35 3.28 9.8l.52-3.05-2.2-2.15 3.05-.45L6 1.4Z"/>\n'
+        "  </g>"
+    )
+
+
+def _render_repo_icon(
+    repo_name: str,
+    idx: int,
+    x: float,
+    y: float,
+    icons_dir: Path | None,
+    t: dict[str, str],
+) -> tuple[str, str]:
+    """Return (defs_chunk, svg_chunk) for a 20x20 rounded repository icon."""
+    clip_id = f"repoIconClip{idx}"
+    defs_chunk = (
+        f'    <clipPath id="{clip_id}">'
+        f'<rect x="{x:.1f}" y="{y:.1f}" width="20" height="20" rx="4.5"/>'
+        f"</clipPath>"
+    )
+
+    if icons_dir is not None:
+        png_path = icons_dir / f"{repo_name}.png"
+        if png_path.exists():
+            b64 = base64.b64encode(png_path.read_bytes()).decode("ascii")
+            chunk = (
+                f'  <rect x="{x:.1f}" y="{y:.1f}" width="20" height="20" rx="4.5" '
+                f'fill="{t["tile_bg"]}"/>\n'
+                f'  <image x="{x:.1f}" y="{y:.1f}" width="20" height="20" '
+                f'preserveAspectRatio="xMidYMid slice" clip-path="url(#{clip_id})" '
+                f'href="data:image/png;base64,{b64}"/>\n'
+                f'  <rect x="{x + 0.25:.2f}" y="{y + 0.25:.2f}" width="19.5" height="19.5" rx="4.25" '
+                f'fill="none" stroke="{t["tile_border"]}" stroke-width="0.6" opacity="0.7"/>'
+            )
+            return defs_chunk, chunk
+
+    key = repo_name.lower()
+    if "mactorrent" in key:
+        grad_id = f"iconGrad{idx}"
+        defs_chunk += (
+            f'\n    <linearGradient id="{grad_id}" x1="0%" y1="0%" x2="100%" y2="100%">'
+            '<stop offset="0%" stop-color="#0a84ff"/>'
+            '<stop offset="100%" stop-color="#00c7be"/>'
+            "</linearGradient>"
+        )
+        chunk = (
+            f'  <rect x="{x:.1f}" y="{y:.1f}" width="20" height="20" rx="4.5" fill="url(#{grad_id})"/>\n'
+            f'  <g transform="translate({x + 3.5:.1f},{y + 3.5:.1f})" fill="none" stroke="#ffffff" '
+            'stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">\n'
+            '    <path d="M6.5 1.5v7.2M3.6 6.1 6.5 9 9.4 6.1"/>\n'
+            '    <path d="M2.2 11.4c1.2.8 2.6 1.1 4.3 1.1s3.1-.3 4.3-1.1"/>\n'
+            "  </g>"
+        )
+        return defs_chunk, chunk
+
+    if "frameinterpolation" in key:
+        grad_id = f"iconGrad{idx}"
+        defs_chunk += (
+            f'\n    <linearGradient id="{grad_id}" x1="0%" y1="0%" x2="100%" y2="100%">'
+            '<stop offset="0%" stop-color="#6366f1"/>'
+            '<stop offset="100%" stop-color="#a855f7"/>'
+            "</linearGradient>"
+        )
+        chunk = (
+            f'  <rect x="{x:.1f}" y="{y:.1f}" width="20" height="20" rx="4.5" fill="url(#{grad_id})"/>\n'
+            f'  <g transform="translate({x + 3.2:.1f},{y + 3.8:.1f})" fill="none" stroke="#ffffff" '
+            'stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">\n'
+            '    <rect x="0.8" y="2.2" width="6.2" height="7.8" rx="1.2" opacity="0.45"/>\n'
+            '    <rect x="3.7" y="1.2" width="6.2" height="7.8" rx="1.2" opacity="0.72"/>\n'
+            '    <rect x="6.6" y="2.2" width="6.2" height="7.8" rx="1.2" fill="#ffffff" fill-opacity="0.22"/>\n'
+            "  </g>"
+        )
+        return defs_chunk, chunk
+
+    chunk = (
+        f'  <rect x="{x:.1f}" y="{y:.1f}" width="20" height="20" rx="4.5" '
+        f'fill="{t["tile_bg"]}" stroke="{t["tile_border"]}" stroke-width="1"/>\n'
+        f'  <g transform="translate({x + 4.0:.1f},{y + 4.0:.1f})" fill="none" stroke="{t["text_muted"]}" '
+        'stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">\n'
+        '    <path d="M6 1.2 10.5 3.6v4.8L6 10.8 1.5 8.4V3.6L6 1.2Z"/>\n'
+        '    <path d="M1.5 3.6 6 6l4.5-2.4M6 6v4.8"/>\n'
+        "  </g>"
+    )
+    return defs_chunk, chunk
+
+
 def render_overview_svg(
     theme_name: str,
     summary: dict[str, int],
@@ -362,17 +543,18 @@ def render_overview_svg(
     tracking_since: str,
     repos_with_downloads_count: int,
     top_limit: int = 8,
+    icons_dir: Path | None = None,
 ) -> str:
     """Render a single unified, duplicate-free Public Repository Stats SVG card."""
     t = THEMES[theme_name]
     rows = top_downloads[:top_limit]
     max_dl = max((r["release_downloads"] for r in rows), default=1) or 1
 
-    row_pitch = 31
+    row_pitch = 34
     header_y = 192
-    first_row_y = 224
+    first_row_y = 227
     last_row_y = first_row_y + max(len(rows) - 1, 0) * row_pitch
-    footer_y = last_row_y + 30
+    footer_y = last_row_y + 32
     height = footer_y + 20
 
     tiles = [
@@ -382,13 +564,15 @@ def render_overview_svg(
             format_int(summary["release_downloads"]),
             f"Across {format_int(repos_with_downloads_count)} repos with releases",
             t["accent_green"],
+            "download",
         ),
         (
-            "Git Clones",
+            "Unique Cloners",
             "CUMULATIVE",
-            format_int(summary["total_clones"]),
-            f"{format_int(summary['clones_14d'])} in the last 14 days",
+            format_int(summary["total_unique_cloners"]),
+            f"{format_int(summary['unique_cloners_14d'])} in the last 14 days",
             t["accent_blue"],
+            "person",
         ),
         (
             "Page Views",
@@ -396,6 +580,7 @@ def render_overview_svg(
             format_int(summary["total_views"]),
             f"{format_int(summary['views_14d'])} in the last 14 days",
             t["accent_purple"],
+            "eye",
         ),
         (
             "Stars",
@@ -403,55 +588,80 @@ def render_overview_svg(
             format_int(summary["stars"]),
             f"Across {format_int(summary['public_repos'])} public repos",
             t["accent_amber"],
+            "star",
         ),
     ]
 
     tile_chunks: list[str] = []
-    for idx, (label, scope_tag, value, caption, accent) in enumerate(tiles):
+    for idx, (label, scope_tag, value, caption, accent, icon_kind) in enumerate(tiles):
         tx = 24 + idx * 206
         ty = 62
+        if icon_kind == "download":
+            icon_svg = _svg_icon_download(tx + 14, ty + 25.5, accent, 12.5)
+        elif icon_kind == "person":
+            icon_svg = _svg_icon_person(tx + 14, ty + 25.5, accent, 12.5)
+        elif icon_kind == "eye":
+            icon_svg = _svg_icon_eye(tx + 14, ty + 25.5, accent, 12.5)
+        else:
+            icon_svg = _svg_icon_star(tx + 14, ty + 25.5, accent, 12.5)
         tile_chunks.append(
             f'  <rect x="{tx}" y="{ty}" width="194" height="90" rx="9" '
             f'fill="{t["tile_bg"]}" stroke="{t["tile_border"]}" stroke-width="1"/>\n'
             f'  <rect x="{tx + 14}" y="{ty + 12}" width="22" height="3" rx="1.5" fill="{accent}"/>\n'
             f'  <text x="{tx + 180}" y="{ty + 17}" text-anchor="end" class="scope-tag">{svg_escape(scope_tag)}</text>\n'
-            f'  <text x="{tx + 14}" y="{ty + 36}" class="tile-label">{svg_escape(label)}</text>\n'
+            f"{icon_svg}\n"
+            f'  <text x="{tx + 31}" y="{ty + 36}" class="tile-label">{svg_escape(label)}</text>\n'
             f'  <text x="{tx + 14}" y="{ty + 63}" class="tile-value" fill="{accent}">{svg_escape(value)}</text>\n'
             f'  <text x="{tx + 14}" y="{ty + 80}" class="tile-sub">{svg_escape(caption)}</text>'
         )
 
+    icon_defs: list[str] = []
     row_chunks: list[str] = []
     for idx, repo in enumerate(rows):
         ry = first_row_y + idx * row_pitch
         name_label = truncate_text(repo["name"], 36)
-        bar_w = bar_width(repo["release_downloads"], max_dl, 196)
+        bar_w = bar_width(repo["release_downloads"], max_dl, 100)
 
         dl_str = format_int(repo["release_downloads"])
-        clones_str = format_int(repo["total_clones"]) if repo["total_clones"] > 0 else "—"
-        clones_cls = "col-blue" if repo["total_clones"] > 0 else "col-zero"
-        views_str = format_int(repo["total_views"]) if repo["total_views"] > 0 else "—"
-        views_cls = "col-purple" if repo["total_views"] > 0 else "col-zero"
-        stars_str = format_int(repo["stars"]) if repo["stars"] > 0 else "—"
-        stars_cls = "col-amber" if repo["stars"] > 0 else "col-zero"
+        cloners_val = repo["total_unique_cloners"]
+        cloners_str = format_int(cloners_val) if cloners_val > 0 else "—"
+        cloners_cls = "col-blue" if cloners_val > 0 else "col-zero"
+        cloners_ico_color = t["accent_blue"] if cloners_val > 0 else t["text_muted"]
+
+        rel_val = repo["releases_count"]
+        rel_str = format_int(rel_val) if rel_val > 0 else "—"
+        rel_cls = "col-purple" if rel_val > 0 else "col-zero"
+        rel_ico_color = t["accent_purple"] if rel_val > 0 else t["text_muted"]
+
+        latest_str = format_extended_date(repo.get("latest_release_at"))
+        latest_cls = "col-date" if latest_str != "—" else "col-zero"
+
+        defs_part, repo_icon_svg = _render_repo_icon(repo["name"], idx, 24, ry - 14.5, icons_dir, t)
+        icon_defs.append(defs_part)
 
         divider = (
-            f'  <line x1="24" y1="{ry + 11}" x2="836" y2="{ry + 11}" stroke="{t["divider"]}" stroke-width="0.75"/>\n'
+            f'  <line x1="24" y1="{ry + 12.5}" x2="836" y2="{ry + 12.5}" stroke="{t["divider"]}" stroke-width="0.75"/>\n'
             if idx < len(rows) - 1
             else ""
         )
         bar_fill = (
-            f'  <rect x="316" y="{ry - 9}" width="{bar_w}" height="8.5" rx="4.25" fill="url(#greenGrad)"/>\n'
+            f'  <rect x="292" y="{ry - 8.5}" width="{bar_w}" height="8" rx="4" fill="url(#greenGrad)"/>\n'
             if bar_w > 0
             else ""
         )
         row_chunks.append(
-            f'  <text x="24" y="{ry}" class="repo-name">{svg_escape(name_label)}</text>\n'
-            f'  <rect x="316" y="{ry - 9}" width="196" height="8.5" rx="4.25" fill="{t["track_bg"]}"/>\n'
+            f"{repo_icon_svg}\n"
+            f'  <text x="52" y="{ry}" class="repo-name">{svg_escape(name_label)}</text>\n'
+            f'  <rect x="292" y="{ry - 8.5}" width="100" height="8" rx="4" fill="{t["track_bg"]}"/>\n'
             f"{bar_fill}"
-            f'  <text x="616" y="{ry}" text-anchor="end" class="col-green">{svg_escape(dl_str)}</text>\n'
-            f'  <text x="696" y="{ry}" text-anchor="end" class="{clones_cls}">{svg_escape(clones_str)}</text>\n'
-            f'  <text x="768" y="{ry}" text-anchor="end" class="{views_cls}">{svg_escape(views_str)}</text>\n'
-            f'  <text x="836" y="{ry}" text-anchor="end" class="{stars_cls}">{svg_escape(stars_str)}</text>\n'
+            f"{_svg_icon_download(414, ry - 10.5, t['accent_green'], 12)}\n"
+            f'  <text x="470" y="{ry}" text-anchor="end" class="col-green">{svg_escape(dl_str)}</text>\n'
+            f"{_svg_icon_person(532, ry - 10.5, cloners_ico_color, 12)}\n"
+            f'  <text x="586" y="{ry}" text-anchor="end" class="{cloners_cls}">{svg_escape(cloners_str)}</text>\n'
+            f"{_svg_icon_tag(628, ry - 10.5, rel_ico_color, 12)}\n"
+            f'  <text x="666" y="{ry}" text-anchor="end" class="{rel_cls}">{svg_escape(rel_str)}</text>\n'
+            f"{_svg_icon_calendar(692, ry - 10.5, t['text_muted'], 12)}\n"
+            f'  <text x="709" y="{ry}" class="{latest_cls}">{svg_escape(latest_str)}</text>\n'
             f"{divider}".rstrip("\n")
         )
 
@@ -469,7 +679,7 @@ def render_overview_svg(
     share_pct = round((shown_dl / total_dl) * 100) if total_dl > 0 else 0
     footer_note = (
         f"Top {len(rows)} account for {format_int(shown_dl)} of {format_int(total_dl)} "
-        f"release downloads ({share_pct}%) · Clones & views tracked since {tracking_since}"
+        f"release downloads ({share_pct}%) · Unique cloners tracked since {tracking_since}"
     )
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="860" height="{height}" viewBox="0 0 860 {height}" role="img" aria-label="Public Repository Stats">
@@ -478,6 +688,7 @@ def render_overview_svg(
       <stop offset="0%" stop-color="{t['accent_green']}"/>
       <stop offset="100%" stop-color="{t['accent_green_end']}"/>
     </linearGradient>
+{chr(10).join(icon_defs)}
     <style>
       .title {{ font: 700 15.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_primary']}; }}
       .meta {{ font: 500 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_muted']}; }}
@@ -487,12 +698,12 @@ def render_overview_svg(
       .tile-value {{ font: 700 23px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-variant-numeric: tabular-nums; }}
       .tile-sub {{ font: 400 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_muted']}; }}
       .section-kicker {{ font: 700 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_secondary']}; letter-spacing: 0.6px; }}
-      .col-head {{ font: 700 10px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_muted']}; letter-spacing: 0.5px; }}
-      .repo-name {{ font: 600 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_primary']}; }}
-      .col-green {{ font: 700 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['accent_green']}; font-variant-numeric: tabular-nums; }}
+      .col-head {{ font: 700 9.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_muted']}; letter-spacing: 0.45px; }}
+      .repo-name {{ font: 600 11.8px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_primary']}; }}
+      .col-green {{ font: 700 12.2px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['accent_green']}; font-variant-numeric: tabular-nums; }}
       .col-blue {{ font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['accent_blue']}; font-variant-numeric: tabular-nums; }}
       .col-purple {{ font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['accent_purple']}; font-variant-numeric: tabular-nums; }}
-      .col-amber {{ font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['accent_amber']}; font-variant-numeric: tabular-nums; }}
+      .col-date {{ font: 500 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_secondary']}; font-variant-numeric: tabular-nums; }}
       .col-zero {{ font: 400 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_muted']}; opacity: 0.45; }}
     </style>
   </defs>
@@ -508,10 +719,10 @@ def render_overview_svg(
   <line x1="24" y1="168" x2="836" y2="168" stroke="{t['divider']}" stroke-width="1"/>
 
   <text x="24" y="{header_y}" class="section-kicker">MOST DOWNLOADED RELEASES</text>
-  <text x="616" y="{header_y}" text-anchor="end" class="col-head">DOWNLOADS</text>
-  <text x="696" y="{header_y}" text-anchor="end" class="col-head">CLONES</text>
-  <text x="768" y="{header_y}" text-anchor="end" class="col-head">VIEWS</text>
-  <text x="836" y="{header_y}" text-anchor="end" class="col-head">STARS</text>
+  <text x="470" y="{header_y}" text-anchor="end" class="col-head">DOWNLOADS</text>
+  <text x="586" y="{header_y}" text-anchor="end" class="col-head">UNIQUE CLONERS</text>
+  <text x="666" y="{header_y}" text-anchor="end" class="col-head">RELEASES</text>
+  <text x="692" y="{header_y}" class="col-head">LATEST RELEASE</text>
   <line x1="24" y1="{header_y + 10}" x2="836" y2="{header_y + 10}" stroke="{t['divider']}" stroke-width="0.75"/>
 
 {chr(10).join(row_chunks)}
@@ -546,6 +757,17 @@ def update_readme_content(content: str, body: str) -> str:
     return f"{replacement}\n"
 
 
+def _repo_unique_cloners(info: dict[str, Any]) -> tuple[int, int]:
+    """Return (cumulative_unique_cloners, unique_cloners_14d) for a repository entry."""
+    totals = info.get("totals") or {}
+    last_14d = info.get("last_14d") or {}
+    clones_daily = info.get("clones_daily") or {}
+    u14 = int(last_14d.get("unique_cloners", 0))
+    daily_sum = sum(int(v.get("uniques", 0)) for v in clones_daily.values())
+    stored_tot = int(totals.get("unique_cloners", 0))
+    return max(stored_tot, daily_sum, u14), u14
+
+
 def build_ranked_lists(
     repos_data: dict[str, Any],
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
@@ -553,16 +775,20 @@ def build_ranked_lists(
     for name, info in repos_data.items():
         totals = info.get("totals") or {}
         last_14d = info.get("last_14d") or {}
+        total_unique_cloners, unique_cloners_14d = _repo_unique_cloners(info)
         entries.append(
             {
                 "name": name,
                 "html_url": info.get("html_url", ""),
                 "total_clones": int(totals.get("clones", 0)),
                 "clones_14d": int(last_14d.get("clones", 0)),
+                "total_unique_cloners": total_unique_cloners,
+                "unique_cloners_14d": unique_cloners_14d,
                 "total_views": int(totals.get("views", 0)),
                 "views_14d": int(last_14d.get("views", 0)),
                 "releases_count": int(info.get("releases_count", 0)),
                 "release_downloads": int(info.get("release_downloads", 0)),
+                "latest_release_at": info.get("latest_release_at"),
                 "stars": int(info.get("stars", 0)),
                 "forks": int(info.get("forks", 0)),
             }
@@ -623,6 +849,7 @@ def write_outputs(
     existing_readme = readme_path.read_text(encoding="utf-8") if readme_path.exists() else ""
     readme_content = update_readme_content(existing_readme, render_readme_stats(updated_at_readme))
 
+    icons_dir = assets_dir / "repo-icons"
     svgs = {
         "stats-overview-dark.svg": render_overview_svg(
             "dark",
@@ -631,6 +858,7 @@ def write_outputs(
             tracking_since,
             repos_with_downloads_count=len(dl_nonzero),
             top_limit=top_limit,
+            icons_dir=icons_dir,
         ),
         "stats-overview-light.svg": render_overview_svg(
             "light",
@@ -639,6 +867,7 @@ def write_outputs(
             tracking_since,
             repos_with_downloads_count=len(dl_nonzero),
             top_limit=top_limit,
+            icons_dir=icons_dir,
         ),
     }
 
@@ -692,6 +921,7 @@ def collect_and_update(
         clones_daily = prev_entry.get("clones_daily", {})
         views_daily = prev_entry.get("views_daily", {})
         clones_14d = 0
+        unique_cloners_14d = 0
         views_14d = 0
 
         try:
@@ -702,6 +932,7 @@ def collect_and_update(
             )
             clones_resp = clones_resp or {}
             clones_14d = int(clones_resp.get("count", 0))
+            unique_cloners_14d = int(clones_resp.get("uniques", 0))
             clones_daily, clones_earliest = merge_daily_buckets(
                 clones_daily, clones_resp.get("clones") or []
             )
@@ -735,13 +966,17 @@ def collect_and_update(
                 print(f"Warning: could not fetch views for {name}: {exc}", file=sys.stderr)
 
         try:
-            releases_count, release_downloads = fetch_release_downloads(owner, name, token)
+            releases_count, release_downloads, latest_release_at = fetch_release_downloads(
+                owner, name, token
+            )
         except GitHubAPIError as exc:
             print(f"Warning: could not fetch releases for {name}: {exc}", file=sys.stderr)
             releases_count = int(prev_entry.get("releases_count", 0))
             release_downloads = int(prev_entry.get("release_downloads", 0))
+            latest_release_at = prev_entry.get("latest_release_at")
 
         total_clones = max(sum(v["count"] for v in clones_daily.values()), clones_14d)
+        total_unique_cloners = max(sum(v["uniques"] for v in clones_daily.values()), unique_cloners_14d)
         total_views = max(sum(v["count"] for v in views_daily.values()), views_14d)
         stars = int(repo.get("stargazers_count", 0))
         forks = int(repo.get("forks_count", 0))
@@ -755,12 +990,15 @@ def collect_and_update(
             "forks": forks,
             "releases_count": releases_count,
             "release_downloads": release_downloads,
+            "latest_release_at": latest_release_at,
             "last_14d": {
                 "clones": clones_14d,
+                "unique_cloners": unique_cloners_14d,
                 "views": views_14d,
             },
             "totals": {
                 "clones": total_clones,
+                "unique_cloners": total_unique_cloners,
                 "views": total_views,
             },
             "clones_daily": clones_daily,
@@ -786,6 +1024,8 @@ def collect_and_update(
         "public_repos": len(updated_repos_data),
         "total_clones": sum(r["totals"]["clones"] for r in updated_repos_data.values()),
         "clones_14d": sum(r["last_14d"]["clones"] for r in updated_repos_data.values()),
+        "total_unique_cloners": sum(r["totals"]["unique_cloners"] for r in updated_repos_data.values()),
+        "unique_cloners_14d": sum(r["last_14d"]["unique_cloners"] for r in updated_repos_data.values()),
         "total_views": sum(r["totals"]["views"] for r in updated_repos_data.values()),
         "views_14d": sum(r["last_14d"]["views"] for r in updated_repos_data.values()),
         "release_downloads": sum(r["release_downloads"] for r in updated_repos_data.values()),
@@ -858,6 +1098,8 @@ def render_from_history(
         "public_repos": len(repos_data),
         "total_clones": sum(int((r.get("totals") or {}).get("clones", 0)) for r in repos_data.values()),
         "clones_14d": sum(int((r.get("last_14d") or {}).get("clones", 0)) for r in repos_data.values()),
+        "total_unique_cloners": sum(_repo_unique_cloners(r)[0] for r in repos_data.values()),
+        "unique_cloners_14d": sum(_repo_unique_cloners(r)[1] for r in repos_data.values()),
         "total_views": sum(int((r.get("totals") or {}).get("views", 0)) for r in repos_data.values()),
         "views_14d": sum(int((r.get("last_14d") or {}).get("views", 0)) for r in repos_data.values()),
         "release_downloads": sum(int(r.get("release_downloads", 0)) for r in repos_data.values()),
