@@ -38,7 +38,7 @@
   <rect x="248" y="77" width="24" height="3" rx="1.5" fill="#1a7f37"/>
   <text x="408" y="82" text-anchor="end" class="scope-tag">ALL-TIME</text>
   <text x="248" y="102" class="tile-label">Release Downloads</text>
-  <text x="248" y="135" class="tile-value" fill="#1a7f37">336</text>
+  <text x="248" y="135" class="tile-value" fill="#1a7f37">360</text>
   <text x="248" y="156" class="tile-sub">Published release binaries</text>
   <rect x="436" y="63" width="192" height="106" rx="10" fill="#f6f8fa" stroke="#d8dee4" stroke-width="1"/>
   <rect x="452" y="77" width="24" height="3" rx="1.5" fill="#9a6700"/>
@@ -67,7 +67,7 @@
   <rect x="268" y="238" width="240" height="9" rx="4.5" fill="url(#blueGrad)"/>
   <text x="584" y="247" text-anchor="end" class="col-primary">464</text>
   <text x="652" y="247" text-anchor="end" class="col-muted">464</text>
-  <text x="752" y="247" text-anchor="end" class="col-green">80</text>
+  <text x="752" y="247" text-anchor="end" class="col-green">104</text>
   <text x="832" y="247" text-anchor="end" class="col-amber">1</text>
   <line x1="28" y1="259" x2="832" y2="259" stroke="#e5e9ee" stroke-width="0.75"/>
   <text x="28" y="278" class="repo-name">cline-studio</text>
