@@ -6,7 +6,7 @@
     "victory-nvidia-lowstutter"
   ],
   "tracking_since": "2026-12-12",
-  "last_updated": "2026-12-29T10:28:27Z",
+  "last_updated": "2026-12-29T13:28:29Z",
   "summary": {
     "public_repos": 32,
     "total_clones": 1740,
@@ -15,8 +15,8 @@
     "unique_cloners_14d": 752,
     "total_views": 247,
     "views_14d": 223,
-    "release_downloads": 589,
-    "stars": 22,
+    "release_downloads": 644,
+    "stars": 24,
     "forks": 2,
     "private_repos": 55
   },
@@ -105,7 +105,7 @@
       "stars": 0,
       "forks": 0,
       "releases_count": 3,
-      "release_downloads": 13,
+      "release_downloads": 14,
       "latest_release_at": "2026-09-28T12:27:07Z",
       "last_14d": {
         "clones": 12,
@@ -674,7 +674,7 @@
       "stars": 0,
       "forks": 0,
       "releases_count": 1,
-      "release_downloads": 27,
+      "release_downloads": 28,
       "latest_release_at": "2026-09-21T10:20:37Z",
       "last_14d": {
         "clones": 13,
@@ -1325,10 +1325,10 @@
       "language": "C++",
       "fork": false,
       "archived": false,
-      "stars": 7,
+      "stars": 9,
       "forks": 0,
       "releases_count": 4,
-      "release_downloads": 345,
+      "release_downloads": 397,
       "latest_release_at": "2026-12-29T02:03:29Z",
       "last_14d": {
         "clones": 864,
@@ -1855,7 +1855,7 @@
       "stars": 0,
       "forks": 0,
       "releases_count": 1,
-      "release_downloads": 2,
+      "release_downloads": 3,
       "latest_release_at": "2026-11-22T21:46:10Z",
       "last_14d": {
         "clones": 39,
