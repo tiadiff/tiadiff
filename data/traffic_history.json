@@ -6,19 +6,19 @@
     "victory-nvidia-lowstutter"
   ],
   "tracking_since": "2026-12-12",
-  "last_updated": "2026-12-28T23:00:19Z",
+  "last_updated": "2026-12-29T01:19:06Z",
   "summary": {
-    "public_repos": 42,
-    "total_clones": 1624,
-    "clones_14d": 1596,
-    "total_unique_cloners": 793,
-    "unique_cloners_14d": 721,
-    "total_views": 125,
-    "views_14d": 112,
-    "release_downloads": 501,
+    "public_repos": 32,
+    "total_clones": 1352,
+    "clones_14d": 1328,
+    "total_unique_cloners": 681,
+    "unique_cloners_14d": 621,
+    "total_views": 106,
+    "views_14d": 95,
+    "release_downloads": 504,
     "stars": 18,
     "forks": 2,
-    "private_repos": 45
+    "private_repos": 55
   },
   "repos": {
     "3dengine-server": {
@@ -105,7 +105,7 @@
       "stars": 0,
       "forks": 0,
       "releases_count": 3,
-      "release_downloads": 7,
+      "release_downloads": 10,
       "latest_release_at": "2026-09-28T12:27:07Z",
       "last_14d": {
         "clones": 12,
@@ -153,86 +153,6 @@
           "uniques": 1
         }
       }
-    },
-    "cline-studio": {
-      "html_url": "https://github.com/tiadiff/cline-studio",
-      "language": "TypeScript",
-      "fork": false,
-      "archived": false,
-      "stars": 0,
-      "forks": 0,
-      "releases_count": 2,
-      "release_downloads": 5,
-      "latest_release_at": "2026-11-28T21:57:18Z",
-      "last_14d": {
-        "clones": 172,
-        "unique_cloners": 31,
-        "views": 0
-      },
-      "totals": {
-        "clones": 173,
-        "unique_cloners": 40,
-        "views": 0
-      },
-      "clones_daily": {
-        "2026-12-12": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-14": {
-          "count": 2,
-          "uniques": 2
-        },
-        "2026-12-16": {
-          "count": 2,
-          "uniques": 2
-        },
-        "2026-12-17": {
-          "count": 2,
-          "uniques": 2
-        },
-        "2026-12-18": {
-          "count": 18,
-          "uniques": 6
-        },
-        "2026-12-19": {
-          "count": 5,
-          "uniques": 4
-        },
-        "2026-12-20": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-21": {
-          "count": 3,
-          "uniques": 2
-        },
-        "2026-12-22": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-23": {
-          "count": 60,
-          "uniques": 4
-        },
-        "2026-12-24": {
-          "count": 6,
-          "uniques": 4
-        },
-        "2026-12-25": {
-          "count": 3,
-          "uniques": 2
-        },
-        "2026-12-26": {
-          "count": 63,
-          "uniques": 4
-        },
-        "2026-12-27": {
-          "count": 6,
-          "uniques": 5
-        }
-      },
-      "views_daily": {}
     },
     "Creality-Print-VisionAI": {
       "html_url": "https://github.com/tiadiff/Creality-Print-VisionAI",
@@ -1199,116 +1119,6 @@
         }
       }
     },
-    "ILI9341-Display-diagnose": {
-      "html_url": "https://github.com/tiadiff/ILI9341-Display-diagnose",
-      "language": "C++",
-      "fork": false,
-      "archived": false,
-      "stars": 0,
-      "forks": 0,
-      "releases_count": 0,
-      "release_downloads": 0,
-      "latest_release_at": null,
-      "last_14d": {
-        "clones": 5,
-        "unique_cloners": 5,
-        "views": 2
-      },
-      "totals": {
-        "clones": 5,
-        "unique_cloners": 5,
-        "views": 2
-      },
-      "clones_daily": {
-        "2026-12-14": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-18": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-19": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-21": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-23": {
-          "count": 1,
-          "uniques": 1
-        }
-      },
-      "views_daily": {
-        "2026-12-14": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-25": {
-          "count": 1,
-          "uniques": 1
-        }
-      }
-    },
-    "Intelligent-Photo-Deleter": {
-      "html_url": "https://github.com/tiadiff/Intelligent-Photo-Deleter",
-      "language": "Visual Basic .NET",
-      "fork": false,
-      "archived": false,
-      "stars": 0,
-      "forks": 0,
-      "releases_count": 1,
-      "release_downloads": 2,
-      "latest_release_at": "2026-04-13T21:29:32Z",
-      "last_14d": {
-        "clones": 20,
-        "unique_cloners": 13,
-        "views": 2
-      },
-      "totals": {
-        "clones": 20,
-        "unique_cloners": 13,
-        "views": 3
-      },
-      "clones_daily": {
-        "2026-12-15": {
-          "count": 3,
-          "uniques": 3
-        },
-        "2026-12-18": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-21": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-22": {
-          "count": 2,
-          "uniques": 1
-        },
-        "2026-12-27": {
-          "count": 13,
-          "uniques": 7
-        }
-      },
-      "views_daily": {
-        "2026-12-12": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-14": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-16": {
-          "count": 1,
-          "uniques": 1
-        }
-      }
-    },
     "IT_Deliveroo-Rider-P.IVA": {
       "html_url": "https://github.com/tiadiff/IT_Deliveroo-Rider-P.IVA",
       "language": "Visual Basic .NET",
@@ -1431,7 +1241,7 @@
       "stars": 3,
       "forks": 0,
       "releases_count": 3,
-      "release_downloads": 247,
+      "release_downloads": 263,
       "latest_release_at": "2026-12-27T09:57:23Z",
       "last_14d": {
         "clones": 607,
@@ -1525,75 +1335,6 @@
       "views_daily": {
         "2026-12-27": {
           "count": 1,
-          "uniques": 1
-        }
-      }
-    },
-    "Local-VPN": {
-      "html_url": "https://github.com/tiadiff/Local-VPN",
-      "language": "Go",
-      "fork": false,
-      "archived": false,
-      "stars": 0,
-      "forks": 0,
-      "releases_count": 5,
-      "release_downloads": 0,
-      "latest_release_at": "2026-01-29T00:17:18Z",
-      "last_14d": {
-        "clones": 8,
-        "unique_cloners": 7,
-        "views": 3
-      },
-      "totals": {
-        "clones": 10,
-        "unique_cloners": 9,
-        "views": 4
-      },
-      "clones_daily": {
-        "2026-12-13": {
-          "count": 2,
-          "uniques": 2
-        },
-        "2026-12-14": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-15": {
-          "count": 2,
-          "uniques": 1
-        },
-        "2026-12-18": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-19": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-20": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-21": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-23": {
-          "count": 1,
-          "uniques": 1
-        }
-      },
-      "views_daily": {
-        "2026-12-12": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-21": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-23": {
-          "count": 2,
           "uniques": 1
         }
       }
@@ -1763,95 +1504,6 @@
       },
       "views_daily": {}
     },
-    "PauseMediaKey": {
-      "html_url": "https://github.com/tiadiff/PauseMediaKey",
-      "language": "C#",
-      "fork": false,
-      "archived": false,
-      "stars": 0,
-      "forks": 0,
-      "releases_count": 2,
-      "release_downloads": 7,
-      "latest_release_at": "2026-11-08T13:52:06Z",
-      "last_14d": {
-        "clones": 5,
-        "unique_cloners": 5,
-        "views": 0
-      },
-      "totals": {
-        "clones": 5,
-        "unique_cloners": 5,
-        "views": 0
-      },
-      "clones_daily": {
-        "2026-12-15": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-17": {
-          "count": 2,
-          "uniques": 2
-        },
-        "2026-12-22": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-25": {
-          "count": 1,
-          "uniques": 1
-        }
-      },
-      "views_daily": {}
-    },
-    "Prisma-Code-Editor": {
-      "html_url": "https://github.com/tiadiff/Prisma-Code-Editor",
-      "language": "HTML",
-      "fork": false,
-      "archived": false,
-      "stars": 0,
-      "forks": 0,
-      "releases_count": 1,
-      "release_downloads": 0,
-      "latest_release_at": "2025-11-21T22:37:32Z",
-      "last_14d": {
-        "clones": 5,
-        "unique_cloners": 5,
-        "views": 1
-      },
-      "totals": {
-        "clones": 5,
-        "unique_cloners": 5,
-        "views": 1
-      },
-      "clones_daily": {
-        "2026-12-14": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-18": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-21": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-23": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-27": {
-          "count": 1,
-          "uniques": 1
-        }
-      },
-      "views_daily": {
-        "2026-12-22": {
-          "count": 1,
-          "uniques": 1
-        }
-      }
-    },
     "Prolific-PL2303-USB-to-RS232-serial-adapters": {
       "html_url": "https://github.com/tiadiff/Prolific-PL2303-USB-to-RS232-serial-adapters",
       "language": "Swift",
@@ -2011,59 +1663,6 @@
         }
       }
     },
-    "TextFlodder": {
-      "html_url": "https://github.com/tiadiff/TextFlodder",
-      "language": "Swift",
-      "fork": false,
-      "archived": false,
-      "stars": 0,
-      "forks": 0,
-      "releases_count": 1,
-      "release_downloads": 2,
-      "latest_release_at": "2026-02-16T22:46:00Z",
-      "last_14d": {
-        "clones": 9,
-        "unique_cloners": 6,
-        "views": 1
-      },
-      "totals": {
-        "clones": 9,
-        "unique_cloners": 6,
-        "views": 1
-      },
-      "clones_daily": {
-        "2026-12-14": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-16": {
-          "count": 4,
-          "uniques": 1
-        },
-        "2026-12-17": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-18": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-21": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-23": {
-          "count": 1,
-          "uniques": 1
-        }
-      },
-      "views_daily": {
-        "2026-12-25": {
-          "count": 1,
-          "uniques": 1
-        }
-      }
-    },
     "UserFingerPrint": {
       "html_url": "https://github.com/tiadiff/UserFingerPrint",
       "language": "TypeScript",
@@ -2164,79 +1763,6 @@
       },
       "views_daily": {}
     },
-    "WiFi-Sniffer": {
-      "html_url": "https://github.com/tiadiff/WiFi-Sniffer",
-      "language": "Python",
-      "fork": false,
-      "archived": false,
-      "stars": 0,
-      "forks": 0,
-      "releases_count": 1,
-      "release_downloads": 0,
-      "latest_release_at": "2026-01-28T21:29:43Z",
-      "last_14d": {
-        "clones": 9,
-        "unique_cloners": 8,
-        "views": 5
-      },
-      "totals": {
-        "clones": 9,
-        "unique_cloners": 8,
-        "views": 5
-      },
-      "clones_daily": {
-        "2026-12-14": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-15": {
-          "count": 2,
-          "uniques": 1
-        },
-        "2026-12-16": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-18": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-22": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-23": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-24": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-26": {
-          "count": 1,
-          "uniques": 1
-        }
-      },
-      "views_daily": {
-        "2026-12-16": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-17": {
-          "count": 2,
-          "uniques": 2
-        },
-        "2026-12-21": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-24": {
-          "count": 1,
-          "uniques": 1
-        }
-      }
-    },
     "Windows-Use": {
       "html_url": "https://github.com/tiadiff/Windows-Use",
       "language": "Python",
@@ -2281,67 +1807,6 @@
       },
       "views_daily": {}
     },
-    "YouTube-Auto-Loop-Opera-GX-Extension": {
-      "html_url": "https://github.com/tiadiff/YouTube-Auto-Loop-Opera-GX-Extension",
-      "language": "JavaScript",
-      "fork": false,
-      "archived": false,
-      "stars": 0,
-      "forks": 0,
-      "releases_count": 0,
-      "release_downloads": 0,
-      "latest_release_at": null,
-      "last_14d": {
-        "clones": 10,
-        "unique_cloners": 7,
-        "views": 2
-      },
-      "totals": {
-        "clones": 11,
-        "unique_cloners": 8,
-        "views": 2
-      },
-      "clones_daily": {
-        "2026-12-12": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-15": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-18": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-21": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-24": {
-          "count": 2,
-          "uniques": 1
-        },
-        "2026-12-25": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-27": {
-          "count": 4,
-          "uniques": 2
-        }
-      },
-      "views_daily": {
-        "2026-12-18": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-22": {
-          "count": 1,
-          "uniques": 1
-        }
-      }
-    },
     "YouTube-mp3-4-Downloader": {
       "html_url": "https://github.com/tiadiff/YouTube-mp3-4-Downloader",
       "language": "JavaScript",
@@ -2385,51 +1850,6 @@
         }
       },
       "views_daily": {}
-    },
-    "yt-auto-not-interested": {
-      "html_url": "https://github.com/tiadiff/yt-auto-not-interested",
-      "language": "JavaScript",
-      "fork": false,
-      "archived": false,
-      "stars": 0,
-      "forks": 0,
-      "releases_count": 0,
-      "release_downloads": 0,
-      "latest_release_at": null,
-      "last_14d": {
-        "clones": 25,
-        "unique_cloners": 13,
-        "views": 1
-      },
-      "totals": {
-        "clones": 25,
-        "unique_cloners": 13,
-        "views": 1
-      },
-      "clones_daily": {
-        "2026-12-16": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-18": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-22": {
-          "count": 1,
-          "uniques": 1
-        },
-        "2026-12-27": {
-          "count": 22,
-          "uniques": 10
-        }
-      },
-      "views_daily": {
-        "2026-12-25": {
-          "count": 1,
-          "uniques": 1
-        }
-      }
     }
   }
 }
