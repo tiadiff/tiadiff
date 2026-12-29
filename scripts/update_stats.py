@@ -22,6 +22,8 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -37,6 +39,7 @@ DEFAULT_EXCLUDE_REPOS = "tiadiff,VIctory-NVIDIA-LowStutter"
 
 MAX_RETRIES = 3
 REQUEST_TIMEOUT = 30
+FETCH_WORKERS = 6
 
 ITALIAN_MONTHS = (
     "",
@@ -931,6 +934,108 @@ def write_outputs(
         readme_path.write_text(readme_content, encoding="utf-8", newline="\n")
 
 
+def _fetch_single_repo_stats(
+    repo: dict[str, Any],
+    prev_entry: dict[str, Any],
+    token: str,
+) -> tuple[str, dict[str, Any], str | None, int, int, list[str]]:
+    """Fetch traffic and release metrics for a single public repository."""
+    name = repo["name"]
+    owner = repo["owner"]["login"]
+
+    clones_daily = prev_entry.get("clones_daily", {})
+    views_daily = prev_entry.get("views_daily", {})
+    clones_14d = 0
+    unique_cloners_14d = 0
+    views_14d = 0
+    traffic_success = 0
+    traffic_forbidden = 0
+    earliest_day: str | None = None
+    warnings: list[str] = []
+
+    try:
+        clones_resp, _ = github_get(
+            f"{API_BASE}/repos/{urllib.parse.quote(owner)}/"
+            f"{urllib.parse.quote(name)}/traffic/clones?per=day",
+            token,
+        )
+        clones_resp = clones_resp or {}
+        clones_14d = int(clones_resp.get("count", 0))
+        unique_cloners_14d = int(clones_resp.get("uniques", 0))
+        clones_daily, clones_earliest = merge_daily_buckets(
+            clones_daily, clones_resp.get("clones") or []
+        )
+        if clones_earliest and (earliest_day is None or clones_earliest < earliest_day):
+            earliest_day = clones_earliest
+        traffic_success += 1
+    except GitHubAPIError as exc:
+        if exc.status == 403:
+            traffic_forbidden += 1
+        else:
+            warnings.append(f"Warning: could not fetch clones for {name}: {exc}")
+
+    try:
+        views_resp, _ = github_get(
+            f"{API_BASE}/repos/{urllib.parse.quote(owner)}/"
+            f"{urllib.parse.quote(name)}/traffic/views?per=day",
+            token,
+        )
+        views_resp = views_resp or {}
+        views_14d = int(views_resp.get("count", 0))
+        views_daily, views_earliest = merge_daily_buckets(
+            views_daily, views_resp.get("views") or []
+        )
+        if views_earliest and (earliest_day is None or views_earliest < earliest_day):
+            earliest_day = views_earliest
+        traffic_success += 1
+    except GitHubAPIError as exc:
+        if exc.status == 403:
+            traffic_forbidden += 1
+        else:
+            warnings.append(f"Warning: could not fetch views for {name}: {exc}")
+
+    try:
+        releases_count, release_downloads, latest_release_at = fetch_release_downloads(
+            owner, name, token
+        )
+    except GitHubAPIError as exc:
+        warnings.append(f"Warning: could not fetch releases for {name}: {exc}")
+        releases_count = int(prev_entry.get("releases_count", 0))
+        release_downloads = int(prev_entry.get("release_downloads", 0))
+        latest_release_at = prev_entry.get("latest_release_at")
+
+    total_clones = max(sum(v["count"] for v in clones_daily.values()), clones_14d)
+    total_unique_cloners = max(sum(v["uniques"] for v in clones_daily.values()), unique_cloners_14d)
+    total_views = max(sum(v["count"] for v in views_daily.values()), views_14d)
+    stars = int(repo.get("stargazers_count", 0))
+    forks = int(repo.get("forks_count", 0))
+
+    entry = {
+        "html_url": repo.get("html_url", f"https://github.com/{owner}/{name}"),
+        "language": repo.get("language"),
+        "fork": bool(repo.get("fork", False)),
+        "archived": bool(repo.get("archived", False)),
+        "stars": stars,
+        "forks": forks,
+        "releases_count": releases_count,
+        "release_downloads": release_downloads,
+        "latest_release_at": latest_release_at,
+        "last_14d": {
+            "clones": clones_14d,
+            "unique_cloners": unique_cloners_14d,
+            "views": views_14d,
+        },
+        "totals": {
+            "clones": total_clones,
+            "unique_cloners": total_unique_cloners,
+            "views": total_views,
+        },
+        "clones_daily": clones_daily,
+        "views_daily": views_daily,
+    }
+    return name, entry, earliest_day, traffic_success, traffic_forbidden, warnings
+
+
 def collect_and_update(
     username: str,
     token: str,
@@ -940,6 +1045,7 @@ def collect_and_update(
     top_limit: int = 8,
     dry_run: bool = False,
     assets_dir: Path | None = None,
+    progress_cb: Callable[[str], None] | None = None,
 ) -> dict[str, Any]:
     resolved_assets_dir = assets_dir or (readme_path.resolve().parent / "assets")
 
@@ -952,6 +1058,9 @@ def collect_and_update(
     if not repos:
         raise RuntimeError(f"No public repositories found for user '{username}'.")
 
+    if progress_cb is not None:
+        progress_cb(f"Fetching traffic and release stats for {len(repos)} public repos...")
+
     history = load_history(data_path)
     existing_repos_data: dict[str, Any] = history.get("repos", {})
     updated_repos_data: dict[str, Any] = {}
@@ -960,97 +1069,25 @@ def collect_and_update(
     traffic_success_count = 0
     earliest_day: str | None = history.get("tracking_since")
 
-    for repo in repos:
-        name = repo["name"]
-        owner = repo["owner"]["login"]
-        prev_entry = existing_repos_data.get(name, {})
-
-        clones_daily = prev_entry.get("clones_daily", {})
-        views_daily = prev_entry.get("views_daily", {})
-        clones_14d = 0
-        unique_cloners_14d = 0
-        views_14d = 0
-
-        try:
-            clones_resp, _ = github_get(
-                f"{API_BASE}/repos/{urllib.parse.quote(owner)}/"
-                f"{urllib.parse.quote(name)}/traffic/clones?per=day",
-                token,
+    worker_count = max(1, min(FETCH_WORKERS, len(repos)))
+    with ThreadPoolExecutor(max_workers=worker_count) as pool:
+        results = list(
+            pool.map(
+                lambda r: _fetch_single_repo_stats(
+                    r, existing_repos_data.get(r["name"], {}), token
+                ),
+                repos,
             )
-            clones_resp = clones_resp or {}
-            clones_14d = int(clones_resp.get("count", 0))
-            unique_cloners_14d = int(clones_resp.get("uniques", 0))
-            clones_daily, clones_earliest = merge_daily_buckets(
-                clones_daily, clones_resp.get("clones") or []
-            )
-            if clones_earliest and (earliest_day is None or clones_earliest < earliest_day):
-                earliest_day = clones_earliest
-            traffic_success_count += 1
-        except GitHubAPIError as exc:
-            if exc.status == 403:
-                traffic_forbidden_count += 1
-            else:
-                print(f"Warning: could not fetch clones for {name}: {exc}", file=sys.stderr)
+        )
 
-        try:
-            views_resp, _ = github_get(
-                f"{API_BASE}/repos/{urllib.parse.quote(owner)}/"
-                f"{urllib.parse.quote(name)}/traffic/views?per=day",
-                token,
-            )
-            views_resp = views_resp or {}
-            views_14d = int(views_resp.get("count", 0))
-            views_daily, views_earliest = merge_daily_buckets(
-                views_daily, views_resp.get("views") or []
-            )
-            if views_earliest and (earliest_day is None or views_earliest < earliest_day):
-                earliest_day = views_earliest
-            traffic_success_count += 1
-        except GitHubAPIError as exc:
-            if exc.status == 403:
-                traffic_forbidden_count += 1
-            else:
-                print(f"Warning: could not fetch views for {name}: {exc}", file=sys.stderr)
-
-        try:
-            releases_count, release_downloads, latest_release_at = fetch_release_downloads(
-                owner, name, token
-            )
-        except GitHubAPIError as exc:
-            print(f"Warning: could not fetch releases for {name}: {exc}", file=sys.stderr)
-            releases_count = int(prev_entry.get("releases_count", 0))
-            release_downloads = int(prev_entry.get("release_downloads", 0))
-            latest_release_at = prev_entry.get("latest_release_at")
-
-        total_clones = max(sum(v["count"] for v in clones_daily.values()), clones_14d)
-        total_unique_cloners = max(sum(v["uniques"] for v in clones_daily.values()), unique_cloners_14d)
-        total_views = max(sum(v["count"] for v in views_daily.values()), views_14d)
-        stars = int(repo.get("stargazers_count", 0))
-        forks = int(repo.get("forks_count", 0))
-
-        updated_repos_data[name] = {
-            "html_url": repo.get("html_url", f"https://github.com/{owner}/{name}"),
-            "language": repo.get("language"),
-            "fork": bool(repo.get("fork", False)),
-            "archived": bool(repo.get("archived", False)),
-            "stars": stars,
-            "forks": forks,
-            "releases_count": releases_count,
-            "release_downloads": release_downloads,
-            "latest_release_at": latest_release_at,
-            "last_14d": {
-                "clones": clones_14d,
-                "unique_cloners": unique_cloners_14d,
-                "views": views_14d,
-            },
-            "totals": {
-                "clones": total_clones,
-                "unique_cloners": total_unique_cloners,
-                "views": total_views,
-            },
-            "clones_daily": clones_daily,
-            "views_daily": views_daily,
-        }
+    for name, entry, repo_earliest, ok_count, forbidden_count, warnings in results:
+        for warn in warnings:
+            print(warn, file=sys.stderr)
+        updated_repos_data[name] = entry
+        traffic_success_count += ok_count
+        traffic_forbidden_count += forbidden_count
+        if repo_earliest and (earliest_day is None or repo_earliest < earliest_day):
+            earliest_day = repo_earliest
 
     if traffic_success_count == 0 and traffic_forbidden_count > 0:
         raise RuntimeError(

@@ -4,6 +4,7 @@
 
 ### Fixed
 - Embedded the content hash directly in generated SVG filenames (`stats-overview-{theme}-{hash}.svg`) and auto-cleaned old versions so GitHub and browser caches immediately display updated stats without a 5-minute delay.
+- Replaced time-based `.cron.lock` checks with an OS-level process lock so interrupted runs never block `Aggiorna-Vetrina.bat` or `setup-cron-stats.bat`, added concurrent repository stats fetching with live progress logging, and returned distinct exit status for genuine lock conflicts.
 
 ## 2026-12-28
 

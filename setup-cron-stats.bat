@@ -236,6 +236,9 @@ if "%RUN_NOW%"=="0" (
 
 :run_immediate
 echo [3/3] Running immediate stats update and pushing to GitHub...
+set "PYTHONUTF8=1"
+set "GH_PROMPT_DISABLED=1"
+set "GIT_TERMINAL_PROMPT=0"
 set "NOTIFY_FLAG="
 if "%ENABLE_NOTIFY%"=="1" set "NOTIFY_FLAG=--notify"
 "%PYTHON_EXE%" "%REPO_DIR%\scripts\cron_runner.py" --verbose %NOTIFY_FLAG%
@@ -252,6 +255,8 @@ if "%EXIT_CODE%"=="0" (
     echo   Log file: %REPO_DIR%\logs\stats-cron.log
     echo   To uninstall later: setup-cron-stats.bat --uninstall
     echo ============================================================
+) else if "%EXIT_CODE%"=="2" (
+    echo [INFO] Another stats update is currently running; skipped. Try again in a few seconds.
 ) else (
     echo [ERROR] Immediate sync failed ^(exit code %EXIT_CODE%^). Check %REPO_DIR%\logs\stats-cron.log
 )

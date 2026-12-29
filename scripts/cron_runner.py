@@ -19,15 +19,25 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import BinaryIO
 from xml.sax.saxutils import escape as xml_escape
+
+if os.name == "nt":
+    import msvcrt
+else:
+    import fcntl
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parent
 LOG_DIR = REPO_ROOT / "logs"
 LOG_FILE = LOG_DIR / "stats-cron.log"
 LOCK_FILE = LOG_DIR / ".cron.lock"
+LOCK_BYTE_OFFSET = 64
 MAX_LOG_LINES = 300
-STALE_LOCK_SECONDS = 30 * 60
+CMD_TIMEOUT_SECONDS = 120
+EXIT_LOCK_BUSY = 2
+
+_LOCK_HANDLE: BinaryIO | None = None
 
 BOT_NAME = "github-actions[bot]"
 BOT_EMAIL = "41898282+github-actions[bot]@users.noreply.github.com"
@@ -134,19 +144,67 @@ class Logger:
             )
 
 
-def acquire_lock() -> bool:
+def acquire_lock() -> tuple[bool, str | None]:
+    """Acquire an OS-level non-blocking lock so dead processes can never leave stale locks."""
+    global _LOCK_HANDLE
     LOG_DIR.mkdir(parents=True, exist_ok=True)
-    if LOCK_FILE.exists():
-        age = time.time() - LOCK_FILE.stat().st_mtime
-        if age < STALE_LOCK_SECONDS:
-            return False
-        LOCK_FILE.unlink(missing_ok=True)
-    LOCK_FILE.write_text(str(os.getpid()), encoding="utf-8")
-    return True
+    handle = LOCK_FILE.open("a+b", buffering=0)
+    try:
+        os.set_inheritable(handle.fileno(), False)
+    except OSError:
+        pass
+
+    try:
+        if os.name == "nt":
+            handle.seek(LOCK_BYTE_OFFSET)
+            msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        holder_pid: str | None = None
+        try:
+            handle.seek(0)
+            raw = handle.read(32).decode("ascii", errors="replace").strip()
+            if raw.isdigit():
+                holder_pid = raw
+        except OSError:
+            pass
+        handle.close()
+        return False, holder_pid
+
+    try:
+        handle.seek(0)
+        handle.truncate(0)
+        handle.write(f"{os.getpid()}\n".encode("ascii"))
+    except OSError:
+        pass
+
+    _LOCK_HANDLE = handle
+    return True, None
 
 
 def release_lock() -> None:
-    LOCK_FILE.unlink(missing_ok=True)
+    """Release the OS-level lock and remove the lock file if idle."""
+    global _LOCK_HANDLE
+    handle = _LOCK_HANDLE
+    _LOCK_HANDLE = None
+    if handle is not None:
+        try:
+            if os.name == "nt":
+                handle.seek(LOCK_BYTE_OFFSET)
+                msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
+            else:
+                fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+        except OSError:
+            pass
+        try:
+            handle.close()
+        except OSError:
+            pass
+    try:
+        LOCK_FILE.unlink(missing_ok=True)
+    except OSError:
+        pass
 
 
 def run_cmd(
@@ -154,6 +212,7 @@ def run_cmd(
     *,
     cwd: Path = REPO_ROOT,
     check: bool = True,
+    timeout: int = CMD_TIMEOUT_SECONDS,
 ) -> subprocess.CompletedProcess[str]:
     env = os.environ.copy()
     env["GIT_TERMINAL_PROMPT"] = "0"
@@ -165,6 +224,7 @@ def run_cmd(
         text=True,
         encoding="utf-8",
         errors="replace",
+        timeout=timeout,
         creationflags=_creation_flags(),
     )
     if check and result.returncode != 0:
@@ -223,9 +283,11 @@ def main() -> int:
 
     logger = Logger(verbose=args.verbose)
 
-    if not acquire_lock():
-        logger.log("Another stats update is already running; skipping.")
-        return 0
+    locked, holder_pid = acquire_lock()
+    if not locked:
+        pid_note = f" (PID {holder_pid})" if holder_pid else ""
+        logger.log(f"Another stats update is already running{pid_note}; skipping.")
+        return EXIT_LOCK_BUSY if args.verbose else 0
 
     try:
         git_exe = find_git()
@@ -253,10 +315,11 @@ def main() -> int:
             if run_cmd([git_exe, "status", "--porcelain", "--untracked-files=no"]).stdout.strip():
                 raise RuntimeError("Tracked edits are present. Commit or save them before updating.")
             logger.log(f"Syncing with origin/{args.branch}...")
-            run_cmd([git_exe, "pull", "--ff-only", "origin", args.branch])
-            ahead = run_cmd([git_exe, "rev-list", "--count", f"origin/{args.branch}..HEAD"]).stdout.strip()
-            if ahead != "0":
-                raise RuntimeError("Local commits are pending. Review and push them manually first.")
+            try:
+                run_cmd([git_exe, "pull", "--rebase", "origin", args.branch])
+            except Exception:
+                run_cmd([git_exe, "rebase", "--abort"], check=False)
+                raise
 
         exclude_set = {item.strip().lower() for item in args.exclude.split(",") if item.strip()}
         result = update_stats.collect_and_update(
@@ -268,6 +331,7 @@ def main() -> int:
             assets_dir=REPO_ROOT / "assets",
             top_limit=max(1, args.top),
             dry_run=args.dry_run,
+            progress_cb=logger.log,
         )
 
         s = result["summary"]

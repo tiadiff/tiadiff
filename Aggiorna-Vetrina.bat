@@ -1,6 +1,6 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
-rem Aggiorna solo la vetrina e i dati pubblici. Nessun cambio di pin o visibilita.
+rem Aggiorna le statistiche pubbliche del profilo GitHub. Nessun cambio di pin o visibilita.
 rem Doppio clic: aggiorna e pubblica. --anteprima: sola lettura. --auto: senza pausa.
 set "MODE="
 set "WAIT_USER=1"
@@ -21,12 +21,13 @@ set "GH_PROMPT_DISABLED=1"
 set "GIT_TERMINAL_PROMPT=0"
 set "RUN_PY=py -3"
 where py >nul 2>&1 || set "RUN_PY=python"
-echo Profilo tiadiff - 6 app diverse dai pin attuali
+echo Profilo tiadiff - aggiornamento statistiche pubbliche
 if defined MODE echo ANTEPRIMA - nessuna modifica al profilo.
 %RUN_PY% -B "scripts\cron_runner.py" --verbose --username tiadiff %MODE%
 set "RC=%ERRORLEVEL%"
 popd
-if not "%RC%"=="0" echo Aggiornamento non completato. Controlla i messaggi sopra.
+if "%RC%"=="2" echo Un altro aggiornamento e realmente in corso. Riprova tra qualche secondo.
+if not "%RC%"=="0" if not "%RC%"=="2" echo Aggiornamento non completato. Controlla i messaggi sopra.
 if "%RC%"=="0" echo Profilo: https://github.com/tiadiff
 goto :finish
 
