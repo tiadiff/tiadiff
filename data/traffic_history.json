@@ -6,7 +6,7 @@
     "victory-nvidia-lowstutter"
   ],
   "tracking_since": "2026-12-12",
-  "last_updated": "2026-12-29T14:52:25Z",
+  "last_updated": "2026-12-29T16:42:14Z",
   "summary": {
     "public_repos": 33,
     "total_clones": 1806,
@@ -15,8 +15,8 @@
     "unique_cloners_14d": 795,
     "total_views": 247,
     "views_14d": 223,
-    "release_downloads": 666,
-    "stars": 24,
+    "release_downloads": 708,
+    "stars": 25,
     "forks": 2,
     "private_repos": 55
   },
@@ -1357,10 +1357,10 @@
       "language": "C++",
       "fork": false,
       "archived": false,
-      "stars": 9,
+      "stars": 10,
       "forks": 0,
       "releases_count": 4,
-      "release_downloads": 415,
+      "release_downloads": 457,
       "latest_release_at": "2026-12-29T02:03:29Z",
       "last_14d": {
         "clones": 864,
