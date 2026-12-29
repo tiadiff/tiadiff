@@ -238,8 +238,9 @@ def main() -> int:
             raise RuntimeError("GitHub CLI is not signed in as the requested profile owner.")
         token = get_gh_token(gh_exe)
         outputs = [
-            "README.md", "data/traffic_history.json",
-            "assets/stats-overview-light.svg", "assets/stats-overview-dark.svg",
+            "README.md",
+            "data/traffic_history.json",
+            ":(glob)assets/stats-overview-*.svg",
         ]
         if not args.dry_run and not args.prepare:
             branch = run_cmd([git_exe, "branch", "--show-current"]).stdout.strip()
@@ -287,7 +288,7 @@ def main() -> int:
             logger.log("Files generated locally. No Git operations performed.")
             return 0
 
-        run_cmd([git_exe, "add", "--", *outputs])
+        run_cmd([git_exe, "add", "-A", "--", *outputs])
         diff_check = run_cmd([git_exe, "diff", "--cached", "--quiet", "--", *outputs], check=False)
         if diff_check.returncode == 1:
             run_cmd(

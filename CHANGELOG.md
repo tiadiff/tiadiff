@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-29
+
+### Fixed
+- Embedded the content hash directly in generated SVG filenames (`stats-overview-{theme}-{hash}.svg`) and auto-cleaned old versions so GitHub and browser caches immediately display updated stats without a 5-minute delay.
+
 ## 2026-12-28
 
 ### Changed

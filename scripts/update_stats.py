@@ -769,13 +769,13 @@ def render_overview_svg(
 
 
 def render_readme_stats(cache_bust: str) -> str:
-    suffix = f"?v={cache_bust}" if cache_bust else ""
+    suffix = f"-{cache_bust}" if cache_bust else ""
     return "\n".join(
         [
             "<picture>",
-            f'  <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-overview-dark.svg{suffix}">',
-            f'  <source media="(prefers-color-scheme: light)" srcset="./assets/stats-overview-light.svg{suffix}">',
-            f'  <img alt="Public Repository Stats" src="./assets/stats-overview-light.svg{suffix}" width="100%">',
+            f'  <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-overview-dark{suffix}.svg">',
+            f'  <source media="(prefers-color-scheme: light)" srcset="./assets/stats-overview-light{suffix}.svg">',
+            f'  <img alt="Public Repository Stats" src="./assets/stats-overview-light{suffix}.svg" width="100%">',
             "</picture>",
         ]
     )
@@ -884,32 +884,34 @@ def write_outputs(
     top_downloads = dl_nonzero[:top_limit] or by_downloads[:top_limit]
 
     icons_dir = assets_dir / "repo-icons"
-    svgs = {
-        "stats-overview-dark.svg": render_overview_svg(
-            "dark",
-            summary,
-            top_downloads,
-            updated_at_svg,
-            repos_with_downloads_count=len(dl_nonzero),
-            cloned_repos_count=len(cloned_nonzero),
-            visited_repos_count=len(viewed_nonzero),
-            top_limit=top_limit,
-            icons_dir=icons_dir,
-        ),
-        "stats-overview-light.svg": render_overview_svg(
-            "light",
-            summary,
-            top_downloads,
-            updated_at_svg,
-            repos_with_downloads_count=len(dl_nonzero),
-            cloned_repos_count=len(cloned_nonzero),
-            visited_repos_count=len(viewed_nonzero),
-            top_limit=top_limit,
-            icons_dir=icons_dir,
-        ),
-    }
+    dark_svg = render_overview_svg(
+        "dark",
+        summary,
+        top_downloads,
+        updated_at_svg,
+        repos_with_downloads_count=len(dl_nonzero),
+        cloned_repos_count=len(cloned_nonzero),
+        visited_repos_count=len(viewed_nonzero),
+        top_limit=top_limit,
+        icons_dir=icons_dir,
+    )
+    light_svg = render_overview_svg(
+        "light",
+        summary,
+        top_downloads,
+        updated_at_svg,
+        repos_with_downloads_count=len(dl_nonzero),
+        cloned_repos_count=len(cloned_nonzero),
+        visited_repos_count=len(viewed_nonzero),
+        top_limit=top_limit,
+        icons_dir=icons_dir,
+    )
 
-    cache_bust = hashlib.sha256(svgs["stats-overview-dark.svg"].encode("utf-8")).hexdigest()[:8]
+    cache_bust = hashlib.sha256(dark_svg.encode("utf-8")).hexdigest()[:8]
+    svgs = {
+        f"stats-overview-dark-{cache_bust}.svg": dark_svg,
+        f"stats-overview-light-{cache_bust}.svg": light_svg,
+    }
     existing_readme = readme_path.read_text(encoding="utf-8") if readme_path.exists() else ""
     readme_content = update_readme_content(existing_readme, render_readme_stats(cache_bust))
 
@@ -921,6 +923,9 @@ def write_outputs(
             newline="\n",
         )
         assets_dir.mkdir(parents=True, exist_ok=True)
+        for old_svg in assets_dir.glob("stats-overview-*.svg"):
+            if old_svg.name not in svgs:
+                old_svg.unlink(missing_ok=True)
         for filename, svg_content in svgs.items():
             (assets_dir / filename).write_text(svg_content, encoding="utf-8", newline="\n")
         readme_path.write_text(readme_content, encoding="utf-8", newline="\n")
