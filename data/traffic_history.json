@@ -6,7 +6,7 @@
     "victory-nvidia-lowstutter"
   ],
   "tracking_since": "2026-12-12",
-  "last_updated": "2026-12-29T16:42:14Z",
+  "last_updated": "2026-12-29T18:14:01Z",
   "summary": {
     "public_repos": 33,
     "total_clones": 1806,
@@ -15,7 +15,7 @@
     "unique_cloners_14d": 795,
     "total_views": 247,
     "views_14d": 223,
-    "release_downloads": 708,
+    "release_downloads": 784,
     "stars": 25,
     "forks": 2,
     "private_repos": 55
@@ -82,7 +82,7 @@
       "stars": 0,
       "forks": 0,
       "releases_count": 1,
-      "release_downloads": 1,
+      "release_downloads": 2,
       "latest_release_at": "2026-12-28T15:40:04Z",
       "last_14d": {
         "clones": 42,
@@ -110,7 +110,7 @@
       "stars": 0,
       "forks": 0,
       "releases_count": 3,
-      "release_downloads": 14,
+      "release_downloads": 18,
       "latest_release_at": "2026-09-28T12:27:07Z",
       "last_14d": {
         "clones": 36,
@@ -171,7 +171,7 @@
       "stars": 0,
       "forks": 0,
       "releases_count": 5,
-      "release_downloads": 7,
+      "release_downloads": 12,
       "latest_release_at": "2026-11-12T10:02:28Z",
       "last_14d": {
         "clones": 24,
@@ -227,7 +227,7 @@
       "stars": 0,
       "forks": 0,
       "releases_count": 5,
-      "release_downloads": 10,
+      "release_downloads": 16,
       "latest_release_at": "2026-12-24T02:48:37Z",
       "last_14d": {
         "clones": 122,
@@ -300,7 +300,7 @@
       "stars": 0,
       "forks": 0,
       "releases_count": 8,
-      "release_downloads": 8,
+      "release_downloads": 12,
       "latest_release_at": "2026-12-23T10:43:17Z",
       "last_14d": {
         "clones": 78,
@@ -373,7 +373,7 @@
       "stars": 0,
       "forks": 0,
       "releases_count": 2,
-      "release_downloads": 2,
+      "release_downloads": 5,
       "latest_release_at": "2026-11-10T08:21:16Z",
       "last_14d": {
         "clones": 41,
@@ -429,7 +429,7 @@
       "stars": 1,
       "forks": 0,
       "releases_count": 2,
-      "release_downloads": 6,
+      "release_downloads": 9,
       "latest_release_at": "2026-11-08T17:45:12Z",
       "last_14d": {
         "clones": 33,
@@ -502,7 +502,7 @@
       "stars": 0,
       "forks": 0,
       "releases_count": 2,
-      "release_downloads": 5,
+      "release_downloads": 8,
       "latest_release_at": "2026-12-21T01:55:59Z",
       "last_14d": {
         "clones": 47,
@@ -622,7 +622,7 @@
       "stars": 0,
       "forks": 0,
       "releases_count": 1,
-      "release_downloads": 0,
+      "release_downloads": 2,
       "latest_release_at": "2026-09-11T11:50:23Z",
       "last_14d": {
         "clones": 13,
@@ -683,7 +683,7 @@
       "stars": 0,
       "forks": 0,
       "releases_count": 1,
-      "release_downloads": 28,
+      "release_downloads": 30,
       "latest_release_at": "2026-09-21T10:20:37Z",
       "last_14d": {
         "clones": 13,
@@ -768,7 +768,7 @@
       "stars": 0,
       "forks": 0,
       "releases_count": 1,
-      "release_downloads": 4,
+      "release_downloads": 6,
       "latest_release_at": "2026-12-29T14:06:36Z",
       "last_14d": {
         "clones": 0,
@@ -791,7 +791,7 @@
       "stars": 1,
       "forks": 0,
       "releases_count": 1,
-      "release_downloads": 2,
+      "release_downloads": 4,
       "latest_release_at": "2026-08-04T16:18:18Z",
       "last_14d": {
         "clones": 26,
@@ -852,7 +852,7 @@
       "stars": 0,
       "forks": 0,
       "releases_count": 1,
-      "release_downloads": 2,
+      "release_downloads": 4,
       "latest_release_at": "2026-09-08T23:53:21Z",
       "last_14d": {
         "clones": 29,
@@ -909,7 +909,7 @@
       "stars": 1,
       "forks": 0,
       "releases_count": 1,
-      "release_downloads": 45,
+      "release_downloads": 47,
       "latest_release_at": "2026-02-23T12:13:48Z",
       "last_14d": {
         "clones": 5,
@@ -966,7 +966,7 @@
       "stars": 1,
       "forks": 0,
       "releases_count": 1,
-      "release_downloads": 0,
+      "release_downloads": 2,
       "latest_release_at": "2026-08-20T10:50:12Z",
       "last_14d": {
         "clones": 9,
@@ -1023,7 +1023,7 @@
       "stars": 1,
       "forks": 0,
       "releases_count": 1,
-      "release_downloads": 3,
+      "release_downloads": 5,
       "latest_release_at": "2026-10-10T10:08:30Z",
       "last_14d": {
         "clones": 8,
@@ -1238,7 +1238,7 @@
       "stars": 0,
       "forks": 0,
       "releases_count": 1,
-      "release_downloads": 0,
+      "release_downloads": 2,
       "latest_release_at": "2026-09-25T09:03:41Z",
       "last_14d": {
         "clones": 27,
@@ -1307,7 +1307,7 @@
       "stars": 0,
       "forks": 0,
       "releases_count": 1,
-      "release_downloads": 0,
+      "release_downloads": 2,
       "latest_release_at": "2026-09-25T09:00:37Z",
       "last_14d": {
         "clones": 19,
@@ -1359,8 +1359,8 @@
       "archived": false,
       "stars": 10,
       "forks": 0,
-      "releases_count": 4,
-      "release_downloads": 457,
+      "releases_count": 3,
+      "release_downloads": 478,
       "latest_release_at": "2026-12-29T02:03:29Z",
       "last_14d": {
         "clones": 864,
@@ -1478,7 +1478,7 @@
       "stars": 3,
       "forks": 1,
       "releases_count": 1,
-      "release_downloads": 82,
+      "release_downloads": 84,
       "latest_release_at": "2026-02-04T22:19:03Z",
       "last_14d": {
         "clones": 13,
@@ -1599,7 +1599,7 @@
       "stars": 2,
       "forks": 0,
       "releases_count": 1,
-      "release_downloads": 10,
+      "release_downloads": 12,
       "latest_release_at": "2026-10-08T18:16:08Z",
       "last_14d": {
         "clones": 15,
@@ -1835,7 +1835,7 @@
       "stars": 0,
       "forks": 0,
       "releases_count": 1,
-      "release_downloads": 1,
+      "release_downloads": 3,
       "latest_release_at": "2026-09-21T13:20:35Z",
       "last_14d": {
         "clones": 36,
