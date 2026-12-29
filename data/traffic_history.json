@@ -6,16 +6,16 @@
     "victory-nvidia-lowstutter"
   ],
   "tracking_since": "2026-12-12",
-  "last_updated": "2026-12-29T13:28:29Z",
+  "last_updated": "2026-12-29T14:52:25Z",
   "summary": {
-    "public_repos": 32,
-    "total_clones": 1740,
-    "clones_14d": 1709,
-    "total_unique_cloners": 845,
-    "unique_cloners_14d": 752,
+    "public_repos": 33,
+    "total_clones": 1806,
+    "clones_14d": 1775,
+    "total_unique_cloners": 888,
+    "unique_cloners_14d": 795,
     "total_views": 247,
     "views_14d": 223,
-    "release_downloads": 644,
+    "release_downloads": 666,
     "stars": 24,
     "forks": 2,
     "private_repos": 55
@@ -85,16 +85,21 @@
       "release_downloads": 1,
       "latest_release_at": "2026-12-28T15:40:04Z",
       "last_14d": {
-        "clones": 0,
-        "unique_cloners": 0,
+        "clones": 42,
+        "unique_cloners": 29,
         "views": 0
       },
       "totals": {
-        "clones": 0,
-        "unique_cloners": 0,
+        "clones": 42,
+        "unique_cloners": 29,
         "views": 0
       },
-      "clones_daily": {},
+      "clones_daily": {
+        "2026-12-28": {
+          "count": 42,
+          "uniques": 29
+        }
+      },
       "views_daily": {}
     },
     "Ai-SceneExplainer": {
@@ -108,13 +113,13 @@
       "release_downloads": 14,
       "latest_release_at": "2026-09-28T12:27:07Z",
       "last_14d": {
-        "clones": 12,
-        "unique_cloners": 9,
+        "clones": 36,
+        "unique_cloners": 23,
         "views": 0
       },
       "totals": {
-        "clones": 13,
-        "unique_cloners": 10,
+        "clones": 37,
+        "unique_cloners": 24,
         "views": 1
       },
       "clones_daily": {
@@ -145,6 +150,10 @@
         "2026-12-27": {
           "count": 6,
           "uniques": 3
+        },
+        "2026-12-28": {
+          "count": 24,
+          "uniques": 14
         }
       },
       "views_daily": {
@@ -751,6 +760,29 @@
         }
       }
     },
+    "dread-light": {
+      "html_url": "https://github.com/tiadiff/dread-light",
+      "language": "C#",
+      "fork": false,
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "releases_count": 1,
+      "release_downloads": 4,
+      "latest_release_at": "2026-12-29T14:06:36Z",
+      "last_14d": {
+        "clones": 0,
+        "unique_cloners": 0,
+        "views": 0
+      },
+      "totals": {
+        "clones": 0,
+        "unique_cloners": 0,
+        "views": 0
+      },
+      "clones_daily": {},
+      "views_daily": {}
+    },
     "Easy-VideoTrimmer": {
       "html_url": "https://github.com/tiadiff/Easy-VideoTrimmer",
       "language": "C#",
@@ -1328,7 +1360,7 @@
       "stars": 9,
       "forks": 0,
       "releases_count": 4,
-      "release_downloads": 397,
+      "release_downloads": 415,
       "latest_release_at": "2026-12-29T02:03:29Z",
       "last_14d": {
         "clones": 864,
