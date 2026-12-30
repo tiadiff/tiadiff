@@ -8,8 +8,8 @@
     <clipPath id="repoIconClip1"><rect x="24.0" y="246.5" width="20" height="20" rx="4.5"/></clipPath>
     <linearGradient id="iconGrad1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0a84ff"/><stop offset="100%" stop-color="#00c7be"/></linearGradient>
     <clipPath id="repoIconClip2"><rect x="24.0" y="280.5" width="20" height="20" rx="4.5"/></clipPath>
-    <linearGradient id="iconGrad2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#a855f7"/></linearGradient>
     <clipPath id="repoIconClip3"><rect x="24.0" y="314.5" width="20" height="20" rx="4.5"/></clipPath>
+    <linearGradient id="iconGrad3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#a855f7"/></linearGradient>
     <clipPath id="repoIconClip4"><rect x="24.0" y="348.5" width="20" height="20" rx="4.5"/></clipPath>
     <clipPath id="repoIconClip5"><rect x="24.0" y="382.5" width="20" height="20" rx="4.5"/></clipPath>
     <clipPath id="repoIconClip6"><rect x="24.0" y="416.5" width="20" height="20" rx="4.5"/></clipPath>
@@ -46,7 +46,7 @@
     <path d="M6 1.75v6.25M3.5 5.6 6 8.1l2.5-2.5M2 10.25h8"/>
   </g>
   <text x="55" y="98" class="tile-label">Release Downloads</text>
-  <text x="38" y="125" class="tile-value" fill="#3fb950">999</text>
+  <text x="38" y="125" class="tile-value" fill="#3fb950">1,050</text>
   <text x="38" y="142" class="tile-sub">Across 26 repos with releases</text>
   <rect x="230" y="62" width="194" height="90" rx="9" fill="#161b22" stroke="#30363d" stroke-width="1"/>
   <rect x="244" y="74" width="22" height="3" rx="1.5" fill="#58a6ff"/>
@@ -75,7 +75,7 @@
     <path d="m6 1.4 1.35 2.75 3.05.45-2.2 2.15.52 3.05L6 8.35 3.28 9.8l.52-3.05-2.2-2.15 3.05-.45L6 1.4Z"/>
   </g>
   <text x="673" y="98" class="tile-label">Stars</text>
-  <text x="656" y="125" class="tile-value" fill="#d29922">26</text>
+  <text x="656" y="125" class="tile-value" fill="#d29922">27</text>
   <text x="656" y="142" class="tile-sub">Across 33 public repos</text>
 
   <line x1="24" y1="168" x2="836" y2="168" stroke="#21262d" stroke-width="1"/>
@@ -97,7 +97,7 @@
   <g transform="translate(338.0,216.5) scale(1.000)" fill="none" stroke="#3fb950" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
     <path d="M6 1.75v6.25M3.5 5.6 6 8.1l2.5-2.5M2 10.25h8"/>
   </g>
-  <text x="392" y="227" text-anchor="end" class="col-green">628</text>
+  <text x="392" y="227" text-anchor="end" class="col-green">648</text>
   <g transform="translate(420.0,216.5) scale(1.000)" fill="none" stroke="#39c5cf" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
     <rect x="4.2" y="4.2" width="6.2" height="6.2" rx="1.2"/>
     <path d="M2.8 7.8H2.2a1 1 0 0 1-1-1V2.2a1 1 0 0 1 1-1h4.6a1 1 0 0 1 1 1v.6"/>
@@ -126,7 +126,7 @@
   </g>
   <text x="52" y="261" class="repo-name">MacTorrent</text>
   <rect x="234" y="252.5" width="82" height="8" rx="4" fill="#21262d"/>
-  <rect x="234" y="252.5" width="31" height="8" rx="4" fill="url(#greenGrad)"/>
+  <rect x="234" y="252.5" width="30" height="8" rx="4" fill="url(#greenGrad)"/>
   <g transform="translate(338.0,250.5) scale(1.000)" fill="none" stroke="#3fb950" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
     <path d="M6 1.75v6.25M3.5 5.6 6 8.1l2.5-2.5M2 10.25h8"/>
   </g>
@@ -152,72 +152,72 @@
   </g>
   <text x="709" y="261" class="col-date">4th February 2026</text>
   <line x1="24" y1="273.5" x2="836" y2="273.5" stroke="#21262d" stroke-width="0.75"/>
-  <rect x="24.0" y="280.5" width="20" height="20" rx="4.5" fill="url(#iconGrad2)"/>
-  <g transform="translate(27.2,284.3)" fill="none" stroke="#ffffff" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="0.8" y="2.2" width="6.2" height="7.8" rx="1.2" opacity="0.45"/>
-    <rect x="3.7" y="1.2" width="6.2" height="7.8" rx="1.2" opacity="0.72"/>
-    <rect x="6.6" y="2.2" width="6.2" height="7.8" rx="1.2" fill="#ffffff" fill-opacity="0.22"/>
+  <rect x="24.0" y="280.5" width="20" height="20" rx="4.5" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <g transform="translate(28.0,284.5)" fill="none" stroke="#8b949e" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 1.2 10.5 3.6v4.8L6 10.8 1.5 8.4V3.6L6 1.2Z"/>
+    <path d="M1.5 3.6 6 6l4.5-2.4M6 6v4.8"/>
   </g>
-  <text x="52" y="295" class="repo-name">FrameInterpolation-macOS</text>
+  <text x="52" y="295" class="repo-name">GBA-Emulator-HelpWanted</text>
   <rect x="234" y="286.5" width="82" height="8" rx="4" fill="#21262d"/>
-  <rect x="234" y="286.5" width="23" height="8" rx="4" fill="url(#greenGrad)"/>
+  <rect x="234" y="286.5" width="27" height="8" rx="4" fill="url(#greenGrad)"/>
   <g transform="translate(338.0,284.5) scale(1.000)" fill="none" stroke="#3fb950" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
     <path d="M6 1.75v6.25M3.5 5.6 6 8.1l2.5-2.5M2 10.25h8"/>
   </g>
-  <text x="392" y="295" text-anchor="end" class="col-green">48</text>
+  <text x="392" y="295" text-anchor="end" class="col-green">68</text>
   <g transform="translate(420.0,284.5) scale(1.000)" fill="none" stroke="#39c5cf" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
     <rect x="4.2" y="4.2" width="6.2" height="6.2" rx="1.2"/>
     <path d="M2.8 7.8H2.2a1 1 0 0 1-1-1V2.2a1 1 0 0 1 1-1h4.6a1 1 0 0 1 1 1v.6"/>
   </g>
-  <text x="468" y="295" text-anchor="end" class="col-cyan">5</text>
+  <text x="468" y="295" text-anchor="end" class="col-cyan">40</text>
   <g transform="translate(512.0,284.5) scale(1.000)" fill="none" stroke="#bc8cff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
     <path d="M2 5.9V2.8a.8.8 0 0 1 .8-.8h3.1l4.15 4.15a.8.8 0 0 1 0 1.13L7.28 10.05a.8.8 0 0 1-1.13 0L2 5.9Z"/>
     <circle cx="4.4" cy="4.4" r="0.65" fill="#bc8cff" stroke="none"/>
   </g>
-  <text x="550" y="295" text-anchor="end" class="col-purple">1</text>
+  <text x="550" y="295" text-anchor="end" class="col-purple">15</text>
   <g transform="translate(614.0,284.5) scale(1.000)" fill="none" stroke="#58a6ff" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="6" cy="3.8" r="2.1"/>
     <path d="M2.2 10.4c0-1.95 1.65-3.15 3.8-3.15s3.8 1.2 3.8 3.15"/>
   </g>
-  <text x="666" y="295" text-anchor="end" class="col-blue">5</text>
+  <text x="666" y="295" text-anchor="end" class="col-blue">27</text>
   <g transform="translate(692.0,284.5) scale(1.000)" fill="none" stroke="#8b949e" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
     <rect x="1.75" y="2.6" width="8.5" height="7.7" rx="1.4"/>
     <path d="M1.75 5.3h8.5M4.2 1.35v2.2M7.8 1.35v2.2"/>
   </g>
-  <text x="709" y="295" class="col-date">23rd February 2026</text>
+  <text x="709" y="295" class="col-date">30th December 2026</text>
   <line x1="24" y1="307.5" x2="836" y2="307.5" stroke="#21262d" stroke-width="0.75"/>
-  <rect x="24.0" y="314.5" width="20" height="20" rx="4.5" fill="#161b22" stroke="#30363d" stroke-width="1"/>
-  <g transform="translate(28.0,318.5)" fill="none" stroke="#8b949e" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M6 1.2 10.5 3.6v4.8L6 10.8 1.5 8.4V3.6L6 1.2Z"/>
-    <path d="M1.5 3.6 6 6l4.5-2.4M6 6v4.8"/>
+  <rect x="24.0" y="314.5" width="20" height="20" rx="4.5" fill="url(#iconGrad3)"/>
+  <g transform="translate(27.2,318.3)" fill="none" stroke="#ffffff" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="0.8" y="2.2" width="6.2" height="7.8" rx="1.2" opacity="0.45"/>
+    <rect x="3.7" y="1.2" width="6.2" height="7.8" rx="1.2" opacity="0.72"/>
+    <rect x="6.6" y="2.2" width="6.2" height="7.8" rx="1.2" fill="#ffffff" fill-opacity="0.22"/>
   </g>
-  <text x="52" y="329" class="repo-name">GBA-Emulator-HelpWanted</text>
+  <text x="52" y="329" class="repo-name">FrameInterpolation-macOS</text>
   <rect x="234" y="320.5" width="82" height="8" rx="4" fill="#21262d"/>
-  <rect x="234" y="320.5" width="20" height="8" rx="4" fill="url(#greenGrad)"/>
+  <rect x="234" y="320.5" width="22" height="8" rx="4" fill="url(#greenGrad)"/>
   <g transform="translate(338.0,318.5) scale(1.000)" fill="none" stroke="#3fb950" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
     <path d="M6 1.75v6.25M3.5 5.6 6 8.1l2.5-2.5M2 10.25h8"/>
   </g>
-  <text x="392" y="329" text-anchor="end" class="col-green">37</text>
+  <text x="392" y="329" text-anchor="end" class="col-green">48</text>
   <g transform="translate(420.0,318.5) scale(1.000)" fill="none" stroke="#39c5cf" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
     <rect x="4.2" y="4.2" width="6.2" height="6.2" rx="1.2"/>
     <path d="M2.8 7.8H2.2a1 1 0 0 1-1-1V2.2a1 1 0 0 1 1-1h4.6a1 1 0 0 1 1 1v.6"/>
   </g>
-  <text x="468" y="329" text-anchor="end" class="col-cyan">40</text>
+  <text x="468" y="329" text-anchor="end" class="col-cyan">5</text>
   <g transform="translate(512.0,318.5) scale(1.000)" fill="none" stroke="#bc8cff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
     <path d="M2 5.9V2.8a.8.8 0 0 1 .8-.8h3.1l4.15 4.15a.8.8 0 0 1 0 1.13L7.28 10.05a.8.8 0 0 1-1.13 0L2 5.9Z"/>
     <circle cx="4.4" cy="4.4" r="0.65" fill="#bc8cff" stroke="none"/>
   </g>
-  <text x="550" y="329" text-anchor="end" class="col-purple">9</text>
+  <text x="550" y="329" text-anchor="end" class="col-purple">1</text>
   <g transform="translate(614.0,318.5) scale(1.000)" fill="none" stroke="#58a6ff" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="6" cy="3.8" r="2.1"/>
     <path d="M2.2 10.4c0-1.95 1.65-3.15 3.8-3.15s3.8 1.2 3.8 3.15"/>
   </g>
-  <text x="666" y="329" text-anchor="end" class="col-blue">27</text>
+  <text x="666" y="329" text-anchor="end" class="col-blue">5</text>
   <g transform="translate(692.0,318.5) scale(1.000)" fill="none" stroke="#8b949e" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
     <rect x="1.75" y="2.6" width="8.5" height="7.7" rx="1.4"/>
     <path d="M1.75 5.3h8.5M4.2 1.35v2.2M7.8 1.35v2.2"/>
   </g>
-  <text x="709" y="329" class="col-date">30th December 2026</text>
+  <text x="709" y="329" class="col-date">23rd February 2026</text>
   <line x1="24" y1="341.5" x2="836" y2="341.5" stroke="#21262d" stroke-width="0.75"/>
   <rect x="24.0" y="348.5" width="20" height="20" rx="4.5" fill="#161b22"/>
   <image x="24.0" y="348.5" width="20" height="20" preserveAspectRatio="xMidYMid slice" clip-path="url(#repoIconClip4)" href="data:image/png;base64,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"/>
@@ -345,6 +345,6 @@
   </g>
   <text x="709" y="465" class="col-date">23rd December 2026</text>
 
-  <text x="24" y="497" class="footnote">Top 8 of 26 repos with releases · 889 / 999 downloads (89%)</text>
-  <text x="836" y="497" text-anchor="end" class="footnote">Last updated 30th December 2026 · 03:42 GMT+1</text>
+  <text x="24" y="497" class="footnote">Top 8 of 26 repos with releases · 940 / 1,050 downloads (90%)</text>
+  <text x="836" y="497" text-anchor="end" class="footnote">Last updated 30th December 2026 · 05:42 GMT+1</text>
 </svg>
