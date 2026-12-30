@@ -6,17 +6,17 @@
     "victory-nvidia-lowstutter"
   ],
   "tracking_since": "2026-12-12",
-  "last_updated": "2026-12-30T08:42:15Z",
+  "last_updated": "2026-12-30T10:42:19Z",
   "summary": {
-    "public_repos": 33,
-    "total_clones": 2270,
-    "clones_14d": 2237,
-    "total_unique_cloners": 1087,
-    "unique_cloners_14d": 971,
-    "total_views": 413,
-    "views_14d": 383,
-    "release_downloads": 1115,
-    "stars": 29,
+    "public_repos": 35,
+    "total_clones": 2336,
+    "clones_14d": 2303,
+    "total_unique_cloners": 1121,
+    "unique_cloners_14d": 1002,
+    "total_views": 416,
+    "views_14d": 386,
+    "release_downloads": 867,
+    "stars": 30,
     "forks": 2,
     "private_repos": 56
   },
@@ -85,19 +85,23 @@
       "release_downloads": 3,
       "latest_release_at": "2026-12-28T15:40:04Z",
       "last_14d": {
-        "clones": 42,
-        "unique_cloners": 29,
+        "clones": 54,
+        "unique_cloners": 37,
         "views": 0
       },
       "totals": {
-        "clones": 42,
-        "unique_cloners": 29,
+        "clones": 54,
+        "unique_cloners": 38,
         "views": 0
       },
       "clones_daily": {
         "2026-12-28": {
           "count": 42,
           "uniques": 29
+        },
+        "2026-12-29": {
+          "count": 12,
+          "uniques": 9
         }
       },
       "views_daily": {}
@@ -113,14 +117,14 @@
       "release_downloads": 21,
       "latest_release_at": "2026-09-28T12:27:07Z",
       "last_14d": {
-        "clones": 36,
-        "unique_cloners": 23,
-        "views": 0
+        "clones": 90,
+        "unique_cloners": 46,
+        "views": 3
       },
       "totals": {
-        "clones": 37,
-        "unique_cloners": 24,
-        "views": 1
+        "clones": 91,
+        "unique_cloners": 49,
+        "views": 4
       },
       "clones_daily": {
         "2026-12-13": {
@@ -154,14 +158,45 @@
         "2026-12-28": {
           "count": 24,
           "uniques": 14
+        },
+        "2026-12-29": {
+          "count": 54,
+          "uniques": 25
         }
       },
       "views_daily": {
         "2026-12-12": {
           "count": 1,
           "uniques": 1
+        },
+        "2026-12-29": {
+          "count": 3,
+          "uniques": 2
         }
       }
+    },
+    "awesome-sparkx-i7": {
+      "html_url": "https://github.com/tiadiff/awesome-sparkx-i7",
+      "language": "Python",
+      "fork": false,
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "releases_count": 0,
+      "release_downloads": 0,
+      "latest_release_at": null,
+      "last_14d": {
+        "clones": 0,
+        "unique_cloners": 0,
+        "views": 0
+      },
+      "totals": {
+        "clones": 0,
+        "unique_cloners": 0,
+        "views": 0
+      },
+      "clones_daily": {},
+      "views_daily": {}
     },
     "Creality-Print-VisionAI": {
       "html_url": "https://github.com/tiadiff/Creality-Print-VisionAI",
@@ -1125,9 +1160,9 @@
       "archived": false,
       "stars": 0,
       "forks": 0,
-      "releases_count": 19,
-      "release_downloads": 88,
-      "latest_release_at": "2026-12-30T06:52:09Z",
+      "releases_count": 20,
+      "release_downloads": 92,
+      "latest_release_at": "2026-12-30T08:51:27Z",
       "last_14d": {
         "clones": 130,
         "unique_cloners": 62,
@@ -1399,10 +1434,10 @@
       "language": "C++",
       "fork": false,
       "archived": false,
-      "stars": 13,
+      "stars": 14,
       "forks": 0,
-      "releases_count": 4,
-      "release_downloads": 687,
+      "releases_count": 3,
+      "release_downloads": 435,
       "latest_release_at": "2026-12-29T19:06:03Z",
       "last_14d": {
         "clones": 1033,
@@ -1888,6 +1923,29 @@
           "uniques": 1
         }
       }
+    },
+    "tiadiff.github.io": {
+      "html_url": "https://github.com/tiadiff/tiadiff.github.io",
+      "language": "Python",
+      "fork": false,
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "releases_count": 0,
+      "release_downloads": 0,
+      "latest_release_at": null,
+      "last_14d": {
+        "clones": 0,
+        "unique_cloners": 0,
+        "views": 0
+      },
+      "totals": {
+        "clones": 0,
+        "unique_cloners": 0,
+        "views": 0
+      },
+      "clones_daily": {},
+      "views_daily": {}
     },
     "UserFingerPrint": {
       "html_url": "https://github.com/tiadiff/UserFingerPrint",
