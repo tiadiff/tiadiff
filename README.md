@@ -1,8 +1,8 @@
 <!-- STATS:START -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-overview-dark-61d3adfc.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/stats-overview-light-61d3adfc.svg">
-  <img alt="Public Repository Stats" src="./assets/stats-overview-light-61d3adfc.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-overview-dark-0c1e62f0.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/stats-overview-light-0c1e62f0.svg">
+  <img alt="Public Repository Stats" src="./assets/stats-overview-light-0c1e62f0.svg" width="100%">
 </picture>
 <!-- STATS:END -->
 
