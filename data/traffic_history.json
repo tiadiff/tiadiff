@@ -6,16 +6,16 @@
     "victory-nvidia-lowstutter"
   ],
   "tracking_since": "2026-12-12",
-  "last_updated": "2026-12-30T16:42:16Z",
+  "last_updated": "2026-12-30T18:42:18Z",
   "summary": {
-    "public_repos": 37,
+    "public_repos": 38,
     "total_clones": 2805,
     "clones_14d": 2759,
     "total_unique_cloners": 1402,
     "unique_cloners_14d": 1253,
     "total_views": 427,
     "views_14d": 396,
-    "release_downloads": 1010,
+    "release_downloads": 1047,
     "stars": 31,
     "forks": 2,
     "private_repos": 56
@@ -660,7 +660,7 @@
       "stars": 0,
       "forks": 0,
       "releases_count": 3,
-      "release_downloads": 0,
+      "release_downloads": 2,
       "latest_release_at": "2026-01-29T00:28:14Z",
       "last_14d": {
         "clones": 32,
@@ -1516,7 +1516,7 @@
       "stars": 15,
       "forks": 0,
       "releases_count": 3,
-      "release_downloads": 525,
+      "release_downloads": 552,
       "latest_release_at": "2026-12-29T19:06:03Z",
       "last_14d": {
         "clones": 1033,
@@ -2220,6 +2220,29 @@
           "uniques": 9
         }
       },
+      "views_daily": {}
+    },
+    "WindowSFix": {
+      "html_url": "https://github.com/tiadiff/WindowSFix",
+      "language": "C#",
+      "fork": false,
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "releases_count": 1,
+      "release_downloads": 8,
+      "latest_release_at": "2026-12-30T18:04:40Z",
+      "last_14d": {
+        "clones": 0,
+        "unique_cloners": 0,
+        "views": 0
+      },
+      "totals": {
+        "clones": 0,
+        "unique_cloners": 0,
+        "views": 0
+      },
+      "clones_daily": {},
       "views_daily": {}
     },
     "winget-pkgs": {
