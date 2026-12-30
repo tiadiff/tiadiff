@@ -6,17 +6,17 @@
     "victory-nvidia-lowstutter"
   ],
   "tracking_since": "2026-12-12",
-  "last_updated": "2026-12-30T10:42:19Z",
+  "last_updated": "2026-12-30T12:42:14Z",
   "summary": {
-    "public_repos": 35,
+    "public_repos": 37,
     "total_clones": 2336,
     "clones_14d": 2303,
     "total_unique_cloners": 1121,
     "unique_cloners_14d": 1002,
     "total_views": 416,
     "views_14d": 386,
-    "release_downloads": 867,
-    "stars": 30,
+    "release_downloads": 945,
+    "stars": 31,
     "forks": 2,
     "private_repos": 56
   },
@@ -82,7 +82,7 @@
       "stars": 0,
       "forks": 0,
       "releases_count": 1,
-      "release_downloads": 3,
+      "release_downloads": 13,
       "latest_release_at": "2026-12-28T15:40:04Z",
       "last_14d": {
         "clones": 54,
@@ -198,6 +198,29 @@
       "clones_daily": {},
       "views_daily": {}
     },
+    "awesome-swift-macos-apps": {
+      "html_url": "https://github.com/tiadiff/awesome-swift-macos-apps",
+      "language": null,
+      "fork": true,
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "releases_count": 0,
+      "release_downloads": 0,
+      "latest_release_at": null,
+      "last_14d": {
+        "clones": 0,
+        "unique_cloners": 0,
+        "views": 0
+      },
+      "totals": {
+        "clones": 0,
+        "unique_cloners": 0,
+        "views": 0
+      },
+      "clones_daily": {},
+      "views_daily": {}
+    },
     "Creality-Print-VisionAI": {
       "html_url": "https://github.com/tiadiff/Creality-Print-VisionAI",
       "language": "Python",
@@ -262,7 +285,7 @@
       "stars": 0,
       "forks": 0,
       "releases_count": 5,
-      "release_downloads": 22,
+      "release_downloads": 23,
       "latest_release_at": "2026-12-24T02:48:37Z",
       "last_14d": {
         "clones": 141,
@@ -339,7 +362,7 @@
       "stars": 0,
       "forks": 0,
       "releases_count": 8,
-      "release_downloads": 18,
+      "release_downloads": 29,
       "latest_release_at": "2026-12-23T10:43:17Z",
       "last_14d": {
         "clones": 98,
@@ -420,7 +443,7 @@
       "stars": 0,
       "forks": 0,
       "releases_count": 2,
-      "release_downloads": 7,
+      "release_downloads": 8,
       "latest_release_at": "2026-11-10T08:21:16Z",
       "last_14d": {
         "clones": 41,
@@ -476,7 +499,7 @@
       "stars": 2,
       "forks": 0,
       "releases_count": 3,
-      "release_downloads": 17,
+      "release_downloads": 18,
       "latest_release_at": "2026-12-29T20:00:30Z",
       "last_14d": {
         "clones": 33,
@@ -549,7 +572,7 @@
       "stars": 0,
       "forks": 0,
       "releases_count": 2,
-      "release_downloads": 10,
+      "release_downloads": 11,
       "latest_release_at": "2026-12-21T01:55:59Z",
       "last_14d": {
         "clones": 67,
@@ -672,9 +695,9 @@
       "archived": false,
       "stars": 0,
       "forks": 0,
-      "releases_count": 1,
-      "release_downloads": 3,
-      "latest_release_at": "2026-09-11T11:50:23Z",
+      "releases_count": 2,
+      "release_downloads": 14,
+      "latest_release_at": "2026-12-30T11:19:20Z",
       "last_14d": {
         "clones": 13,
         "unique_cloners": 12,
@@ -733,9 +756,9 @@
       "archived": false,
       "stars": 0,
       "forks": 0,
-      "releases_count": 1,
-      "release_downloads": 31,
-      "latest_release_at": "2026-09-21T10:20:37Z",
+      "releases_count": 2,
+      "release_downloads": 42,
+      "latest_release_at": "2026-12-30T11:19:13Z",
       "last_14d": {
         "clones": 29,
         "unique_cloners": 19,
@@ -856,7 +879,7 @@
       "stars": 1,
       "forks": 0,
       "releases_count": 1,
-      "release_downloads": 6,
+      "release_downloads": 7,
       "latest_release_at": "2026-08-04T16:18:18Z",
       "last_14d": {
         "clones": 26,
@@ -917,7 +940,7 @@
       "stars": 0,
       "forks": 0,
       "releases_count": 1,
-      "release_downloads": 5,
+      "release_downloads": 6,
       "latest_release_at": "2026-09-08T23:53:21Z",
       "last_14d": {
         "clones": 29,
@@ -1031,7 +1054,7 @@
       "stars": 1,
       "forks": 0,
       "releases_count": 1,
-      "release_downloads": 3,
+      "release_downloads": 4,
       "latest_release_at": "2026-08-20T10:50:12Z",
       "last_14d": {
         "clones": 9,
@@ -1088,7 +1111,7 @@
       "stars": 1,
       "forks": 0,
       "releases_count": 1,
-      "release_downloads": 6,
+      "release_downloads": 7,
       "latest_release_at": "2026-10-10T10:08:30Z",
       "last_14d": {
         "clones": 21,
@@ -1434,10 +1457,10 @@
       "language": "C++",
       "fork": false,
       "archived": false,
-      "stars": 14,
+      "stars": 15,
       "forks": 0,
       "releases_count": 3,
-      "release_downloads": 435,
+      "release_downloads": 461,
       "latest_release_at": "2026-12-29T19:06:03Z",
       "last_14d": {
         "clones": 1033,
@@ -1684,7 +1707,7 @@
       "stars": 2,
       "forks": 0,
       "releases_count": 2,
-      "release_downloads": 3,
+      "release_downloads": 4,
       "latest_release_at": "2026-12-29T18:44:39Z",
       "last_14d": {
         "clones": 47,
@@ -2101,6 +2124,29 @@
           "uniques": 14
         }
       },
+      "views_daily": {}
+    },
+    "winget-pkgs": {
+      "html_url": "https://github.com/tiadiff/winget-pkgs",
+      "language": null,
+      "fork": true,
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "releases_count": 0,
+      "release_downloads": 0,
+      "latest_release_at": null,
+      "last_14d": {
+        "clones": 0,
+        "unique_cloners": 0,
+        "views": 0
+      },
+      "totals": {
+        "clones": 0,
+        "unique_cloners": 0,
+        "views": 0
+      },
+      "clones_daily": {},
       "views_daily": {}
     },
     "YouTube-mp3-4-Downloader": {
