@@ -57,7 +57,7 @@
     <path d="M6 1.75v6.25M3.5 5.6 6 8.1l2.5-2.5M2 10.25h8"/>
   </g>
   <text x="55" y="98" class="tile-label">Release Downloads</text>
-  <text x="38" y="125" class="tile-value" fill="#1a7f37">1,899</text>
+  <text x="38" y="125" class="tile-value" fill="#1a7f37">1,909</text>
   <text x="38" y="142" class="tile-sub">27 repos with downloads</text>
   <rect x="230" y="62" width="194" height="90" rx="9" fill="#f6f8fa" stroke="#d8dee4" stroke-width="1"/>
   <rect x="244" y="74" width="22" height="3" rx="1.5" fill="#0969da"/>
@@ -129,7 +129,7 @@
   <text x="52" y="242" class="repo-name">librecodecs-HEVC_HEIC_AV1…</text>
   <rect x="234" y="233.5" width="64" height="8" rx="4" fill="#eaeef2"/>
   <rect x="234" y="233.5" width="64" height="8" rx="4" fill="url(#greenGrad)"/>
-  <text x="367" y="242" text-anchor="middle" class="col-green">1,379</text>
+  <text x="367" y="242" text-anchor="middle" class="col-green">1,389</text>
   <text x="469" y="242" text-anchor="middle" class="col-cyan">1,385</text>
   <text x="562" y="242" text-anchor="middle" class="col-blue">301</text>
   <text x="658" y="242" text-anchor="middle" class="col-purple">3</text>
@@ -397,6 +397,6 @@
   <text x="836" y="922" text-anchor="end" class="col-date">10th October 2026</text>
   </g>
 
-  <text x="24" y="961" class="footnote">18 apps · 1,863 release downloads · Log scale</text>
-  <text x="836" y="961" text-anchor="end" class="footnote">Updated 31st December 2026 · 15:40 GMT+1</text>
+  <text x="24" y="961" class="footnote">18 apps · 1,873 release downloads · Log scale</text>
+  <text x="836" y="961" text-anchor="end" class="footnote">Updated 31st December 2026 · 15:42 GMT+1</text>
 </svg>
