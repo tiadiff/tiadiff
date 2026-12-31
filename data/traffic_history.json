@@ -6,7 +6,7 @@
     "victory-nvidia-lowstutter"
   ],
   "tracking_since": "2026-12-12",
-  "last_updated": "2026-12-31T06:42:19Z",
+  "last_updated": "2026-12-31T08:42:15Z",
   "summary": {
     "public_repos": 38,
     "total_clones": 2917,
@@ -15,8 +15,8 @@
     "unique_cloners_14d": 1299,
     "total_views": 427,
     "views_14d": 396,
-    "release_downloads": 1151,
-    "stars": 33,
+    "release_downloads": 1327,
+    "stars": 40,
     "forks": 2,
     "private_repos": 56
   },
@@ -874,7 +874,7 @@
       "stars": 0,
       "forks": 0,
       "releases_count": 1,
-      "release_downloads": 8,
+      "release_downloads": 9,
       "latest_release_at": "2026-12-29T14:06:36Z",
       "last_14d": {
         "clones": 66,
@@ -1033,7 +1033,7 @@
       "stars": 1,
       "forks": 0,
       "releases_count": 1,
-      "release_downloads": 49,
+      "release_downloads": 50,
       "latest_release_at": "2026-02-23T12:13:48Z",
       "last_14d": {
         "clones": 18,
@@ -1513,10 +1513,10 @@
       "language": "C++",
       "fork": false,
       "archived": false,
-      "stars": 16,
+      "stars": 22,
       "forks": 0,
       "releases_count": 3,
-      "release_downloads": 649,
+      "release_downloads": 820,
       "latest_release_at": "2026-12-29T19:06:03Z",
       "last_14d": {
         "clones": 1033,
@@ -1643,10 +1643,10 @@
       "language": "Swift",
       "fork": false,
       "archived": false,
-      "stars": 3,
+      "stars": 4,
       "forks": 1,
       "releases_count": 1,
-      "release_downloads": 89,
+      "release_downloads": 91,
       "latest_release_at": "2026-02-04T22:19:03Z",
       "last_14d": {
         "clones": 37,
@@ -1775,7 +1775,7 @@
       "stars": 2,
       "forks": 0,
       "releases_count": 2,
-      "release_downloads": 4,
+      "release_downloads": 5,
       "latest_release_at": "2026-12-29T18:44:39Z",
       "last_14d": {
         "clones": 47,
