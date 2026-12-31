@@ -40,6 +40,8 @@ DEFAULT_EXCLUDE_REPOS = "tiadiff,VIctory-NVIDIA-LowStutter"
 MAX_RETRIES = 3
 REQUEST_TIMEOUT = 30
 FETCH_WORKERS = 6
+FEATURED_COUNT = 6
+ALWAYS_EXCLUDED = frozenset(DEFAULT_EXCLUDE_REPOS.casefold().split(","))
 
 ITALIAN_MONTHS = (
     "",
@@ -141,8 +143,11 @@ def _parse_next_link(link_header: str | None) -> str | None:
     return None
 
 
-def github_get(url: str, token: str) -> tuple[Any, dict[str, str]]:
-    """Perform an authenticated GET request against the GitHub REST API."""
+def github_get(
+    url: str, token: str, *, query: dict[str, Any] | None = None,
+) -> tuple[Any, dict[str, str]]:
+    """Perform a REST read or a read-only GitHub GraphQL query."""
+    request_body = json.dumps(query).encode("utf-8") if query is not None else None
     headers = {
         "Accept": "application/vnd.github+json",
         "X-GitHub-Api-Version": API_VERSION,
@@ -150,9 +155,11 @@ def github_get(url: str, token: str) -> tuple[Any, dict[str, str]]:
         "Authorization": f"Bearer {token}",
     }
 
+    if request_body is not None:
+        headers["Content-Type"] = "application/json"
     last_error: Exception | None = None
     for attempt in range(1, MAX_RETRIES + 1):
-        req = urllib.request.Request(url, headers=headers, method="GET")
+        req = urllib.request.Request(url, headers=headers, data=request_body)
         try:
             with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT) as resp:
                 resp_headers = {k.lower(): v for k, v in resp.headers.items()}
@@ -196,6 +203,25 @@ def github_get_paginated(url: str, token: str) -> list[Any]:
     return results
 
 
+def fetch_profile_pins(username: str, token: str) -> set[str]:
+    """Only read GitHub's real pins. Abort rather than publish duplicates on an API error."""
+    request = {
+        "query": """query ProfilePins($login: String!) {
+            user(login: $login) {
+                pinnedItems(first: 6, types: [REPOSITORY]) {
+                    nodes { ... on Repository { nameWithOwner } }
+                }
+            }
+        }""",
+        "variables": {"login": username},
+    }
+    payload, _ = github_get(f"{API_BASE}/graphql", token, query=request)
+    if not payload or payload.get("errors"):
+        raise RuntimeError("Profile pins are unavailable; the published card is unchanged.")
+    nodes = payload["data"]["user"]["pinnedItems"]["nodes"]
+    return {node["nameWithOwner"].casefold() for node in nodes}
+
+
 def fetch_public_repos(username: str, token: str, exclude_repos: set[str]) -> list[dict[str, Any]]:
     """Return all active public repositories owned by username, minus exclusions."""
     query = urllib.parse.urlencode({"type": "owner", "per_page": 100, "sort": "full_name"})
@@ -204,13 +230,13 @@ def fetch_public_repos(username: str, token: str, exclude_repos: set[str]) -> li
 
     public_repos: list[dict[str, Any]] = []
     for repo in raw_repos:
-        if repo.get("private", False) or repo.get("disabled", False):
+        if repo.get("private") is not False or repo.get("disabled", False):
             continue
         owner_login = (repo.get("owner") or {}).get("login", "")
         if owner_login.lower() != username.lower():
             continue
         name = repo.get("name", "")
-        if not name or name.lower() in exclude_repos:
+        if not name or name.casefold() in exclude_repos or name.casefold() in ALWAYS_EXCLUDED:
             continue
         public_repos.append(repo)
 
@@ -242,12 +268,10 @@ def fetch_release_downloads(owner: str, repo_name: str, token: str) -> tuple[int
         f"{API_BASE}/repos/{urllib.parse.quote(owner)}/"
         f"{urllib.parse.quote(repo_name)}/releases?per_page=100"
     )
-    releases = github_get_paginated(url, token)
+    releases = [r for r in github_get_paginated(url, token) if not r.get("draft")]
     downloads = 0
     latest_release_at: str | None = None
     for release in releases:
-        if release.get("draft", False):
-            continue
         ts = release.get("published_at") or release.get("created_at")
         if ts and (latest_release_at is None or str(ts) > latest_release_at):
             latest_release_at = str(ts)
@@ -559,51 +583,52 @@ def render_overview_svg(
     top_downloads: list[dict[str, Any]],
     updated_at_svg: str,
     repos_with_downloads_count: int,
-    cloned_repos_count: int,
-    visited_repos_count: int,
-    top_limit: int = 8,
+    top_limit: int = FEATURED_COUNT,
     icons_dir: Path | None = None,
+    tracking_since: str = "",
 ) -> str:
     """Render a single unified, duplicate-free Public Repository Stats SVG card."""
     t = THEMES[theme_name]
     rows = top_downloads[:top_limit]
     max_dl = max((r["release_downloads"] for r in rows), default=1) or 1
 
-    row_pitch = 34
+    row_pitch = 40
     header_y = 192
-    first_row_y = 227
+    first_row_y = 242
     last_row_y = first_row_y + max(len(rows) - 1, 0) * row_pitch
-    footer_y = last_row_y + 32
+    footer_y = last_row_y + 39
     height = footer_y + 20
 
+    start = datetime.fromisoformat(tracking_since).strftime("%d %b %Y") if tracking_since else ""
+    since = f"SINCE {start.upper()}" if start else "TRACKED"
     tiles = [
         (
             "Release Downloads",
             "ALL-TIME",
             format_int(summary["release_downloads"]),
-            f"Across {format_int(repos_with_downloads_count)} repos with releases",
+            f"{format_int(repos_with_downloads_count)} repos with downloads",
             t["accent_green"],
             "download",
         ),
         (
-            "Unique Cloners",
-            "ALL-TIME",
-            format_int(summary["total_unique_cloners"]),
-            f"{format_int(summary['total_clones'])} total clones · {format_int(cloned_repos_count)} repos",
+            "Git Clones",
+            since,
+            format_int(summary["total_clones"]),
+            f"{format_int(summary['clones_14d'])} in the last 14 days",
             t["accent_blue"],
-            "person",
+            "clones",
         ),
         (
             "Page Views",
-            "ALL-TIME",
+            since,
             format_int(summary["total_views"]),
-            f"Across {format_int(visited_repos_count)} visited repos",
+            f"{format_int(summary['views_14d'])} in the last 14 days",
             t["accent_purple"],
             "eye",
         ),
         (
             "Stars",
-            "ALL-TIME",
+            "TOTAL",
             format_int(summary["stars"]),
             f"Across {format_int(summary['public_repos'])} public repos",
             t["accent_amber"],
@@ -617,8 +642,8 @@ def render_overview_svg(
         ty = 62
         if icon_kind == "download":
             icon_svg = _svg_icon_download(tx + 14, ty + 25.5, accent, 12.5)
-        elif icon_kind == "person":
-            icon_svg = _svg_icon_person(tx + 14, ty + 25.5, accent, 12.5)
+        elif icon_kind == "clones":
+            icon_svg = _svg_icon_clones(tx + 14, ty + 25.5, accent, 12.5)
         elif icon_kind == "eye":
             icon_svg = _svg_icon_eye(tx + 14, ty + 25.5, accent, 12.5)
         else:
@@ -634,91 +659,61 @@ def render_overview_svg(
             f'  <text x="{tx + 14}" y="{ty + 80}" class="tile-sub">{svg_escape(caption)}</text>'
         )
 
-    # Keep the header, icon and value in the same reading order in each theme.
-    # Each metric carries its label, data key, accent, icon and offset from the right edge.
-    cloners = ("UNIQUE CLONERS", "total_unique_cloners", "blue", _svg_icon_person, 52)
-    releases = ("RELEASES", "releases_count", "purple", _svg_icon_tag, 38)
-    if theme_name == "dark":
-        metric_columns = ((550, releases), (666, cloners))
-    else:
-        metric_columns = ((584, cloners), (666, releases))
-    metric_headers = "\n".join(
-        f'  <text x="{x}" y="{header_y}" text-anchor="end" class="col-head">{label}</text>'
-        for x, (label, *_) in metric_columns
-    )
-
+    # Adjacent columns use one comparable period. Never sum daily uniques.
+    # The long-term download counter is the sum of public release asset counters.
+    columns = [
+        (367, "Release downloads", "ALL TIME", "release_downloads", "green", _svg_icon_download, 63),
+        (469, "Clones", "14 DAYS", "clones_14d", "cyan", _svg_icon_clones, 30),
+        (562, "Unique cloners", "14 DAYS", "unique_cloners_14d", "blue", _svg_icon_person, 50),
+        (658, "Releases", "ALL TIME", "releases_count", "purple", _svg_icon_tag, 31),
+    ]
+    headers = []
+    for x, label, window, _, color, icon, offset in columns:
+        headers.append(icon(x - offset, header_y - 11, t[f"accent_{color}"], 13))
+        headers.append(
+            f'  <text x="{x + 9}" y="{header_y}" text-anchor="middle" class="metric">{label}</text>\n'
+            f'  <text x="{x}" y="{header_y + 16}" text-anchor="middle" class="col-head">{window}</text>'
+        )
+    metric_headers = "\n".join(headers)
     icon_defs: list[str] = []
     row_chunks: list[str] = []
     for idx, repo in enumerate(rows):
         ry = first_row_y + idx * row_pitch
         name_label = truncate_text(repo["name"], 26)
-        bar_w = bar_width(repo["release_downloads"], max_dl, 82)
-
-        dl_str = format_int(repo["release_downloads"])
-        total_clones_val = repo["total_clones"]
-        total_clones_str = format_int(total_clones_val) if total_clones_val > 0 else "—"
-        total_clones_cls = "col-cyan" if total_clones_val > 0 else "col-zero"
-        total_clones_ico_color = t["accent_cyan"] if total_clones_val > 0 else t["text_muted"]
-
-        metric_cells: list[str] = []
-        for x, (_, field, color, icon, icon_offset) in metric_columns:
+        bar_w = bar_width(repo["release_downloads"], max_dl, 64)
+        cells = []
+        for x, _, _, field, color, _, _ in columns:
             value = repo[field]
-            display = format_int(value) if value > 0 else "—"
-            css_class = f"col-{color}" if value > 0 else "col-zero"
-            stroke = t[f"accent_{color}"] if value > 0 else t["text_muted"]
-            metric_cells.append(icon(x - icon_offset, ry - 10.5, stroke, 12))
-            metric_cells.append(
-                f'  <text x="{x}" y="{ry}" text-anchor="end" class="{css_class}">{svg_escape(display)}</text>'
+            display = format_int(value) if value is not None else "—"
+            style = f"col-{color}" if value else "col-zero"
+            cells.append(
+                f'  <text x="{x}" y="{ry}" text-anchor="middle" class="{style}">{display}</text>'
+            )
+        latest = format_extended_date(repo.get("latest_release_at"))
+        defs, app_icon = _render_repo_icon(repo["name"], idx, 24, ry - 14.5, icons_dir, t)
+        icon_defs.append(defs)
+        row_chunks.append(f'  <g><title>{svg_escape(repo["name"])}</title>')
+        row_chunks.append(app_icon)
+        row_chunks.append(f'  <text x="52" y="{ry}" class="repo-name">{svg_escape(name_label)}</text>')
+        row_chunks.append(
+            f'  <rect x="234" y="{ry - 8.5}" width="64" height="8" rx="4" fill="{t["track_bg"]}"/>'
+        )
+        if bar_w:
+            row_chunks.append(
+                f'  <rect x="234" y="{ry - 8.5}" width="{bar_w}" height="8" rx="4" fill="url(#greenGrad)"/>'
+            )
+        row_chunks.extend(cells)
+        row_chunks.append(f'  <text x="836" y="{ry}" text-anchor="end" class="col-date">{svg_escape(latest)}</text>')
+        row_chunks.append('  </g>')
+        if idx + 1 < len(rows):
+            row_chunks.append(
+                f'  <line x1="24" y1="{ry+15.5}" x2="836" y2="{ry+15.5}" stroke="{t["divider"]}"/>'
             )
 
-        latest_str = format_extended_date(repo.get("latest_release_at"))
-        latest_cls = "col-date" if latest_str != "—" else "col-zero"
-
-        defs_part, repo_icon_svg = _render_repo_icon(repo["name"], idx, 24, ry - 14.5, icons_dir, t)
-        icon_defs.append(defs_part)
-
-        divider = (
-            f'  <line x1="24" y1="{ry + 12.5}" x2="836" y2="{ry + 12.5}" stroke="{t["divider"]}" stroke-width="0.75"/>\n'
-            if idx < len(rows) - 1
-            else ""
-        )
-        bar_fill = (
-            f'  <rect x="234" y="{ry - 8.5}" width="{bar_w}" height="8" rx="4" fill="url(#greenGrad)"/>\n'
-            if bar_w > 0
-            else ""
-        )
-        row_chunks.append(
-            f"{repo_icon_svg}\n"
-            f'  <text x="52" y="{ry}" class="repo-name">{svg_escape(name_label)}</text>\n'
-            f'  <rect x="234" y="{ry - 8.5}" width="82" height="8" rx="4" fill="{t["track_bg"]}"/>\n'
-            f"{bar_fill}"
-            f"{_svg_icon_download(338, ry - 10.5, t['accent_green'], 12)}\n"
-            f'  <text x="392" y="{ry}" text-anchor="end" class="col-green">{svg_escape(dl_str)}</text>\n'
-            f"{_svg_icon_clones(420, ry - 10.5, total_clones_ico_color, 12)}\n"
-            f'  <text x="468" y="{ry}" text-anchor="end" class="{total_clones_cls}">{svg_escape(total_clones_str)}</text>\n'
-            f"{chr(10).join(metric_cells)}\n"
-            f"{_svg_icon_calendar(692, ry - 10.5, t['text_muted'], 12)}\n"
-            f'  <text x="709" y="{ry}" class="{latest_cls}">{svg_escape(latest_str)}</text>\n'
-            f"{divider}".rstrip("\n")
-        )
-
-    private_count = summary.get("private_repos")
-    if isinstance(private_count, int):
-        scope_right = (
-            f"{format_int(summary['public_repos'])} public repos · "
-            f"{format_int(private_count)} private excluded"
-        )
-    else:
-        scope_right = f"{format_int(summary['public_repos'])} public repos"
-
+    scope_right = f"{format_int(summary['public_repos'])} tracked public repositories"
     shown_dl = sum(r["release_downloads"] for r in rows)
-    total_dl = summary["release_downloads"]
-    share_pct = round((shown_dl / total_dl) * 100) if total_dl > 0 else 0
-    footer_left = (
-        f"Top {len(rows)} of {format_int(repos_with_downloads_count)} repos with releases · "
-        f"{format_int(shown_dl)} / {format_int(total_dl)} downloads ({share_pct}%)"
-    )
-    footer_right = f"Last updated {updated_at_svg}"
+    footer_left = f"{len(rows)} apps · {format_int(shown_dl)} release downloads · Log scale"
+    footer_right = f"Updated {updated_at_svg}"
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="860" height="{height}" viewBox="0 0 860 {height}" role="img" aria-label="Public Repository Stats">
   <defs>
@@ -732,16 +727,17 @@ def render_overview_svg(
       .meta {{ font: 500 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_muted']}; }}
       .footnote {{ font: 400 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_muted']}; }}
       .scope-tag {{ font: 600 9px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_muted']}; letter-spacing: 0.5px; }}
-      .tile-label {{ font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_secondary']}; }}
+      .tile-label {{ font: 600 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_secondary']}; }}
       .tile-value {{ font: 700 23px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-variant-numeric: tabular-nums; }}
       .tile-sub {{ font: 400 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_muted']}; }}
-      .section-kicker {{ font: 700 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_secondary']}; letter-spacing: 0.6px; }}
+      .section-kicker {{ font: 700 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_secondary']}; letter-spacing: 0.6px; }}
+      .metric {{ font: 600 11.8px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_secondary']}; }}
       .col-head {{ font: 700 9.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_muted']}; letter-spacing: 0.45px; }}
-      .repo-name {{ font: 600 11.8px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_primary']}; }}
-      .col-green {{ font: 700 12.2px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['accent_green']}; font-variant-numeric: tabular-nums; }}
-      .col-cyan {{ font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['accent_cyan']}; font-variant-numeric: tabular-nums; }}
-      .col-blue {{ font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['accent_blue']}; font-variant-numeric: tabular-nums; }}
-      .col-purple {{ font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['accent_purple']}; font-variant-numeric: tabular-nums; }}
+      .repo-name {{ font: 600 12.4px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_primary']}; }}
+      .col-green {{ font: 700 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['accent_green']}; font-variant-numeric: tabular-nums; }}
+      .col-cyan {{ font: 600 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['accent_cyan']}; font-variant-numeric: tabular-nums; }}
+      .col-blue {{ font: 600 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['accent_blue']}; font-variant-numeric: tabular-nums; }}
+      .col-purple {{ font: 600 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['accent_purple']}; font-variant-numeric: tabular-nums; }}
       .col-date {{ font: 500 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_secondary']}; font-variant-numeric: tabular-nums; }}
       .col-zero {{ font: 400 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: {t['text_muted']}; opacity: 0.45; }}
     </style>
@@ -756,13 +752,11 @@ def render_overview_svg(
 
   <line x1="24" y1="168" x2="836" y2="168" stroke="{t['divider']}" stroke-width="1"/>
 
-  <text x="24" y="{header_y}" class="section-kicker">MOST DOWNLOADED RELEASES</text>
-  <text x="275" y="{header_y}" text-anchor="middle" class="col-head">LOG SCALE</text>
-  <text x="392" y="{header_y}" text-anchor="end" class="col-head">DOWNLOADS</text>
-  <text x="468" y="{header_y}" text-anchor="end" class="col-head">CLONES</text>
+  <text x="24" y="{header_y+7}" class="section-kicker">FEATURED APPS</text>
 {metric_headers}
-  <text x="692" y="{header_y}" class="col-head">LATEST RELEASE</text>
-  <line x1="24" y1="{header_y + 10}" x2="836" y2="{header_y + 10}" stroke="{t['divider']}" stroke-width="0.75"/>
+{_svg_icon_calendar(742, header_y - 4, t['text_muted'], 13)}
+  <text x="836" y="{header_y + 7}" text-anchor="end" class="metric">Latest release</text>
+  <line x1="24" y1="{header_y + 26}" x2="836" y2="{header_y + 26}" stroke="{t['divider']}" stroke-width="0.75"/>
 
 {chr(10).join(row_chunks)}
 
@@ -779,7 +773,7 @@ def render_readme_stats(cache_bust: str) -> str:
             "<picture>",
             f'  <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-overview-dark{suffix}.svg">',
             f'  <source media="(prefers-color-scheme: light)" srcset="./assets/stats-overview-light{suffix}.svg">',
-            f'  <img alt="Public Repository Stats" src="./assets/stats-overview-light{suffix}.svg" width="100%">',
+            f'  <img alt="Public release downloads, Git clones, page views and stars. Featured apps list clones and unique cloners over 14 days." src="./assets/stats-overview-light{suffix}.svg" width="100%">',
             "</picture>",
         ]
     )
@@ -793,7 +787,9 @@ def update_readme_content(content: str, body: str) -> str:
     )
     if pattern.search(content):
         return pattern.sub(lambda _: replacement, content, count=1)
-    return f"{replacement}\n"
+    if STATS_START_MARKER in content or STATS_END_MARKER in content:
+        raise RuntimeError("Incomplete README markers. The profile was not changed.")
+    return content.rstrip() + ("\n\n" if content.strip() else "") + replacement + "\n"
 
 
 def _repo_unique_cloners(info: dict[str, Any]) -> tuple[int, int]:
@@ -879,13 +875,23 @@ def write_outputs(
     readme_path: Path,
     assets_dir: Path,
     dry_run: bool,
-    top_limit: int = 8,
+    top_limit: int = FEATURED_COUNT,
 ) -> None:
-    by_downloads, by_clones, by_views = build_ranked_lists(repos_data)
+    by_downloads, _, _ = build_ranked_lists(repos_data)
     dl_nonzero = [r for r in by_downloads if r["release_downloads"] > 0]
-    cloned_nonzero = [r for r in by_clones if r["total_unique_cloners"] > 0]
-    viewed_nonzero = [r for r in by_views if r["total_views"] > 0]
-    top_downloads = dl_nonzero[:top_limit] or by_downloads[:top_limit]
+    # The overview counts all tracked public projects, including pins. The six
+    # app rows must never duplicate the native profile pins or promote a fork.
+    eligible = [
+        row for row in by_downloads
+        if repos_data[row["name"]].get("pinned") is False
+        and not repos_data[row["name"]].get("fork")
+        and not repos_data[row["name"]].get("archived")
+        and row["releases_count"] > 0
+    ]
+    top_limit = min(FEATURED_COUNT, top_limit)
+    top_downloads = eligible[:top_limit]
+    if not top_downloads:
+        raise RuntimeError("No eligible app rows. Refresh GitHub pins before rendering.")
 
     icons_dir = assets_dir / "repo-icons"
     dark_svg = render_overview_svg(
@@ -894,10 +900,9 @@ def write_outputs(
         top_downloads,
         updated_at_svg,
         repos_with_downloads_count=len(dl_nonzero),
-        cloned_repos_count=len(cloned_nonzero),
-        visited_repos_count=len(viewed_nonzero),
         top_limit=top_limit,
         icons_dir=icons_dir,
+        tracking_since=tracking_since,
     )
     light_svg = render_overview_svg(
         "light",
@@ -905,10 +910,9 @@ def write_outputs(
         top_downloads,
         updated_at_svg,
         repos_with_downloads_count=len(dl_nonzero),
-        cloned_repos_count=len(cloned_nonzero),
-        visited_repos_count=len(viewed_nonzero),
         top_limit=top_limit,
         icons_dir=icons_dir,
+        tracking_since=tracking_since,
     )
 
     cache_bust = hashlib.sha256(dark_svg.encode("utf-8")).hexdigest()[:8]
@@ -1043,7 +1047,7 @@ def collect_and_update(
     exclude_repos: set[str],
     data_path: Path,
     readme_path: Path,
-    top_limit: int = 8,
+    top_limit: int = FEATURED_COUNT,
     dry_run: bool = False,
     assets_dir: Path | None = None,
     progress_cb: Callable[[str], None] | None = None,
@@ -1055,6 +1059,8 @@ def collect_and_update(
     updated_at_svg, updated_at_readme = format_timestamps(now_utc)
     today_utc = now_utc.strftime("%Y-%m-%d")
 
+    exclude_repos = {name.casefold() for name in exclude_repos} | ALWAYS_EXCLUDED
+    pinned = fetch_profile_pins(username, token)
     repos = fetch_public_repos(username, token, exclude_repos)
     if not repos:
         raise RuntimeError(f"No public repositories found for user '{username}'.")
@@ -1084,6 +1090,7 @@ def collect_and_update(
     for name, entry, repo_earliest, ok_count, forbidden_count, warnings in results:
         for warn in warnings:
             print(warn, file=sys.stderr)
+        entry["pinned"] = f"{username}/{name}".casefold() in pinned
         updated_repos_data[name] = entry
         traffic_success_count += ok_count
         traffic_forbidden_count += forbidden_count
@@ -1153,7 +1160,7 @@ def render_from_history(
     readme_path: Path,
     assets_dir: Path,
     exclude_repos: set[str] | None = None,
-    top_limit: int = 8,
+    top_limit: int = FEATURED_COUNT,
 ) -> dict[str, Any]:
     """Re-render SVG cards and README.md directly from existing data/traffic_history.json."""
     history = load_history(data_path)
@@ -1169,7 +1176,8 @@ def render_from_history(
     repos_data = {
         name: info
         for name, info in raw_repos_data.items()
-        if name.lower() not in effective_excluded
+        if name.casefold() not in (effective_excluded | ALWAYS_EXCLUDED)
+        and not info.get("private") and not info.get("disabled")
     }
     history["excluded_repos"] = sorted(effective_excluded)
     history["repos"] = dict(sorted(repos_data.items(), key=lambda kv: kv[0].lower()))
@@ -1227,8 +1235,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--top",
         type=int,
-        default=int(os.environ.get("TOP_REPOS_LIMIT", "8")),
-        help="Number of repositories displayed in the SVG card (default: 8).",
+        default=int(os.environ.get("TOP_REPOS_LIMIT", str(FEATURED_COUNT))),
+        help="Number of repositories displayed in the SVG card (default: 6).",
     )
     parser.add_argument(
         "--data-file",
