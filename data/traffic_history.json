@@ -6,17 +6,17 @@
     "victory-nvidia-lowstutter"
   ],
   "tracking_since": "2026-12-12",
-  "last_updated": "2026-12-31T14:42:14Z",
+  "last_updated": "2026-12-31T18:42:17Z",
   "summary": {
-    "public_repos": 37,
+    "public_repos": 38,
     "total_clones": 4200,
     "clones_14d": 4130,
     "total_unique_cloners": 1915,
     "unique_cloners_14d": 1679,
     "total_views": 595,
     "views_14d": 562,
-    "release_downloads": 1909,
-    "stars": 62,
+    "release_downloads": 2123,
+    "stars": 66,
     "forks": 3,
     "private_repos": 57
   },
@@ -724,7 +724,7 @@
       "stars": 0,
       "forks": 0,
       "releases_count": 3,
-      "release_downloads": 3,
+      "release_downloads": 4,
       "latest_release_at": "2026-01-29T00:28:14Z",
       "last_14d": {
         "clones": 71,
@@ -1613,10 +1613,10 @@
       "language": "C++",
       "fork": false,
       "archived": false,
-      "stars": 44,
+      "stars": 48,
       "forks": 1,
       "releases_count": 3,
-      "release_downloads": 1389,
+      "release_downloads": 1586,
       "latest_release_at": "2026-12-29T19:06:03Z",
       "last_14d": {
         "clones": 1385,
@@ -2033,6 +2033,29 @@
         }
       }
     },
+    "remove-shortcut-suffix": {
+      "html_url": "https://github.com/tiadiff/remove-shortcut-suffix",
+      "language": "PowerShell",
+      "fork": false,
+      "archived": false,
+      "stars": 0,
+      "forks": 0,
+      "releases_count": 1,
+      "release_downloads": 3,
+      "latest_release_at": "2026-12-31T17:45:01Z",
+      "last_14d": {
+        "clones": 0,
+        "unique_cloners": 0,
+        "views": 0
+      },
+      "totals": {
+        "clones": 0,
+        "unique_cloners": 0,
+        "views": 0
+      },
+      "clones_daily": {},
+      "views_daily": {}
+    },
     "SPARKX-i7-CFS-Nano-CAD-Files": {
       "html_url": "https://github.com/tiadiff/SPARKX-i7-CFS-Nano-CAD-Files",
       "language": null,
@@ -2390,9 +2413,9 @@
       "archived": false,
       "stars": 1,
       "forks": 0,
-      "releases_count": 2,
-      "release_downloads": 16,
-      "latest_release_at": "2026-12-31T14:16:24Z",
+      "releases_count": 4,
+      "release_downloads": 29,
+      "latest_release_at": "2026-12-31T18:14:38Z",
       "last_14d": {
         "clones": 26,
         "unique_cloners": 19,
