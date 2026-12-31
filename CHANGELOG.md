@@ -3,6 +3,7 @@
 ## 2026-12-31
 
 ### Changed
+- Expanded the featured apps table from 6 to 18 repositories ranked by release downloads and removed the rule that hid repositories pinned on the profile. The local cron runner now uses the same row limit as the card.
 - Switched download bars from square-root to logarithmic scaling in both themes so smaller repositories are easier to compare with the leader. The counts and ranking are unchanged.
 
 ## 2026-12-29

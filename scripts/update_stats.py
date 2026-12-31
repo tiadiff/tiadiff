@@ -40,7 +40,7 @@ DEFAULT_EXCLUDE_REPOS = "tiadiff,VIctory-NVIDIA-LowStutter"
 MAX_RETRIES = 3
 REQUEST_TIMEOUT = 30
 FETCH_WORKERS = 6
-FEATURED_COUNT = 6
+FEATURED_COUNT = 18
 ALWAYS_EXCLUDED = frozenset(DEFAULT_EXCLUDE_REPOS.casefold().split(","))
 
 ITALIAN_MONTHS = (
@@ -143,11 +143,8 @@ def _parse_next_link(link_header: str | None) -> str | None:
     return None
 
 
-def github_get(
-    url: str, token: str, *, query: dict[str, Any] | None = None,
-) -> tuple[Any, dict[str, str]]:
-    """Perform a REST read or a read-only GitHub GraphQL query."""
-    request_body = json.dumps(query).encode("utf-8") if query is not None else None
+def github_get(url: str, token: str) -> tuple[Any, dict[str, str]]:
+    """Perform an authenticated GET request against the GitHub REST API."""
     headers = {
         "Accept": "application/vnd.github+json",
         "X-GitHub-Api-Version": API_VERSION,
@@ -155,11 +152,9 @@ def github_get(
         "Authorization": f"Bearer {token}",
     }
 
-    if request_body is not None:
-        headers["Content-Type"] = "application/json"
     last_error: Exception | None = None
     for attempt in range(1, MAX_RETRIES + 1):
-        req = urllib.request.Request(url, headers=headers, data=request_body)
+        req = urllib.request.Request(url, headers=headers, method="GET")
         try:
             with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT) as resp:
                 resp_headers = {k.lower(): v for k, v in resp.headers.items()}
@@ -201,25 +196,6 @@ def github_get_paginated(url: str, token: str) -> list[Any]:
             results.extend(page)
         next_url = _parse_next_link(headers.get("link"))
     return results
-
-
-def fetch_profile_pins(username: str, token: str) -> set[str]:
-    """Only read GitHub's real pins. Abort rather than publish duplicates on an API error."""
-    request = {
-        "query": """query ProfilePins($login: String!) {
-            user(login: $login) {
-                pinnedItems(first: 6, types: [REPOSITORY]) {
-                    nodes { ... on Repository { nameWithOwner } }
-                }
-            }
-        }""",
-        "variables": {"login": username},
-    }
-    payload, _ = github_get(f"{API_BASE}/graphql", token, query=request)
-    if not payload or payload.get("errors"):
-        raise RuntimeError("Profile pins are unavailable; the published card is unchanged.")
-    nodes = payload["data"]["user"]["pinnedItems"]["nodes"]
-    return {node["nameWithOwner"].casefold() for node in nodes}
 
 
 def fetch_public_repos(username: str, token: str, exclude_repos: set[str]) -> list[dict[str, Any]]:
@@ -879,19 +855,17 @@ def write_outputs(
 ) -> None:
     by_downloads, _, _ = build_ranked_lists(repos_data)
     dl_nonzero = [r for r in by_downloads if r["release_downloads"] > 0]
-    # The overview counts all tracked public projects, including pins. The six
-    # app rows must never duplicate the native profile pins or promote a fork.
+    # Rank every own app by release downloads, profile pins included. Never promote a fork.
     eligible = [
         row for row in by_downloads
-        if repos_data[row["name"]].get("pinned") is False
-        and not repos_data[row["name"]].get("fork")
+        if not repos_data[row["name"]].get("fork")
         and not repos_data[row["name"]].get("archived")
         and row["releases_count"] > 0
     ]
     top_limit = min(FEATURED_COUNT, top_limit)
     top_downloads = eligible[:top_limit]
     if not top_downloads:
-        raise RuntimeError("No eligible app rows. Refresh GitHub pins before rendering.")
+        raise RuntimeError("No eligible app rows: no tracked repository has a public release.")
 
     icons_dir = assets_dir / "repo-icons"
     dark_svg = render_overview_svg(
@@ -1060,7 +1034,6 @@ def collect_and_update(
     today_utc = now_utc.strftime("%Y-%m-%d")
 
     exclude_repos = {name.casefold() for name in exclude_repos} | ALWAYS_EXCLUDED
-    pinned = fetch_profile_pins(username, token)
     repos = fetch_public_repos(username, token, exclude_repos)
     if not repos:
         raise RuntimeError(f"No public repositories found for user '{username}'.")
@@ -1090,7 +1063,6 @@ def collect_and_update(
     for name, entry, repo_earliest, ok_count, forbidden_count, warnings in results:
         for warn in warnings:
             print(warn, file=sys.stderr)
-        entry["pinned"] = f"{username}/{name}".casefold() in pinned
         updated_repos_data[name] = entry
         traffic_success_count += ok_count
         traffic_forbidden_count += forbidden_count
@@ -1236,7 +1208,7 @@ def parse_args() -> argparse.Namespace:
         "--top",
         type=int,
         default=int(os.environ.get("TOP_REPOS_LIMIT", str(FEATURED_COUNT))),
-        help="Number of repositories displayed in the SVG card (default: 6).",
+        help=f"Number of repositories displayed in the SVG card (default: {FEATURED_COUNT}).",
     )
     parser.add_argument(
         "--data-file",
