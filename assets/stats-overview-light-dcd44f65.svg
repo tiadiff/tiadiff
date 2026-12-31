@@ -46,7 +46,7 @@
     <path d="M6 1.75v6.25M3.5 5.6 6 8.1l2.5-2.5M2 10.25h8"/>
   </g>
   <text x="55" y="98" class="tile-label">Release Downloads</text>
-  <text x="38" y="125" class="tile-value" fill="#1a7f37">1,518</text>
+  <text x="38" y="125" class="tile-value" fill="#1a7f37">1,568</text>
   <text x="38" y="142" class="tile-sub">Across 28 repos with releases</text>
   <rect x="230" y="62" width="194" height="90" rx="9" fill="#f6f8fa" stroke="#d8dee4" stroke-width="1"/>
   <rect x="244" y="74" width="22" height="3" rx="1.5" fill="#0969da"/>
@@ -56,8 +56,8 @@
     <path d="M2.2 10.4c0-1.95 1.65-3.15 3.8-3.15s3.8 1.2 3.8 3.15"/>
   </g>
   <text x="261" y="98" class="tile-label">Unique Cloners</text>
-  <text x="244" y="125" class="tile-value" fill="#0969da">1,598</text>
-  <text x="244" y="142" class="tile-sub">3,177 total clones · 37 repos</text>
+  <text x="244" y="125" class="tile-value" fill="#0969da">1,934</text>
+  <text x="244" y="142" class="tile-sub">4,256 total clones · 37 repos</text>
   <rect x="436" y="62" width="194" height="90" rx="9" fill="#f6f8fa" stroke="#d8dee4" stroke-width="1"/>
   <rect x="450" y="74" width="22" height="3" rx="1.5" fill="#8250df"/>
   <text x="616" y="79" text-anchor="end" class="scope-tag">ALL-TIME</text>
@@ -75,7 +75,7 @@
     <path d="m6 1.4 1.35 2.75 3.05.45-2.2 2.15.52 3.05L6 8.35 3.28 9.8l.52-3.05-2.2-2.15 3.05-.45L6 1.4Z"/>
   </g>
   <text x="673" y="98" class="tile-label">Stars</text>
-  <text x="656" y="125" class="tile-value" fill="#9a6700">51</text>
+  <text x="656" y="125" class="tile-value" fill="#9a6700">54</text>
   <text x="656" y="142" class="tile-sub">Across 38 public repos</text>
 
   <line x1="24" y1="168" x2="836" y2="168" stroke="#e5e9ee" stroke-width="1"/>
@@ -98,17 +98,17 @@
   <g transform="translate(338.0,216.5) scale(1.000)" fill="none" stroke="#1a7f37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
     <path d="M6 1.75v6.25M3.5 5.6 6 8.1l2.5-2.5M2 10.25h8"/>
   </g>
-  <text x="392" y="227" text-anchor="end" class="col-green">1,005</text>
+  <text x="392" y="227" text-anchor="end" class="col-green">1,055</text>
   <g transform="translate(420.0,216.5) scale(1.000)" fill="none" stroke="#0e7c86" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
     <rect x="4.2" y="4.2" width="6.2" height="6.2" rx="1.2"/>
     <path d="M2.8 7.8H2.2a1 1 0 0 1-1-1V2.2a1 1 0 0 1 1-1h4.6a1 1 0 0 1 1 1v.6"/>
   </g>
-  <text x="468" y="227" text-anchor="end" class="col-cyan">1,033</text>
+  <text x="468" y="227" text-anchor="end" class="col-cyan">1,385</text>
   <g transform="translate(532.0,216.5) scale(1.000)" fill="none" stroke="#0969da" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="6" cy="3.8" r="2.1"/>
     <path d="M2.2 10.4c0-1.95 1.65-3.15 3.8-3.15s3.8 1.2 3.8 3.15"/>
   </g>
-  <text x="584" y="227" text-anchor="end" class="col-blue">291</text>
+  <text x="584" y="227" text-anchor="end" class="col-blue">362</text>
   <g transform="translate(628.0,216.5) scale(1.000)" fill="none" stroke="#8250df" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
     <path d="M2 5.9V2.8a.8.8 0 0 1 .8-.8h3.1l4.15 4.15a.8.8 0 0 1 0 1.13L7.28 10.05a.8.8 0 0 1-1.13 0L2 5.9Z"/>
     <circle cx="4.4" cy="4.4" r="0.65" fill="#8250df" stroke="none"/>
@@ -127,7 +127,7 @@
   </g>
   <text x="52" y="261" class="repo-name">GBA-Emulator-HelpWanted</text>
   <rect x="234" y="252.5" width="82" height="8" rx="4" fill="#eaeef2"/>
-  <rect x="234" y="252.5" width="54" height="8" rx="4" fill="url(#greenGrad)"/>
+  <rect x="234" y="252.5" width="53" height="8" rx="4" fill="url(#greenGrad)"/>
   <g transform="translate(338.0,250.5) scale(1.000)" fill="none" stroke="#1a7f37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
     <path d="M6 1.75v6.25M3.5 5.6 6 8.1l2.5-2.5M2 10.25h8"/>
   </g>
@@ -136,12 +136,12 @@
     <rect x="4.2" y="4.2" width="6.2" height="6.2" rx="1.2"/>
     <path d="M2.8 7.8H2.2a1 1 0 0 1-1-1V2.2a1 1 0 0 1 1-1h4.6a1 1 0 0 1 1 1v.6"/>
   </g>
-  <text x="468" y="261" text-anchor="end" class="col-cyan">132</text>
+  <text x="468" y="261" text-anchor="end" class="col-cyan">395</text>
   <g transform="translate(532.0,250.5) scale(1.000)" fill="none" stroke="#0969da" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="6" cy="3.8" r="2.1"/>
     <path d="M2.2 10.4c0-1.95 1.65-3.15 3.8-3.15s3.8 1.2 3.8 3.15"/>
   </g>
-  <text x="584" y="261" text-anchor="end" class="col-blue">66</text>
+  <text x="584" y="261" text-anchor="end" class="col-blue">152</text>
   <g transform="translate(628.0,250.5) scale(1.000)" fill="none" stroke="#8250df" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
     <path d="M2 5.9V2.8a.8.8 0 0 1 .8-.8h3.1l4.15 4.15a.8.8 0 0 1 0 1.13L7.28 10.05a.8.8 0 0 1-1.13 0L2 5.9Z"/>
     <circle cx="4.4" cy="4.4" r="0.65" fill="#8250df" stroke="none"/>
@@ -160,7 +160,7 @@
   </g>
   <text x="52" y="295" class="repo-name">MacTorrent</text>
   <rect x="234" y="286.5" width="82" height="8" rx="4" fill="#eaeef2"/>
-  <rect x="234" y="286.5" width="54" height="8" rx="4" fill="url(#greenGrad)"/>
+  <rect x="234" y="286.5" width="53" height="8" rx="4" fill="url(#greenGrad)"/>
   <g transform="translate(338.0,284.5) scale(1.000)" fill="none" stroke="#1a7f37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
     <path d="M6 1.75v6.25M3.5 5.6 6 8.1l2.5-2.5M2 10.25h8"/>
   </g>
@@ -194,7 +194,7 @@
   </g>
   <text x="52" y="329" class="repo-name">FrameInterpolation-macOS</text>
   <rect x="234" y="320.5" width="82" height="8" rx="4" fill="#eaeef2"/>
-  <rect x="234" y="320.5" width="47" height="8" rx="4" fill="url(#greenGrad)"/>
+  <rect x="234" y="320.5" width="46" height="8" rx="4" fill="url(#greenGrad)"/>
   <g transform="translate(338.0,318.5) scale(1.000)" fill="none" stroke="#1a7f37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
     <path d="M6 1.75v6.25M3.5 5.6 6 8.1l2.5-2.5M2 10.25h8"/>
   </g>
@@ -203,12 +203,12 @@
     <rect x="4.2" y="4.2" width="6.2" height="6.2" rx="1.2"/>
     <path d="M2.8 7.8H2.2a1 1 0 0 1-1-1V2.2a1 1 0 0 1 1-1h4.6a1 1 0 0 1 1 1v.6"/>
   </g>
-  <text x="468" y="329" text-anchor="end" class="col-cyan">18</text>
+  <text x="468" y="329" text-anchor="end" class="col-cyan">21</text>
   <g transform="translate(532.0,318.5) scale(1.000)" fill="none" stroke="#0969da" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="6" cy="3.8" r="2.1"/>
     <path d="M2.2 10.4c0-1.95 1.65-3.15 3.8-3.15s3.8 1.2 3.8 3.15"/>
   </g>
-  <text x="584" y="329" text-anchor="end" class="col-blue">14</text>
+  <text x="584" y="329" text-anchor="end" class="col-blue">16</text>
   <g transform="translate(628.0,318.5) scale(1.000)" fill="none" stroke="#8250df" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
     <path d="M2 5.9V2.8a.8.8 0 0 1 .8-.8h3.1l4.15 4.15a.8.8 0 0 1 0 1.13L7.28 10.05a.8.8 0 0 1-1.13 0L2 5.9Z"/>
     <circle cx="4.4" cy="4.4" r="0.65" fill="#8250df" stroke="none"/>
@@ -234,12 +234,12 @@
     <rect x="4.2" y="4.2" width="6.2" height="6.2" rx="1.2"/>
     <path d="M2.8 7.8H2.2a1 1 0 0 1-1-1V2.2a1 1 0 0 1 1-1h4.6a1 1 0 0 1 1 1v.6"/>
   </g>
-  <text x="468" y="363" text-anchor="end" class="col-cyan">30</text>
+  <text x="468" y="363" text-anchor="end" class="col-cyan">57</text>
   <g transform="translate(532.0,352.5) scale(1.000)" fill="none" stroke="#0969da" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="6" cy="3.8" r="2.1"/>
     <path d="M2.2 10.4c0-1.95 1.65-3.15 3.8-3.15s3.8 1.2 3.8 3.15"/>
   </g>
-  <text x="584" y="363" text-anchor="end" class="col-blue">21</text>
+  <text x="584" y="363" text-anchor="end" class="col-blue">32</text>
   <g transform="translate(628.0,352.5) scale(1.000)" fill="none" stroke="#8250df" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
     <path d="M2 5.9V2.8a.8.8 0 0 1 .8-.8h3.1l4.15 4.15a.8.8 0 0 1 0 1.13L7.28 10.05a.8.8 0 0 1-1.13 0L2 5.9Z"/>
     <circle cx="4.4" cy="4.4" r="0.65" fill="#8250df" stroke="none"/>
@@ -265,12 +265,12 @@
     <rect x="4.2" y="4.2" width="6.2" height="6.2" rx="1.2"/>
     <path d="M2.8 7.8H2.2a1 1 0 0 1-1-1V2.2a1 1 0 0 1 1-1h4.6a1 1 0 0 1 1 1v.6"/>
   </g>
-  <text x="468" y="397" text-anchor="end" class="col-cyan">98</text>
+  <text x="468" y="397" text-anchor="end" class="col-cyan">124</text>
   <g transform="translate(532.0,386.5) scale(1.000)" fill="none" stroke="#0969da" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="6" cy="3.8" r="2.1"/>
     <path d="M2.2 10.4c0-1.95 1.65-3.15 3.8-3.15s3.8 1.2 3.8 3.15"/>
   </g>
-  <text x="584" y="397" text-anchor="end" class="col-blue">55</text>
+  <text x="584" y="397" text-anchor="end" class="col-blue">72</text>
   <g transform="translate(628.0,386.5) scale(1.000)" fill="none" stroke="#8250df" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
     <path d="M2 5.9V2.8a.8.8 0 0 1 .8-.8h3.1l4.15 4.15a.8.8 0 0 1 0 1.13L7.28 10.05a.8.8 0 0 1-1.13 0L2 5.9Z"/>
     <circle cx="4.4" cy="4.4" r="0.65" fill="#8250df" stroke="none"/>
@@ -287,7 +287,7 @@
   <rect x="24.25" y="416.75" width="19.5" height="19.5" rx="4.25" fill="none" stroke="#d8dee4" stroke-width="0.6" opacity="0.7"/>
   <text x="52" y="431" class="repo-name">Creality-PrintMelody</text>
   <rect x="234" y="422.5" width="82" height="8" rx="4" fill="#eaeef2"/>
-  <rect x="234" y="422.5" width="38" height="8" rx="4" fill="url(#greenGrad)"/>
+  <rect x="234" y="422.5" width="37" height="8" rx="4" fill="url(#greenGrad)"/>
   <g transform="translate(338.0,420.5) scale(1.000)" fill="none" stroke="#1a7f37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
     <path d="M6 1.75v6.25M3.5 5.6 6 8.1l2.5-2.5M2 10.25h8"/>
   </g>
@@ -320,7 +320,7 @@
   </g>
   <text x="52" y="465" class="repo-name">Ai-SceneExplainer</text>
   <rect x="234" y="456.5" width="82" height="8" rx="4" fill="#eaeef2"/>
-  <rect x="234" y="456.5" width="37" height="8" rx="4" fill="url(#greenGrad)"/>
+  <rect x="234" y="456.5" width="36" height="8" rx="4" fill="url(#greenGrad)"/>
   <g transform="translate(338.0,454.5) scale(1.000)" fill="none" stroke="#1a7f37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
     <path d="M6 1.75v6.25M3.5 5.6 6 8.1l2.5-2.5M2 10.25h8"/>
   </g>
@@ -346,6 +346,6 @@
   </g>
   <text x="709" y="465" class="col-date">28th September 2026</text>
 
-  <text x="24" y="497" class="footnote">Top 8 of 28 repos with releases · 1,355 / 1,518 downloads (89%)</text>
-  <text x="836" y="497" text-anchor="end" class="footnote">Last updated 31st December 2026 · 11:42 GMT+1</text>
+  <text x="24" y="497" class="footnote">Top 8 of 28 repos with releases · 1,405 / 1,568 downloads (90%)</text>
+  <text x="836" y="497" text-anchor="end" class="footnote">Last updated 31st December 2026 · 12:03 GMT+1</text>
 </svg>
