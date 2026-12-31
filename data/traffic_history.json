@@ -6,7 +6,7 @@
     "victory-nvidia-lowstutter"
   ],
   "tracking_since": "2026-12-12",
-  "last_updated": "2026-12-31T12:55:27Z",
+  "last_updated": "2026-12-31T14:40:13Z",
   "summary": {
     "public_repos": 37,
     "total_clones": 4200,
@@ -15,8 +15,8 @@
     "unique_cloners_14d": 1679,
     "total_views": 595,
     "views_14d": 562,
-    "release_downloads": 1749,
-    "stars": 61,
+    "release_downloads": 1899,
+    "stars": 62,
     "forks": 3,
     "private_repos": 57
   },
@@ -80,8 +80,7 @@
           "count": 2,
           "uniques": 2
         }
-      },
-      "pinned": false
+      }
     },
     "A10aPrintStudio": {
       "html_url": "https://github.com/tiadiff/A10aPrintStudio",
@@ -122,8 +121,7 @@
           "count": 1,
           "uniques": 1
         }
-      },
-      "pinned": false
+      }
     },
     "Ai-SceneExplainer": {
       "html_url": "https://github.com/tiadiff/Ai-SceneExplainer",
@@ -196,8 +194,7 @@
           "count": 3,
           "uniques": 2
         }
-      },
-      "pinned": false
+      }
     },
     "awesome-sparkx-i7": {
       "html_url": "https://github.com/tiadiff/awesome-sparkx-i7",
@@ -230,8 +227,7 @@
           "count": 1,
           "uniques": 1
         }
-      },
-      "pinned": false
+      }
     },
     "awesome-swift-macos-apps": {
       "html_url": "https://github.com/tiadiff/awesome-swift-macos-apps",
@@ -259,8 +255,7 @@
           "uniques": 7
         }
       },
-      "views_daily": {},
-      "pinned": false
+      "views_daily": {}
     },
     "Creality-Print-VisionAI": {
       "html_url": "https://github.com/tiadiff/Creality-Print-VisionAI",
@@ -324,8 +319,7 @@
           "uniques": 22
         }
       },
-      "views_daily": {},
-      "pinned": false
+      "views_daily": {}
     },
     "Creality-PrintMelody": {
       "html_url": "https://github.com/tiadiff/Creality-PrintMelody",
@@ -406,8 +400,7 @@
           "count": 1,
           "uniques": 1
         }
-      },
-      "pinned": false
+      }
     },
     "Creality-SparkX-CronoPrint": {
       "html_url": "https://github.com/tiadiff/Creality-SparkX-CronoPrint",
@@ -496,8 +489,7 @@
           "count": 1,
           "uniques": 1
         }
-      },
-      "pinned": false
+      }
     },
     "Creality-SparkX-Optimizer": {
       "html_url": "https://github.com/tiadiff/Creality-SparkX-Optimizer",
@@ -561,8 +553,7 @@
           "uniques": 12
         }
       },
-      "views_daily": {},
-      "pinned": false
+      "views_daily": {}
     },
     "Creality-SparkX-PenPlotter": {
       "html_url": "https://github.com/tiadiff/Creality-SparkX-PenPlotter",
@@ -651,8 +642,7 @@
           "count": 2,
           "uniques": 1
         }
-      },
-      "pinned": true
+      }
     },
     "creality-sparkx-widgety": {
       "html_url": "https://github.com/tiadiff/creality-sparkx-widgety",
@@ -724,8 +714,7 @@
           "uniques": 9
         }
       },
-      "views_daily": {},
-      "pinned": false
+      "views_daily": {}
     },
     "Crono-Copy": {
       "html_url": "https://github.com/tiadiff/Crono-Copy",
@@ -794,8 +783,7 @@
           "count": 1,
           "uniques": 1
         }
-      },
-      "pinned": false
+      }
     },
     "Crono-Copy-Windows": {
       "html_url": "https://github.com/tiadiff/Crono-Copy-Windows",
@@ -805,7 +793,7 @@
       "stars": 0,
       "forks": 0,
       "releases_count": 2,
-      "release_downloads": 17,
+      "release_downloads": 18,
       "latest_release_at": "2026-12-30T11:19:20Z",
       "last_14d": {
         "clones": 50,
@@ -868,8 +856,7 @@
           "count": 1,
           "uniques": 1
         }
-      },
-      "pinned": false
+      }
     },
     "DesktopStreamer": {
       "html_url": "https://github.com/tiadiff/DesktopStreamer",
@@ -966,8 +953,7 @@
           "count": 4,
           "uniques": 4
         }
-      },
-      "pinned": false
+      }
     },
     "Easy-VideoTrimmer": {
       "html_url": "https://github.com/tiadiff/Easy-VideoTrimmer",
@@ -1036,8 +1022,7 @@
           "count": 1,
           "uniques": 1
         }
-      },
-      "pinned": false
+      }
     },
     "Fast-SystemEqualizer": {
       "html_url": "https://github.com/tiadiff/Fast-SystemEqualizer",
@@ -1047,7 +1032,7 @@
       "stars": 0,
       "forks": 0,
       "releases_count": 1,
-      "release_downloads": 8,
+      "release_downloads": 9,
       "latest_release_at": "2026-09-08T23:53:21Z",
       "last_14d": {
         "clones": 64,
@@ -1102,8 +1087,7 @@
           "count": 1,
           "uniques": 1
         }
-      },
-      "pinned": false
+      }
     },
     "FrameInterpolation-macOS": {
       "html_url": "https://github.com/tiadiff/FrameInterpolation-macOS",
@@ -1172,8 +1156,7 @@
           "count": 2,
           "uniques": 1
         }
-      },
-      "pinned": false
+      }
     },
     "FreePDF": {
       "html_url": "https://github.com/tiadiff/FreePDF",
@@ -1183,7 +1166,7 @@
       "stars": 1,
       "forks": 0,
       "releases_count": 1,
-      "release_downloads": 5,
+      "release_downloads": 7,
       "latest_release_at": "2026-08-20T10:50:12Z",
       "last_14d": {
         "clones": 28,
@@ -1238,8 +1221,7 @@
           "count": 2,
           "uniques": 1
         }
-      },
-      "pinned": false
+      }
     },
     "GameBoy-Emulator": {
       "html_url": "https://github.com/tiadiff/GameBoy-Emulator",
@@ -1316,8 +1298,7 @@
           "count": 1,
           "uniques": 1
         }
-      },
-      "pinned": true
+      }
     },
     "GBA-Emulator-HelpWanted": {
       "html_url": "https://github.com/tiadiff/GBA-Emulator-HelpWanted",
@@ -1406,8 +1387,7 @@
           "count": 2,
           "uniques": 2
         }
-      },
-      "pinned": false
+      }
     },
     "Guitar-NeurAmpli": {
       "html_url": "https://github.com/tiadiff/Guitar-NeurAmpli",
@@ -1488,8 +1468,7 @@
           "count": 4,
           "uniques": 2
         }
-      },
-      "pinned": true
+      }
     },
     "IT_Deliveroo-Rider-P.IVA": {
       "html_url": "https://github.com/tiadiff/IT_Deliveroo-Rider-P.IVA",
@@ -1566,8 +1545,7 @@
           "count": 1,
           "uniques": 1
         }
-      },
-      "pinned": false
+      }
     },
     "IT_Deliveroo-Rider-PrestazioneOccasionale": {
       "html_url": "https://github.com/tiadiff/IT_Deliveroo-Rider-PrestazioneOccasionale",
@@ -1628,18 +1606,17 @@
           "count": 1,
           "uniques": 1
         }
-      },
-      "pinned": false
+      }
     },
     "librecodecs-HEVC_HEIC_AV1_MPEG2_DTS": {
       "html_url": "https://github.com/tiadiff/librecodecs-HEVC_HEIC_AV1_MPEG2_DTS",
       "language": "C++",
       "fork": false,
       "archived": false,
-      "stars": 43,
+      "stars": 44,
       "forks": 1,
       "releases_count": 3,
-      "release_downloads": 1240,
+      "release_downloads": 1379,
       "latest_release_at": "2026-12-29T19:06:03Z",
       "last_14d": {
         "clones": 1385,
@@ -1706,8 +1683,7 @@
           "count": 140,
           "uniques": 63
         }
-      },
-      "pinned": true
+      }
     },
     "livesub-ultra": {
       "html_url": "https://github.com/tiadiff/livesub-ultra",
@@ -1772,8 +1748,7 @@
           "count": 1,
           "uniques": 1
         }
-      },
-      "pinned": false
+      }
     },
     "MacTorrent": {
       "html_url": "https://github.com/tiadiff/MacTorrent",
@@ -1910,8 +1885,7 @@
           "count": 2,
           "uniques": 2
         }
-      },
-      "pinned": true
+      }
     },
     "Nintendo-DS-Emulator": {
       "html_url": "https://github.com/tiadiff/Nintendo-DS-Emulator",
@@ -1984,8 +1958,7 @@
           "count": 9,
           "uniques": 2
         }
-      },
-      "pinned": true
+      }
     },
     "Prolific-PL2303-USB-to-RS232-serial-adapters": {
       "html_url": "https://github.com/tiadiff/Prolific-PL2303-USB-to-RS232-serial-adapters",
@@ -2058,8 +2031,7 @@
           "count": 3,
           "uniques": 1
         }
-      },
-      "pinned": false
+      }
     },
     "SPARKX-i7-CFS-Nano-CAD-Files": {
       "html_url": "https://github.com/tiadiff/SPARKX-i7-CFS-Nano-CAD-Files",
@@ -2124,8 +2096,7 @@
           "count": 4,
           "uniques": 4
         }
-      },
-      "pinned": false
+      }
     },
     "Text-To-Speech-Opera-GX-Extension": {
       "html_url": "https://github.com/tiadiff/Text-To-Speech-Opera-GX-Extension",
@@ -2202,8 +2173,7 @@
           "count": 1,
           "uniques": 1
         }
-      },
-      "pinned": false
+      }
     },
     "tiadiff.github.io": {
       "html_url": "https://github.com/tiadiff/tiadiff.github.io",
@@ -2231,8 +2201,7 @@
           "uniques": 46
         }
       },
-      "views_daily": {},
-      "pinned": false
+      "views_daily": {}
     },
     "UserFingerPrint": {
       "html_url": "https://github.com/tiadiff/UserFingerPrint",
@@ -2292,8 +2261,7 @@
           "uniques": 7
         }
       },
-      "views_daily": {},
-      "pinned": false
+      "views_daily": {}
     },
     "vscode-cline-studio": {
       "html_url": "https://github.com/tiadiff/vscode-cline-studio",
@@ -2357,8 +2325,7 @@
           "uniques": 3
         }
       },
-      "views_daily": {},
-      "pinned": false
+      "views_daily": {}
     },
     "Windows-Use": {
       "html_url": "https://github.com/tiadiff/Windows-Use",
@@ -2414,8 +2381,7 @@
           "uniques": 3
         }
       },
-      "views_daily": {},
-      "pinned": false
+      "views_daily": {}
     },
     "WindowSFix": {
       "html_url": "https://github.com/tiadiff/WindowSFix",
@@ -2424,9 +2390,9 @@
       "archived": false,
       "stars": 1,
       "forks": 0,
-      "releases_count": 1,
-      "release_downloads": 9,
-      "latest_release_at": "2026-12-30T18:04:40Z",
+      "releases_count": 2,
+      "release_downloads": 16,
+      "latest_release_at": "2026-12-31T14:16:24Z",
       "last_14d": {
         "clones": 26,
         "unique_cloners": 19,
@@ -2443,8 +2409,7 @@
           "uniques": 19
         }
       },
-      "views_daily": {},
-      "pinned": false
+      "views_daily": {}
     },
     "winget-pkgs": {
       "html_url": "https://github.com/tiadiff/winget-pkgs",
@@ -2472,8 +2437,7 @@
           "uniques": 9
         }
       },
-      "views_daily": {},
-      "pinned": false
+      "views_daily": {}
     },
     "YouTube-mp3-4-Downloader": {
       "html_url": "https://github.com/tiadiff/YouTube-mp3-4-Downloader",
@@ -2525,8 +2489,7 @@
           "uniques": 2
         }
       },
-      "views_daily": {},
-      "pinned": false
+      "views_daily": {}
     }
   }
 }
