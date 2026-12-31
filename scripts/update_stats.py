@@ -377,11 +377,11 @@ def svg_escape(text: str) -> str:
 
 
 def bar_width(value: int, max_value: int, track_width: int) -> int:
-    """Compute a square-root scaled bar width so skewed top values do not squash smaller bars."""
-    if value <= 0 or max_value <= 0:
+    """Scale downloads logarithmically so one outlier doesn't dwarf the other bars."""
+    if value <= 0 or max_value <= 0 or track_width <= 0:
         return 0
-    ratio = math.sqrt(value / max_value)
-    return max(10, min(track_width, round(track_width * ratio)))
+    ratio = math.log1p(value) / math.log1p(max_value)
+    return min(track_width, max(10, round(track_width * ratio)))
 
 
 def format_extended_date(raw: str | None) -> str:
@@ -757,6 +757,7 @@ def render_overview_svg(
   <line x1="24" y1="168" x2="836" y2="168" stroke="{t['divider']}" stroke-width="1"/>
 
   <text x="24" y="{header_y}" class="section-kicker">MOST DOWNLOADED RELEASES</text>
+  <text x="275" y="{header_y}" text-anchor="middle" class="col-head">LOG SCALE</text>
   <text x="392" y="{header_y}" text-anchor="end" class="col-head">DOWNLOADS</text>
   <text x="468" y="{header_y}" text-anchor="end" class="col-head">CLONES</text>
 {metric_headers}

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-31
+
+### Changed
+- Switched download bars from square-root to logarithmic scaling in both themes so smaller repositories are easier to compare with the leader. The counts and ranking are unchanged.
+
 ## 2026-12-29
 
 ### Fixed
