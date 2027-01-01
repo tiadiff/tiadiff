@@ -6,7 +6,7 @@
     "victory-nvidia-lowstutter"
   ],
   "tracking_since": "2026-12-12",
-  "last_updated": "2027-01-01T20:42:14Z",
+  "last_updated": "2027-01-01T22:42:17Z",
   "summary": {
     "public_repos": 38,
     "total_clones": 6088,
@@ -15,8 +15,8 @@
     "unique_cloners_14d": 2077,
     "total_views": 994,
     "views_14d": 960,
-    "release_downloads": 3050,
-    "stars": 96,
+    "release_downloads": 3140,
+    "stars": 99,
     "forks": 3,
     "private_repos": 57
   },
@@ -138,9 +138,9 @@
       "archived": false,
       "stars": 0,
       "forks": 0,
-      "releases_count": 5,
-      "release_downloads": 36,
-      "latest_release_at": "2026-12-31T22:42:32Z",
+      "releases_count": 6,
+      "release_downloads": 29,
+      "latest_release_at": "2027-01-01T22:03:59Z",
       "last_14d": {
         "clones": 133,
         "unique_cloners": 64,
@@ -294,7 +294,7 @@
       "stars": 0,
       "forks": 0,
       "releases_count": 8,
-      "release_downloads": 31,
+      "release_downloads": 32,
       "latest_release_at": "2026-12-31T23:08:29Z",
       "last_14d": {
         "clones": 270,
@@ -854,7 +854,7 @@
       "stars": 0,
       "forks": 0,
       "releases_count": 3,
-      "release_downloads": 36,
+      "release_downloads": 38,
       "latest_release_at": "2027-01-01T12:40:08Z",
       "last_14d": {
         "clones": 55,
@@ -931,7 +931,7 @@
       "stars": 0,
       "forks": 0,
       "releases_count": 2,
-      "release_downloads": 46,
+      "release_downloads": 47,
       "latest_release_at": "2026-12-30T11:19:13Z",
       "last_14d": {
         "clones": 70,
@@ -1251,7 +1251,7 @@
       "stars": 1,
       "forks": 0,
       "releases_count": 2,
-      "release_downloads": 14,
+      "release_downloads": 15,
       "latest_release_at": "2026-12-31T21:28:42Z",
       "last_14d": {
         "clones": 39,
@@ -1324,7 +1324,7 @@
       "stars": 1,
       "forks": 0,
       "releases_count": 1,
-      "release_downloads": 10,
+      "release_downloads": 11,
       "latest_release_at": "2026-10-10T10:08:30Z",
       "last_14d": {
         "clones": 37,
@@ -1730,10 +1730,10 @@
       "language": "C++",
       "fork": false,
       "archived": false,
-      "stars": 77,
+      "stars": 80,
       "forks": 1,
       "releases_count": 3,
-      "release_downloads": 2354,
+      "release_downloads": 2444,
       "latest_release_at": "2026-12-29T19:06:03Z",
       "last_14d": {
         "clones": 1757,
@@ -2032,7 +2032,7 @@
       "stars": 2,
       "forks": 0,
       "releases_count": 2,
-      "release_downloads": 7,
+      "release_downloads": 8,
       "latest_release_at": "2026-12-29T18:44:39Z",
       "last_14d": {
         "clones": 55,
