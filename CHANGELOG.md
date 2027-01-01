@@ -1,5 +1,10 @@
 # Changelog
 
+## 2027-01-01
+
+### Added
+- Added `setup-cron-sito.bat` and `scripts/site_cron.py`, which keep https://tiadiff.github.io in line with the public repositories every chosen number of hours. New repositories get a card, a page and search data drafted from their README; new releases update the version and the files, or the whole page when the old texts no longer hold. Nothing is published unless the tests and checks of the site pass. The rules are in `sync.py`, in the repository of the site.
+
 ## 2026-12-31
 
 ### Changed
