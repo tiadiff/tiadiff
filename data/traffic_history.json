@@ -6,16 +6,16 @@
     "victory-nvidia-lowstutter"
   ],
   "tracking_since": "2026-12-12",
-  "last_updated": "2027-01-01T04:42:17Z",
+  "last_updated": "2027-01-01T06:42:17Z",
   "summary": {
     "public_repos": 38,
-    "total_clones": 4200,
-    "clones_14d": 4130,
-    "total_unique_cloners": 1915,
-    "unique_cloners_14d": 1679,
-    "total_views": 595,
-    "views_14d": 562,
-    "release_downloads": 2427,
+    "total_clones": 4226,
+    "clones_14d": 4156,
+    "total_unique_cloners": 1934,
+    "unique_cloners_14d": 1697,
+    "total_views": 598,
+    "views_14d": 565,
+    "release_downloads": 2452,
     "stars": 71,
     "forks": 3,
     "private_repos": 57
@@ -93,13 +93,13 @@
       "release_downloads": 15,
       "latest_release_at": "2026-12-28T15:40:04Z",
       "last_14d": {
-        "clones": 65,
-        "unique_cloners": 42,
+        "clones": 69,
+        "unique_cloners": 45,
         "views": 1
       },
       "totals": {
-        "clones": 65,
-        "unique_cloners": 44,
+        "clones": 69,
+        "unique_cloners": 48,
         "views": 1
       },
       "clones_daily": {
@@ -114,6 +114,10 @@
         "2026-12-30": {
           "count": 11,
           "uniques": 6
+        },
+        "2026-12-31": {
+          "count": 4,
+          "uniques": 4
         }
       },
       "views_daily": {
@@ -207,24 +211,32 @@
       "release_downloads": 0,
       "latest_release_at": null,
       "last_14d": {
-        "clones": 35,
-        "unique_cloners": 26,
-        "views": 1
+        "clones": 57,
+        "unique_cloners": 41,
+        "views": 4
       },
       "totals": {
-        "clones": 35,
-        "unique_cloners": 26,
-        "views": 1
+        "clones": 57,
+        "unique_cloners": 41,
+        "views": 4
       },
       "clones_daily": {
         "2026-12-30": {
           "count": 35,
           "uniques": 26
+        },
+        "2026-12-31": {
+          "count": 22,
+          "uniques": 15
         }
       },
       "views_daily": {
         "2026-12-30": {
           "count": 1,
+          "uniques": 1
+        },
+        "2026-12-31": {
+          "count": 3,
           "uniques": 1
         }
       }
@@ -793,7 +805,7 @@
       "stars": 0,
       "forks": 0,
       "releases_count": 2,
-      "release_downloads": 21,
+      "release_downloads": 22,
       "latest_release_at": "2026-12-30T11:19:20Z",
       "last_14d": {
         "clones": 50,
@@ -1616,7 +1628,7 @@
       "stars": 52,
       "forks": 1,
       "releases_count": 3,
-      "release_downloads": 1778,
+      "release_downloads": 1802,
       "latest_release_at": "2026-12-29T19:06:03Z",
       "last_14d": {
         "clones": 1385,
