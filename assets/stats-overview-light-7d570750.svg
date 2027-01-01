@@ -57,7 +57,7 @@
     <path d="M6 1.75v6.25M3.5 5.6 6 8.1l2.5-2.5M2 10.25h8"/>
   </g>
   <text x="55" y="98" class="tile-label">Release Downloads</text>
-  <text x="38" y="125" class="tile-value" fill="#1a7f37">2,806</text>
+  <text x="38" y="125" class="tile-value" fill="#1a7f37">2,920</text>
   <text x="38" y="142" class="tile-sub">28 repos with downloads</text>
   <rect x="230" y="62" width="194" height="90" rx="9" fill="#f6f8fa" stroke="#d8dee4" stroke-width="1"/>
   <rect x="244" y="74" width="22" height="3" rx="1.5" fill="#0969da"/>
@@ -86,7 +86,7 @@
     <path d="m6 1.4 1.35 2.75 3.05.45-2.2 2.15.52 3.05L6 8.35 3.28 9.8l.52-3.05-2.2-2.15 3.05-.45L6 1.4Z"/>
   </g>
   <text x="673" y="98" class="tile-label">Stars</text>
-  <text x="656" y="125" class="tile-value" fill="#9a6700">88</text>
+  <text x="656" y="125" class="tile-value" fill="#9a6700">92</text>
   <text x="656" y="142" class="tile-sub">Across 38 public repos</text>
 
   <line x1="24" y1="168" x2="836" y2="168" stroke="#e5e9ee" stroke-width="1"/>
@@ -129,7 +129,7 @@
   <text x="52" y="242" class="repo-name">librecodecs-HEVC_HEIC_AV1…</text>
   <rect x="234" y="233.5" width="64" height="8" rx="4" fill="#eaeef2"/>
   <rect x="234" y="233.5" width="64" height="8" rx="4" fill="url(#greenGrad)"/>
-  <text x="367" y="242" text-anchor="middle" class="col-green">2,124</text>
+  <text x="367" y="242" text-anchor="middle" class="col-green">2,236</text>
   <text x="469" y="242" text-anchor="middle" class="col-cyan">1,757</text>
   <text x="562" y="242" text-anchor="middle" class="col-blue">390</text>
   <text x="658" y="242" text-anchor="middle" class="col-purple">3</text>
@@ -142,7 +142,7 @@
   <rect x="24.25" y="267.75" width="19.5" height="19.5" rx="4.25" fill="none" stroke="#d8dee4" stroke-width="0.6" opacity="0.7"/>
   <text x="52" y="282" class="repo-name">GBA-Emulator-HelpWanted</text>
   <rect x="234" y="273.5" width="64" height="8" rx="4" fill="#eaeef2"/>
-  <rect x="234" y="273.5" width="40" height="8" rx="4" fill="url(#greenGrad)"/>
+  <rect x="234" y="273.5" width="39" height="8" rx="4" fill="url(#greenGrad)"/>
   <text x="367" y="282" text-anchor="middle" class="col-green">113</text>
   <text x="469" y="282" text-anchor="middle" class="col-cyan">415</text>
   <text x="562" y="282" text-anchor="middle" class="col-blue">152</text>
@@ -266,7 +266,7 @@
   <text x="52" y="602" class="repo-name">Crono-Copy-Windows</text>
   <rect x="234" y="593.5" width="64" height="8" rx="4" fill="#eaeef2"/>
   <rect x="234" y="593.5" width="29" height="8" rx="4" fill="url(#greenGrad)"/>
-  <text x="367" y="602" text-anchor="middle" class="col-green">30</text>
+  <text x="367" y="602" text-anchor="middle" class="col-green">31</text>
   <text x="469" y="602" text-anchor="middle" class="col-cyan">55</text>
   <text x="562" y="602" text-anchor="middle" class="col-blue">32</text>
   <text x="658" y="602" text-anchor="middle" class="col-purple">3</text>
@@ -312,7 +312,7 @@
   <text x="52" y="722" class="repo-name">A10aPrintStudio</text>
   <rect x="234" y="713.5" width="64" height="8" rx="4" fill="#eaeef2"/>
   <rect x="234" y="713.5" width="26" height="8" rx="4" fill="url(#greenGrad)"/>
-  <text x="367" y="722" text-anchor="middle" class="col-green">22</text>
+  <text x="367" y="722" text-anchor="middle" class="col-green">23</text>
   <text x="469" y="722" text-anchor="middle" class="col-cyan">69</text>
   <text x="562" y="722" text-anchor="middle" class="col-blue">45</text>
   <text x="658" y="722" text-anchor="middle" class="col-purple">1</text>
@@ -327,7 +327,7 @@
   </g>
   <text x="52" y="762" class="repo-name">Fast-SystemEqualizer</text>
   <rect x="234" y="753.5" width="64" height="8" rx="4" fill="#eaeef2"/>
-  <rect x="234" y="753.5" width="25" height="8" rx="4" fill="url(#greenGrad)"/>
+  <rect x="234" y="753.5" width="24" height="8" rx="4" fill="url(#greenGrad)"/>
   <text x="367" y="762" text-anchor="middle" class="col-green">18</text>
   <text x="469" y="762" text-anchor="middle" class="col-cyan">66</text>
   <text x="562" y="762" text-anchor="middle" class="col-blue">33</text>
@@ -357,7 +357,7 @@
   </g>
   <text x="52" y="842" class="repo-name">creality-sparkx-widgety</text>
   <rect x="234" y="833.5" width="64" height="8" rx="4" fill="#eaeef2"/>
-  <rect x="234" y="833.5" width="23" height="8" rx="4" fill="url(#greenGrad)"/>
+  <rect x="234" y="833.5" width="22" height="8" rx="4" fill="url(#greenGrad)"/>
   <text x="367" y="842" text-anchor="middle" class="col-green">14</text>
   <text x="469" y="842" text-anchor="middle" class="col-cyan">147</text>
   <text x="562" y="842" text-anchor="middle" class="col-blue">57</text>
@@ -373,7 +373,7 @@
   </g>
   <text x="52" y="882" class="repo-name">FreePDF</text>
   <rect x="234" y="873.5" width="64" height="8" rx="4" fill="#eaeef2"/>
-  <rect x="234" y="873.5" width="23" height="8" rx="4" fill="url(#greenGrad)"/>
+  <rect x="234" y="873.5" width="22" height="8" rx="4" fill="url(#greenGrad)"/>
   <text x="367" y="882" text-anchor="middle" class="col-green">14</text>
   <text x="469" y="882" text-anchor="middle" class="col-cyan">39</text>
   <text x="562" y="882" text-anchor="middle" class="col-blue">25</text>
@@ -397,6 +397,6 @@
   <text x="836" y="922" text-anchor="end" class="col-date">10th November 2026</text>
   </g>
 
-  <text x="24" y="961" class="footnote">18 apps · 2,751 release downloads · Log scale</text>
-  <text x="836" y="961" text-anchor="end" class="footnote">Updated 1st January 2027 · 17:42 GMT+1</text>
+  <text x="24" y="961" class="footnote">18 apps · 2,865 release downloads · Log scale</text>
+  <text x="836" y="961" text-anchor="end" class="footnote">Updated 1st January 2027 · 19:42 GMT+1</text>
 </svg>
