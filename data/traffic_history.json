@@ -6,17 +6,17 @@
     "victory-nvidia-lowstutter"
   ],
   "tracking_since": "2026-12-12",
-  "last_updated": "2027-01-01T12:42:15Z",
+  "last_updated": "2027-01-01T14:42:16Z",
   "summary": {
     "public_repos": 38,
-    "total_clones": 5487,
-    "clones_14d": 5408,
-    "total_unique_cloners": 2215,
-    "unique_cloners_14d": 1920,
-    "total_views": 623,
-    "views_14d": 589,
-    "release_downloads": 2586,
-    "stars": 76,
+    "total_clones": 6088,
+    "clones_14d": 6008,
+    "total_unique_cloners": 2401,
+    "unique_cloners_14d": 2077,
+    "total_views": 994,
+    "views_14d": 960,
+    "release_downloads": 2691,
+    "stars": 78,
     "forks": 3,
     "private_repos": 57
   },
@@ -94,7 +94,7 @@
       "stars": 0,
       "forks": 0,
       "releases_count": 1,
-      "release_downloads": 21,
+      "release_downloads": 22,
       "latest_release_at": "2026-12-28T15:40:04Z",
       "last_14d": {
         "clones": 69,
@@ -142,13 +142,13 @@
       "release_downloads": 36,
       "latest_release_at": "2026-12-31T22:42:32Z",
       "last_14d": {
-        "clones": 97,
-        "unique_cloners": 51,
+        "clones": 133,
+        "unique_cloners": 64,
         "views": 3
       },
       "totals": {
-        "clones": 98,
-        "unique_cloners": 54,
+        "clones": 135,
+        "unique_cloners": 71,
         "views": 4
       },
       "clones_daily": {
@@ -191,6 +191,10 @@
         "2026-12-30": {
           "count": 7,
           "uniques": 5
+        },
+        "2026-12-31": {
+          "count": 37,
+          "uniques": 17
         }
       },
       "views_daily": {
@@ -604,7 +608,7 @@
       "stars": 2,
       "forks": 0,
       "releases_count": 3,
-      "release_downloads": 23,
+      "release_downloads": 24,
       "latest_release_at": "2026-12-29T20:00:30Z",
       "last_14d": {
         "clones": 765,
@@ -777,7 +781,7 @@
       "stars": 0,
       "forks": 0,
       "releases_count": 3,
-      "release_downloads": 6,
+      "release_downloads": 8,
       "latest_release_at": "2026-01-29T00:28:14Z",
       "last_14d": {
         "clones": 87,
@@ -850,7 +854,7 @@
       "stars": 0,
       "forks": 0,
       "releases_count": 3,
-      "release_downloads": 28,
+      "release_downloads": 30,
       "latest_release_at": "2027-01-01T12:40:08Z",
       "last_14d": {
         "clones": 55,
@@ -1100,9 +1104,9 @@
       "archived": false,
       "stars": 0,
       "forks": 0,
-      "releases_count": 1,
-      "release_downloads": 10,
-      "latest_release_at": "2026-09-08T23:53:21Z",
+      "releases_count": 2,
+      "release_downloads": 18,
+      "latest_release_at": "2027-01-01T13:12:34Z",
       "last_14d": {
         "clones": 66,
         "unique_cloners": 33,
@@ -1250,14 +1254,14 @@
       "release_downloads": 14,
       "latest_release_at": "2026-12-31T21:28:42Z",
       "last_14d": {
-        "clones": 28,
-        "unique_cloners": 20,
-        "views": 2
+        "clones": 39,
+        "unique_cloners": 25,
+        "views": 4
       },
       "totals": {
-        "clones": 30,
-        "unique_cloners": 23,
-        "views": 2
+        "clones": 41,
+        "unique_cloners": 30,
+        "views": 4
       },
       "clones_daily": {
         "2026-12-15": {
@@ -1295,10 +1299,18 @@
         "2026-12-30": {
           "count": 5,
           "uniques": 3
+        },
+        "2026-12-31": {
+          "count": 11,
+          "uniques": 7
         }
       },
       "views_daily": {
         "2026-12-28": {
+          "count": 2,
+          "uniques": 1
+        },
+        "2026-12-31": {
           "count": 2,
           "uniques": 1
         }
@@ -1718,20 +1730,20 @@
       "language": "C++",
       "fork": false,
       "archived": false,
-      "stars": 57,
+      "stars": 59,
       "forks": 1,
       "releases_count": 3,
-      "release_downloads": 1923,
+      "release_downloads": 2010,
       "latest_release_at": "2026-12-29T19:06:03Z",
       "last_14d": {
-        "clones": 1385,
-        "unique_cloners": 301,
-        "views": 443
+        "clones": 1757,
+        "unique_cloners": 390,
+        "views": 812
       },
       "totals": {
-        "clones": 1385,
-        "unique_cloners": 362,
-        "views": 443
+        "clones": 1757,
+        "unique_cloners": 469,
+        "views": 812
       },
       "clones_daily": {
         "2026-12-23": {
@@ -1765,6 +1777,10 @@
         "2026-12-30": {
           "count": 352,
           "uniques": 71
+        },
+        "2026-12-31": {
+          "count": 372,
+          "uniques": 107
         }
       },
       "views_daily": {
@@ -1787,6 +1803,10 @@
         "2026-12-30": {
           "count": 140,
           "uniques": 63
+        },
+        "2026-12-31": {
+          "count": 369,
+          "uniques": 174
         }
       }
     },
@@ -1867,7 +1887,7 @@
       "stars": 5,
       "forks": 1,
       "releases_count": 1,
-      "release_downloads": 94,
+      "release_downloads": 98,
       "latest_release_at": "2026-02-04T22:19:03Z",
       "last_14d": {
         "clones": 78,
@@ -2356,19 +2376,23 @@
       "release_downloads": 0,
       "latest_release_at": null,
       "last_14d": {
-        "clones": 112,
-        "unique_cloners": 46,
+        "clones": 290,
+        "unique_cloners": 93,
         "views": 0
       },
       "totals": {
-        "clones": 112,
-        "unique_cloners": 46,
+        "clones": 290,
+        "unique_cloners": 98,
         "views": 0
       },
       "clones_daily": {
         "2026-12-30": {
           "count": 112,
           "uniques": 46
+        },
+        "2026-12-31": {
+          "count": 178,
+          "uniques": 52
         }
       },
       "views_daily": {}
@@ -2604,19 +2628,23 @@
       "release_downloads": 0,
       "latest_release_at": null,
       "last_14d": {
-        "clones": 17,
-        "unique_cloners": 9,
+        "clones": 20,
+        "unique_cloners": 12,
         "views": 0
       },
       "totals": {
-        "clones": 17,
-        "unique_cloners": 9,
+        "clones": 20,
+        "unique_cloners": 12,
         "views": 0
       },
       "clones_daily": {
         "2026-12-30": {
           "count": 17,
           "uniques": 9
+        },
+        "2026-12-31": {
+          "count": 3,
+          "uniques": 3
         }
       },
       "views_daily": {}

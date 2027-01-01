@@ -57,7 +57,7 @@
     <path d="M6 1.75v6.25M3.5 5.6 6 8.1l2.5-2.5M2 10.25h8"/>
   </g>
   <text x="55" y="98" class="tile-label">Release Downloads</text>
-  <text x="38" y="125" class="tile-value" fill="#3fb950">2,586</text>
+  <text x="38" y="125" class="tile-value" fill="#3fb950">2,691</text>
   <text x="38" y="142" class="tile-sub">28 repos with downloads</text>
   <rect x="230" y="62" width="194" height="90" rx="9" fill="#161b22" stroke="#30363d" stroke-width="1"/>
   <rect x="244" y="74" width="22" height="3" rx="1.5" fill="#58a6ff"/>
@@ -67,8 +67,8 @@
     <path d="M2.8 7.8H2.2a1 1 0 0 1-1-1V2.2a1 1 0 0 1 1-1h4.6a1 1 0 0 1 1 1v.6"/>
   </g>
   <text x="261" y="98" class="tile-label">Git Clones</text>
-  <text x="244" y="125" class="tile-value" fill="#58a6ff">5,487</text>
-  <text x="244" y="142" class="tile-sub">5,408 in the last 14 days</text>
+  <text x="244" y="125" class="tile-value" fill="#58a6ff">6,088</text>
+  <text x="244" y="142" class="tile-sub">6,008 in the last 14 days</text>
   <rect x="436" y="62" width="194" height="90" rx="9" fill="#161b22" stroke="#30363d" stroke-width="1"/>
   <rect x="450" y="74" width="22" height="3" rx="1.5" fill="#bc8cff"/>
   <text x="616" y="79" text-anchor="end" class="scope-tag">SINCE 12 DEC 2026</text>
@@ -77,8 +77,8 @@
     <circle cx="6" cy="6" r="1.4"/>
   </g>
   <text x="467" y="98" class="tile-label">Page Views</text>
-  <text x="450" y="125" class="tile-value" fill="#bc8cff">623</text>
-  <text x="450" y="142" class="tile-sub">589 in the last 14 days</text>
+  <text x="450" y="125" class="tile-value" fill="#bc8cff">994</text>
+  <text x="450" y="142" class="tile-sub">960 in the last 14 days</text>
   <rect x="642" y="62" width="194" height="90" rx="9" fill="#161b22" stroke="#30363d" stroke-width="1"/>
   <rect x="656" y="74" width="22" height="3" rx="1.5" fill="#d29922"/>
   <text x="822" y="79" text-anchor="end" class="scope-tag">TOTAL</text>
@@ -86,7 +86,7 @@
     <path d="m6 1.4 1.35 2.75 3.05.45-2.2 2.15.52 3.05L6 8.35 3.28 9.8l.52-3.05-2.2-2.15 3.05-.45L6 1.4Z"/>
   </g>
   <text x="673" y="98" class="tile-label">Stars</text>
-  <text x="656" y="125" class="tile-value" fill="#d29922">76</text>
+  <text x="656" y="125" class="tile-value" fill="#d29922">78</text>
   <text x="656" y="142" class="tile-sub">Across 38 public repos</text>
 
   <line x1="24" y1="168" x2="836" y2="168" stroke="#21262d" stroke-width="1"/>
@@ -129,9 +129,9 @@
   <text x="52" y="242" class="repo-name">librecodecs-HEVC_HEIC_AV1…</text>
   <rect x="234" y="233.5" width="64" height="8" rx="4" fill="#21262d"/>
   <rect x="234" y="233.5" width="64" height="8" rx="4" fill="url(#greenGrad)"/>
-  <text x="367" y="242" text-anchor="middle" class="col-green">1,923</text>
-  <text x="469" y="242" text-anchor="middle" class="col-cyan">1,385</text>
-  <text x="562" y="242" text-anchor="middle" class="col-blue">301</text>
+  <text x="367" y="242" text-anchor="middle" class="col-green">2,010</text>
+  <text x="469" y="242" text-anchor="middle" class="col-cyan">1,757</text>
+  <text x="562" y="242" text-anchor="middle" class="col-blue">390</text>
   <text x="658" y="242" text-anchor="middle" class="col-purple">3</text>
   <text x="836" y="242" text-anchor="end" class="col-date">29th December 2026</text>
   </g>
@@ -159,7 +159,7 @@
   <text x="52" y="322" class="repo-name">MacTorrent</text>
   <rect x="234" y="313.5" width="64" height="8" rx="4" fill="#21262d"/>
   <rect x="234" y="313.5" width="39" height="8" rx="4" fill="url(#greenGrad)"/>
-  <text x="367" y="322" text-anchor="middle" class="col-green">94</text>
+  <text x="367" y="322" text-anchor="middle" class="col-green">98</text>
   <text x="469" y="322" text-anchor="middle" class="col-cyan">78</text>
   <text x="562" y="322" text-anchor="middle" class="col-blue">46</text>
   <text x="658" y="322" text-anchor="middle" class="col-purple">1</text>
@@ -175,7 +175,7 @@
   </g>
   <text x="52" y="362" class="repo-name">FrameInterpolation-macOS</text>
   <rect x="234" y="353.5" width="64" height="8" rx="4" fill="#21262d"/>
-  <rect x="234" y="353.5" width="34" height="8" rx="4" fill="url(#greenGrad)"/>
+  <rect x="234" y="353.5" width="33" height="8" rx="4" fill="url(#greenGrad)"/>
   <text x="367" y="362" text-anchor="middle" class="col-green">52</text>
   <text x="469" y="362" text-anchor="middle" class="col-cyan">22</text>
   <text x="562" y="362" text-anchor="middle" class="col-blue">16</text>
@@ -219,10 +219,10 @@
   <rect x="24.25" y="467.75" width="19.5" height="19.5" rx="4.25" fill="none" stroke="#30363d" stroke-width="0.6" opacity="0.7"/>
   <text x="52" y="482" class="repo-name">Ai-SceneExplainer</text>
   <rect x="234" y="473.5" width="64" height="8" rx="4" fill="#21262d"/>
-  <rect x="234" y="473.5" width="31" height="8" rx="4" fill="url(#greenGrad)"/>
+  <rect x="234" y="473.5" width="30" height="8" rx="4" fill="url(#greenGrad)"/>
   <text x="367" y="482" text-anchor="middle" class="col-green">36</text>
-  <text x="469" y="482" text-anchor="middle" class="col-cyan">97</text>
-  <text x="562" y="482" text-anchor="middle" class="col-blue">51</text>
+  <text x="469" y="482" text-anchor="middle" class="col-cyan">133</text>
+  <text x="562" y="482" text-anchor="middle" class="col-blue">64</text>
   <text x="658" y="482" text-anchor="middle" class="col-purple">5</text>
   <text x="836" y="482" text-anchor="end" class="col-date">31st December 2026</text>
   </g>
@@ -257,34 +257,34 @@
   <text x="836" y="562" text-anchor="end" class="col-date">31st December 2026</text>
   </g>
   <line x1="24" y1="577.5" x2="836" y2="577.5" stroke="#21262d"/>
-  <g><title>Creality-PrintMelody</title>
-  <rect x="24.0" y="587.5" width="20" height="20" rx="4.5" fill="#161b22"/>
-  <image x="24.0" y="587.5" width="20" height="20" preserveAspectRatio="xMidYMid slice" clip-path="url(#repoIconClip9)" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAAIEklEQVR42s2YTWxcVxXHf/fjvfmyx+Nx/FGnJkqxnCCSotolrYSQhSLWFYspEmsoEhsWREVVF1ZhUQQq7QokEKuqCxTUCkFFJcLCEuqX7AZT17X7YVJaO8F2Mrbne96797CYGcfBMbEbF3Gkq6d39fTu/51z/uf834H9TU1OTlo+Y2ufofcFcbvNQqFgLl686Dr3586dOykiQ977hFJK7gaQiCggVkqtV6vVfywsLDRvd+a+ADsPnjlzZjCTyTwGFIDTIhIcsfNEKbUsIi875345Ozu72Pak3xdgB9zExMS3giB4RkSGtre3KZfLRFEkIiJHgUwphbVWp9Npenp60FrXnHM/npmZeXpqako/9dRTAsgtADvgxsfHLyQSiZ9tbW2xtrYWR1GklVKq9V51dO5rm7XW5/N529/fT7PZ/M3MzMy321g8IGY3uAceeOCbqVTqV+vr6/G1a9cAjDFGtY3DLq31ztVaizEGrTUigjFGaa2V916Xy2VpNptRb2/vlwcHB4NLly79pVAomIWFBVHtuMv999/fn0wm3y2Xy7mVlRWMMfqwYdu9RATvPVEU0Ww2ieMY7z1BENDV1UW1WiUMQ6xtFYo4jqWvr88NDAzYWq320Nzc3JuFQsHYyclJPT09HQdB8D2lVH5tbS3WWh+qvBhjiKJoB4xzDq016XSavr4+RkZGGB0d5dSpU4yNjXHfffcxNzfH448/Tr1exxiDMUYVi0VyuRxhGD4JPNLJQTU5OWlqtdp8qVQaW11dFWutPigfRIRqtUpvby/Dw8OcPHmSsbExTp06xejoKCMjI/T19ZFOp1FKETtHrV6jO9PFhR9c4NnnnuXYsWM454jjWPL5PP39/XXn3OdnZ2evWkDK5fIJrfVouVxWnfAcNKxxHDM1NcWjjz5KLpejp6cHay0iQrPZpNFoUK/XqVarGGMItSEUBSkolrZ2clJE0FqrarXqlFIpYBx4uRPKe5RSJooir5TSBw3r1vY2Xz9/nieeeIJStUIURRQ3N1FAEAQkEgm6urrQWuOco7S9zUpjm5WozCvrr/G7d14jGyRxcrP0xXEs3nu01iMAtu2JZCdchygTGKUoN2o0KzUyTqFtEulOUGvUuLFxnXdXVvjwww9ZWlpiaWmJ5eVlVr7/NW4MpYmU0GPsnojssnAH4KcxL0ImTPLm8iKP/f1FHhk5y/LWOku/fokP/jbPxysrbGxsUKlUcM5hjCEIAmz0FTI6hzL61paxj92VGPAipIMEL6y9zfPlRaRUQ7/wPMFmjTCTxhpDLpfbKTsiglMKj4B41GcNsBPqHpsAG0Kg0L29SGwQaxDvce7W/n/YXnkkcsqJgLS8Is6B9yD6SFqiPUgpuZ3X/ld2R4DNZhMR2ckjpRRBEPx/AFRKMTY2RhiGtGsTjUaDK1eu/Be5u49pdbQA25Wd06dP093djXMOay1bW1t89NFHyEHTXSvwArVm63rI9LhjiBuNBtZavPcYY2g0GofzWq0JoYWxYcgkIBG0Qaq7A6iUwnvP66+/vkOUzl7rcA1aWtf9wFUbcOZz+MfOw4l+MBqiGGIH1hyNBzc3N29lbVuAGifoahPSidt9HTRjGMrhn/wG9HZBpd4CdkhVfkeSDA8P76gTlEKJYCJPsS9BZTgL/dnWobI3tPKF45DvgmKlFeabLaj1/AGIc0eSTExM0NXVhXMOpRTGC/Pjx1j9Yg8S2lY+VRq35pUXCAPU+9eQUh2yKag2b748HYJWqK3q/inS+dYDtzStCCLhyok0s2e7iZsRbFehXNvbx0QgYeHj66if/h5Wi5AKWiRJBvDP66hn/gDL/2rde/l0JBERZmdnWyHWCr1dZ/OecyTtveg4QoJ2onvAebC6RQRpezEVot54H/XOJzB2D5JNoYoVeP8qlOstwHcoO/ZOQmB1dbWVf1pBLUL/CdT50/juJKoRtw6wGnpSsPAJbFbbDG3nWTrRYu7sMkrarE8E0JVq9ey7ZXFHLgGQV3C1jPz8FRqFh2gOdqOshc0K6s9zqJfehEYEgb3pGd/+uEyinaPS2vP+UCyOdguDTr0zxvDwww+TyWTwvqXfRClCB/O/+Cvv3Fgl0Z1Brpdgo9Riamj3hk3aecmhFLvbARjH8XoYhmKt1fV6/ZYHE4kEqVRqh8UiQiKVwqYSsHoDwgoYBd2ptuT69EpHRLDWdn7cru0ALBaLy0NDQyvpdPp4qVRqVag2mMXFxR2x0NkzxrC2voZJJVv5JgcP2Z0AJpNJDTjn3ByAnZyctNPT0/WBgYGXs9nsdzc2NpxIS22KCO+9994eudUBaYxB/NFow3Z6uVwup4E3Ll++/AGg9fT0tAeo1WrPGWOifD6vnHPSyccwDEkkEnuunZHFUYGL45ju7m6fyWRUHMdPt2dGSgO+UCiY+fn5xTiOfzQwMGCy2WwUx7Hsdv3t1hF5jTiOSSaTzePHjwdRFF186623/tgZaBmAhYUFCoWCuXTp0vTg4ODJfD4/4b2XWq3mnXM7060jnV62hksiIj6bzfqRkZFARF6tVCqF9fX1eGFhQf5TE6v28g8++OBPrLU/bDQaFItFarWai+P4qOaXnZGcSqVSJpfLkclkiOP4t9vb299ZWloq3SyYe1Vj517Gx8e/aq29oJQ6D2S89xwxQETEaa1fbTQaz12+fPnFXRjkwEP0s2fP3ptKpb7kvT+hlDIc/m/ktr/FSqmr3vu3Z2ZmlnYJl4NX80KhYKampjSfvalCobCvvP43b+YdiKdxG7MAAAAASUVORK5CYII="/>
-  <rect x="24.25" y="587.75" width="19.5" height="19.5" rx="4.25" fill="none" stroke="#30363d" stroke-width="0.6" opacity="0.7"/>
-  <text x="52" y="602" class="repo-name">Creality-PrintMelody</text>
-  <rect x="234" y="593.5" width="64" height="8" rx="4" fill="#21262d"/>
-  <rect x="234" y="593.5" width="29" height="8" rx="4" fill="url(#greenGrad)"/>
-  <text x="367" y="602" text-anchor="middle" class="col-green">29</text>
-  <text x="469" y="602" text-anchor="middle" class="col-cyan">228</text>
-  <text x="562" y="602" text-anchor="middle" class="col-blue">101</text>
-  <text x="658" y="602" text-anchor="middle" class="col-purple">5</text>
-  <text x="836" y="602" text-anchor="end" class="col-date">24th December 2026</text>
-  </g>
-  <line x1="24" y1="617.5" x2="836" y2="617.5" stroke="#21262d"/>
   <g><title>Crono-Copy-Windows</title>
-  <rect x="24.0" y="627.5" width="20" height="20" rx="4.5" fill="#161b22" stroke="#30363d" stroke-width="1"/>
-  <g transform="translate(28.0,631.5)" fill="none" stroke="#8b949e" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="24.0" y="587.5" width="20" height="20" rx="4.5" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <g transform="translate(28.0,591.5)" fill="none" stroke="#8b949e" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
     <path d="M6 1.2 10.5 3.6v4.8L6 10.8 1.5 8.4V3.6L6 1.2Z"/>
     <path d="M1.5 3.6 6 6l4.5-2.4M6 6v4.8"/>
   </g>
-  <text x="52" y="642" class="repo-name">Crono-Copy-Windows</text>
+  <text x="52" y="602" class="repo-name">Crono-Copy-Windows</text>
+  <rect x="234" y="593.5" width="64" height="8" rx="4" fill="#21262d"/>
+  <rect x="234" y="593.5" width="29" height="8" rx="4" fill="url(#greenGrad)"/>
+  <text x="367" y="602" text-anchor="middle" class="col-green">30</text>
+  <text x="469" y="602" text-anchor="middle" class="col-cyan">55</text>
+  <text x="562" y="602" text-anchor="middle" class="col-blue">32</text>
+  <text x="658" y="602" text-anchor="middle" class="col-purple">3</text>
+  <text x="836" y="602" text-anchor="end" class="col-date">1st January 2027</text>
+  </g>
+  <line x1="24" y1="617.5" x2="836" y2="617.5" stroke="#21262d"/>
+  <g><title>Creality-PrintMelody</title>
+  <rect x="24.0" y="627.5" width="20" height="20" rx="4.5" fill="#161b22"/>
+  <image x="24.0" y="627.5" width="20" height="20" preserveAspectRatio="xMidYMid slice" clip-path="url(#repoIconClip10)" href="data:image/png;base64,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"/>
+  <rect x="24.25" y="627.75" width="19.5" height="19.5" rx="4.25" fill="none" stroke="#30363d" stroke-width="0.6" opacity="0.7"/>
+  <text x="52" y="642" class="repo-name">Creality-PrintMelody</text>
   <rect x="234" y="633.5" width="64" height="8" rx="4" fill="#21262d"/>
-  <rect x="234" y="633.5" width="28" height="8" rx="4" fill="url(#greenGrad)"/>
-  <text x="367" y="642" text-anchor="middle" class="col-green">28</text>
-  <text x="469" y="642" text-anchor="middle" class="col-cyan">55</text>
-  <text x="562" y="642" text-anchor="middle" class="col-blue">32</text>
-  <text x="658" y="642" text-anchor="middle" class="col-purple">3</text>
-  <text x="836" y="642" text-anchor="end" class="col-date">1st January 2027</text>
+  <rect x="234" y="633.5" width="29" height="8" rx="4" fill="url(#greenGrad)"/>
+  <text x="367" y="642" text-anchor="middle" class="col-green">29</text>
+  <text x="469" y="642" text-anchor="middle" class="col-cyan">228</text>
+  <text x="562" y="642" text-anchor="middle" class="col-blue">101</text>
+  <text x="658" y="642" text-anchor="middle" class="col-purple">5</text>
+  <text x="836" y="642" text-anchor="end" class="col-date">24th December 2026</text>
   </g>
   <line x1="24" y1="657.5" x2="836" y2="657.5" stroke="#21262d"/>
   <g><title>Creality-SparkX-PenPlotter</title>
@@ -296,7 +296,7 @@
   <text x="52" y="682" class="repo-name">Creality-SparkX-PenPlotter</text>
   <rect x="234" y="673.5" width="64" height="8" rx="4" fill="#21262d"/>
   <rect x="234" y="673.5" width="27" height="8" rx="4" fill="url(#greenGrad)"/>
-  <text x="367" y="682" text-anchor="middle" class="col-green">23</text>
+  <text x="367" y="682" text-anchor="middle" class="col-green">24</text>
   <text x="469" y="682" text-anchor="middle" class="col-cyan">765</text>
   <text x="562" y="682" text-anchor="middle" class="col-blue">85</text>
   <text x="658" y="682" text-anchor="middle" class="col-purple">3</text>
@@ -312,91 +312,91 @@
   <text x="52" y="722" class="repo-name">A10aPrintStudio</text>
   <rect x="234" y="713.5" width="64" height="8" rx="4" fill="#21262d"/>
   <rect x="234" y="713.5" width="26" height="8" rx="4" fill="url(#greenGrad)"/>
-  <text x="367" y="722" text-anchor="middle" class="col-green">21</text>
+  <text x="367" y="722" text-anchor="middle" class="col-green">22</text>
   <text x="469" y="722" text-anchor="middle" class="col-cyan">69</text>
   <text x="562" y="722" text-anchor="middle" class="col-blue">45</text>
   <text x="658" y="722" text-anchor="middle" class="col-purple">1</text>
   <text x="836" y="722" text-anchor="end" class="col-date">28th December 2026</text>
   </g>
   <line x1="24" y1="737.5" x2="836" y2="737.5" stroke="#21262d"/>
-  <g><title>Guitar-NeurAmpli</title>
-  <rect x="24.0" y="747.5" width="20" height="20" rx="4.5" fill="#161b22"/>
-  <image x="24.0" y="747.5" width="20" height="20" preserveAspectRatio="xMidYMid slice" clip-path="url(#repoIconClip13)" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAAQVElEQVR42t2Y2W+c13nGf+d8y2wcznCGHO6kVlKrZUmVY8uOZctxGttxArdxETdLUaQX3XKTq14UqPoHFAWKokiRok2AxkiRJk6MLE6a2FZsS4IjyVooiaJEcSdnhstw1m895/SCTlCg6EWL3rTPe4B3wXkPHpz3nJtHnDx50uG/xEn+93GF/1cQ48efPielRNuAtJG2DdhIKQEbpAT5YQ0JSCQuNhK0xEbioiEEW2psAF9jS0DHSB2DjgENxGhCNDu5JkbLGP2h8atIa+SHmW07zl8Iy0JIEJaFsByEsBGWjZAOSBuDRAgbiY0QFhIHC4klLISxUDJFOtsFtTYJL6a30IPfahCoDaQbgooxJsYQY4y1Q1DEaGy0iIiFRqMQaGKtyNqSdhyjtMZWURwLo0EKjDagBVKCQSCVwkp1Y2KN0RHGAoQBDEI4aGyyY6PsP3Ocrp4u3HKH/mVFL0lEQ3F36joPVm6hRBMjYwwhWigUMULEJKSgqWJiNEJqgjhkPJPAi0M6UYQEbCGwBYCQyFQKHSmkkBhACAna4PQUiGsNhJtCFvpIFAokunOUJsbp7stRuT7LrW9foX90gIrvULmzwEh+kDOHT3JycoLFxTkajTJNf521YI02bXpkijYhsQbHknQixdFiCo1hblNjS4kxBrHnxFkjLAukBckkTrEHtdVECIm0XYx0Id2NUJo4keXE51/EZLrx1zdoLVQo317EijySKUFndRVqTUYHT9BubiM8w0g2x5HSOGOJEYb6bf71wjdZ8FZxpCCmRTptWK77nChJChmbH9xvIiyBMBq0QhohMIAUAuGH6JZPYt84wkkCFlYqiZQCaTlIJ0GcSjP/9mWmvvlTtn1F3/OPY4+N4lfWUfU2rsyzXL6OURZPjpxld2YXb925xk/uXCYINClSJCyLMI4Y63WZGE7Qn3b5zckM5x+0MNLGEhYaiTYWMiksHCFQxiAdB7abaNsh+fAhEj1ZtDFIR+IUe5C2jd/ySCXAixUv/vGnOX32GNt+jNPTx67nX+bwJ16m0L0HS6eZHBzgz7/0Eq5JUWcBozxUHFNKpNiVz7DWEFy8G5G0BPNNg+sm6UlahMogkKQcia20pttxsWybrVgjenJYfoB39wZd+3fTu38vlfduILIGLQ1xqEnk8mS1z2tffwNju+S8Bs0Hd8kWS2xJn+rmfXpz4/x45jrnP5iiEi8x4fTiSEPSlfR2J1hrBSSBZFIyVHBoB4qxrMuNLZ9C1iFhYuodg60xNOOYlLHY15WgE3tsG0HhmUdp3F/GzaTI9xf48isv0PEivr3SQGYyiGSC4twd4k5AO5EhNVhi84P3qSVsko4k291LpfM+hYEMTluQT+UwXhtnvI9ObgTu3+RkX8z4kMNIH7xzO6LiKR7Z38VWM2C+ZhFpgS0R2EiO5A3LnYB8tovO0hoqk6F49hG8dszu3WM0N2N8z6O4UaE5MEoum+JTn30BUW/zz199FXd0D6YwimnHlPp6qCxd41N/8CyPDhZ4/R++SXfgsigecPHWDSIrwandaQa6Ioq5iLvlgDfvQmk4T63RYbGWIJFJIsItrNHRiXM5V2JJyUZosR0YulIuPX6b2Njkn3mU5tQCV1/9Htc/uE07lSazexR/fpV79zZYuTWPqpdZnt9g3x99gZEnTnLzuz/EZYmcF7J98SKqVaO3ZwhHzjHkenzyYBG/02bPiEa7SX54NUku47JRblCNHDLj45hOiPR87FhAUgj2OYYhx3BvZA9x00d7HTKra9TOXyN55ADhe/chkUI8eQpdzFJdq0D5BplSF6GTIjtaJOl5JLJd2F0JNu9HrNp3uVWp4oV5/vApxdNHB5hajhgbiahWAvaNOlxbS5Lvlpw50OG8/RSzmWH8S++iNqrYCKzB0clzITZGOnxmBB555QXsoM1AbZnhngR5ExEdPkjmk09iTY4RDhXpFpL6WoASkHRg6AtfIJhbpHzhGmtTC3Q3NH/2+a9QWZ6hEwxyrPQkowNVHt3l4nUM7Zri1IkUbinHm28LkknJp/70OKsjx5l94wLW3SkGEiVU4GO7pUHSKFQc8LV1h4ODD/HUoSpP9fnccmwulBNMVq+zfOBpapOH8JRi4+Yq/ccP0v/FF5n5m2+w/uq3ECTothxs1Saot1hYmUUFaV559GXSlkYFt0mNpznUlyWbtYjTgtdfk5iJXZQODZOJbzDx/V9wf9ql0HsSx1j41jDWrmd+65wqlvCUoDixD+vs49ysCJYvL3Fsj8S1HSyZpdjcImoZ9u4ZxgoU1356g/IHtzCVVdKJFFZijERqN66foSdbYO7+VVS0xaWpJd6dushzTyeZ+O193F5osqxs7q4UmdnzGCZb4MDie4w0l+nKjNOp9lFrNihXV4hoI1dXmqR/59PIZ5+leeoU7Xoba6jIZnaQB6tZPjoakNbrfH9jjLnpbUrX71ByHZqLs+yL1hnsVkgJia4BTr30KM/97scoZnbRkxZYvR7jp0JCdx5HWJS3uphtHWHbPM+MKrA/ucWpG69zQD7AD9LkkxmIZvDWt/nc8Cvsk8PYJ778OboOjRCkEhjXJjaC4cESzmdfYUkHzJbg1vcusfzOeRK24O9/4TP40qfZs6ePx04fJd7c5q0fXSKoRTx+rMCxXIKr35mhFdR44sVnOZbv5mK8QrvR5Kt/+TrbYZFCcYTefIMnjwjEUwnE8AmCqXWIDR95+BiT+QEOPHmIYq2EncxnKL93l32Hh+nOpWnOrJDPOKQxHBzuJZ9UiMIAoqSQUvGRXTnqaYepaoMffuMNCiLAcQTVe9d489tHuO/m2ZybJdcruP7jS8y1q2TsNmJXgtMfn+Qf//ptZt67wDPP7aN7/8fxxComDInqRdrebkb2TtA/kGbx9jJh0MLytrrPRQurZHu6UZbL3b/7F7pcQUoKXH+T/nv/xqFMnaqVxhrq5/d+/wXWfMEvvvUTotUlrERMu76BJIPr5VmZuk0cbtHxp2m3NtiotZldMZw9VeK5P3mG9kKd4cEeHnniMMnGKrJepTG1yps/aTI1Y9jVc4zyDcFr73yPO3PXsPae/ti5olfFn7pDobLIidYMsZVg9xPHObV6kZUbs8y003Sffpiu0yeYFTYXfvmAYKGDLvTBxhxCZujpPUJnbQEvmEV7gpceOs3MxhrG76PX2sdIYYVjEwMcHnqEg6URNqwcDza72HU4wVx2Hz+v5VkMOhx09jLb53ElnKLVWcV2Z6d5bCymmLHwl1fYiuBh5hnNxczOVvl6eTfxybO0Oy7pKyu0J8bZWqmTOzpG4fhRlv7WJzc5Dm2X2u0PGCiOYaUtfrl4Cd3J8plHvkghr5id+SvkjVXKqwq9PcygsVhLKKYfSFbLbVoqjXegi58RMXvlLarhKskju7EPpZpcuB+D7eAIyaO9grFmmYtTS9zaLFE7Pkl/0OFjKC49WGE5kycdweK1WSq37pCqlSEeI2Esdvcf50j3JHe2rrEdt2jqiO+++ypjhXFGixbNxTqXpqtsD1YoNPo41L2Xi9+5xVIuRzRSQp3/GVfMbQIRo2pb1MurWFF6/Fy1o7DiiNM9MU7S4dWVLJc3bQIFfXv66H9QJW9105hbRLXqbCy1KVbv88RDwwT1NWp3rrN67zYPjz/Gxz9ygp9ffoNQziK7bH7jmV00wln0xgZDEwP8eLrF5TsLzGzN00eBvelD3Ln5LgubZfxSP/F2hWB1jtCFKOVgpfIj5/qTgsG05P11wXubDo1YMtooc/pkidUwxe3XL3DtrXeYn1nGHt2LX66w+8AoB0bGSCvByvoCSZmhUq9x5f5lhKzgqXVGjz7G5N5DPJoss7K1Rj5ps7TW5KMTfQzlXK7dXcCpWTyUfoiwMs3m0k3qQYAfemBp4pFRbLTCUYr1KIs/OEoh6tDvN8jtPcgFVWL70n1E9wib8x5ipEDPnj2E71/j6s0pZhzFWF8K7QGOIHc0yXjcZGu6Q7PpMnfrFuvXrzNk19hstnlx0mIin+fxwx63Zl1mwm4aTouXc6fxopDLlW+QEx4mpdjs+ARX398huGTy2KleZKNB1KhRHR6m9xPPo775IzqmC8sTFA7vIR7uQ3s+jcV5/O11TD5FWVqEXofigUG8So3prRr7igq5LfHrNdraY9Nv4mjBtglxgn6+9t0KjZZkKJNkqjXPP839CxnZhdQJ1lWdyUIS27VZJMLKDUyes4RE1arE29vo0gB7Tx4m8e57LCxtE2356GYTa7wPpSxSxRzVm/fJ7J8gWJwikenC7ekm3ZWitbJKSxl6U5CzQ7ZaglqrweHeFAkh6e8B4/fhuoK1tsfCVoU2TW7FN9iOWown91OOtpiuraO1Ii0NVnemdM6EPgiLRP8QvT0ZWjenmVlqYtwUqZPHsEsldMenvVgh/dB+nGya9Z+9RaavD8cVGATCloTbdYLIo9duE3QCorBAPpHml3NzPLbH5eyBo7x7NaIc1Sn2RPRlfap+h6E+h72HG/xg+g5Zp4tQe2wHPs1IYWVzg+eksLC7cjhG0lpeoRHb2BJSx45CoQeZStK+Mo2MY2pza/SfOUUym6M+dY2eUpEwirBsCLY2CSOf/hR4nmLL11Qb23zioM2XHnuK134AC94GkfBIOBGWq9g1kuDKfI1aPWI7DNlUWyAEQhgMGivbNXgOITFBSNjpYNwEUmkSeydQbY/mO+8TPFhFohHGIKKQ2uw6Q889TbReJVydxkl1gYkJtjcJY4++tE3KSTJdrTKc8vnK0yd446d5ZrwynvSxHEUjjLm60sILfIbyNldW2iB3lJWYGG0MxmgkWqOVQusYIUCFATLbjW75tO/ew3ItpIgwKkRHATL0kdUylUs3KZ4+TRxLpA6IWk0UGqFi2kGMsbOgHZ492MPSfJ4bm2v4jkeMYqMTUW35JF3N7GZAue6zN+8QaY02GrTBaIPRII0xOwVj0CpGCEEchrSX7iOkwUQhOgzQkY+OfFTgIaIWnTt3SRQHyA6OEHR8wmYLpQWuFHQCRXmzRs6JOTI8zPQyNJ1t/Dgg0AGxCYlNTKg0tgVzjZAtP8QVBqX1h+R2vI0GgwFjQBpQoFt1EBIdRxjx4WiNQgqF1AqkxNQ3CFaWcHMZEm4vrVUPKZK4cRuNJpd2sO0Eq3VYbm4TCR+lFRqFNjFaxCijiUWMkYrNQGEhEUagDWijEYCttY6FEAhtAI0xIUbKHcJoEBJjFEJbGBGhTYy0LOLmBo25GQ49/gRUargHTpL0PIZkm6QCV+YZyYfcm59nubVA5ISEJgYTo41Co1HCoESI1hoQRCZGGDBGY9j5JLYQ0hYCtBBIIQGBMBIBGCl2ZFitdwRO8aunYGFbhnCzxoM336G5sow0hlTCZTreBgVGJUiLNr1pF5XQhDpCCQ3CfChVsnObYkfm2+FoIdAIJGpHAMQ2cfSKsUBZFpa2AAswWIBSYCHBAqkBabHjLFRskfC2aG2s4te3sCwILItO2ADLQmERhh6W7MHTECrFzoAVAOpDA4WF9eu6hWJnqf8jIjqcsf9HnWfgDE8Bb//3+s7/5/DMGTh//tfH/sct/DuCZ1Xlp7oK4AAAAABJRU5ErkJggg=="/>
-  <rect x="24.25" y="747.75" width="19.5" height="19.5" rx="4.25" fill="none" stroke="#30363d" stroke-width="0.6" opacity="0.7"/>
-  <text x="52" y="762" class="repo-name">Guitar-NeurAmpli</text>
-  <rect x="234" y="753.5" width="64" height="8" rx="4" fill="#21262d"/>
-  <rect x="234" y="753.5" width="24" height="8" rx="4" fill="url(#greenGrad)"/>
-  <text x="367" y="762" text-anchor="middle" class="col-green">17</text>
-  <text x="469" y="762" text-anchor="middle" class="col-cyan">72</text>
-  <text x="562" y="762" text-anchor="middle" class="col-blue">46</text>
-  <text x="658" y="762" text-anchor="middle" class="col-purple">4</text>
-  <text x="836" y="762" text-anchor="end" class="col-date">9th April 2026</text>
-  </g>
-  <line x1="24" y1="777.5" x2="836" y2="777.5" stroke="#21262d"/>
-  <g><title>creality-sparkx-widgety</title>
-  <rect x="24.0" y="787.5" width="20" height="20" rx="4.5" fill="#161b22" stroke="#30363d" stroke-width="1"/>
-  <g transform="translate(28.0,791.5)" fill="none" stroke="#8b949e" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+  <g><title>Fast-SystemEqualizer</title>
+  <rect x="24.0" y="747.5" width="20" height="20" rx="4.5" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <g transform="translate(28.0,751.5)" fill="none" stroke="#8b949e" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
     <path d="M6 1.2 10.5 3.6v4.8L6 10.8 1.5 8.4V3.6L6 1.2Z"/>
     <path d="M1.5 3.6 6 6l4.5-2.4M6 6v4.8"/>
   </g>
-  <text x="52" y="802" class="repo-name">creality-sparkx-widgety</text>
+  <text x="52" y="762" class="repo-name">Fast-SystemEqualizer</text>
+  <rect x="234" y="753.5" width="64" height="8" rx="4" fill="#21262d"/>
+  <rect x="234" y="753.5" width="25" height="8" rx="4" fill="url(#greenGrad)"/>
+  <text x="367" y="762" text-anchor="middle" class="col-green">18</text>
+  <text x="469" y="762" text-anchor="middle" class="col-cyan">66</text>
+  <text x="562" y="762" text-anchor="middle" class="col-blue">33</text>
+  <text x="658" y="762" text-anchor="middle" class="col-purple">2</text>
+  <text x="836" y="762" text-anchor="end" class="col-date">1st January 2027</text>
+  </g>
+  <line x1="24" y1="777.5" x2="836" y2="777.5" stroke="#21262d"/>
+  <g><title>Guitar-NeurAmpli</title>
+  <rect x="24.0" y="787.5" width="20" height="20" rx="4.5" fill="#161b22"/>
+  <image x="24.0" y="787.5" width="20" height="20" preserveAspectRatio="xMidYMid slice" clip-path="url(#repoIconClip14)" href="data:image/png;base64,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"/>
+  <rect x="24.25" y="787.75" width="19.5" height="19.5" rx="4.25" fill="none" stroke="#30363d" stroke-width="0.6" opacity="0.7"/>
+  <text x="52" y="802" class="repo-name">Guitar-NeurAmpli</text>
   <rect x="234" y="793.5" width="64" height="8" rx="4" fill="#21262d"/>
-  <rect x="234" y="793.5" width="23" height="8" rx="4" fill="url(#greenGrad)"/>
-  <text x="367" y="802" text-anchor="middle" class="col-green">14</text>
-  <text x="469" y="802" text-anchor="middle" class="col-cyan">147</text>
-  <text x="562" y="802" text-anchor="middle" class="col-blue">57</text>
-  <text x="658" y="802" text-anchor="middle" class="col-purple">2</text>
-  <text x="836" y="802" text-anchor="end" class="col-date">21st December 2026</text>
+  <rect x="234" y="793.5" width="24" height="8" rx="4" fill="url(#greenGrad)"/>
+  <text x="367" y="802" text-anchor="middle" class="col-green">17</text>
+  <text x="469" y="802" text-anchor="middle" class="col-cyan">72</text>
+  <text x="562" y="802" text-anchor="middle" class="col-blue">46</text>
+  <text x="658" y="802" text-anchor="middle" class="col-purple">4</text>
+  <text x="836" y="802" text-anchor="end" class="col-date">9th April 2026</text>
   </g>
   <line x1="24" y1="817.5" x2="836" y2="817.5" stroke="#21262d"/>
-  <g><title>FreePDF</title>
+  <g><title>creality-sparkx-widgety</title>
   <rect x="24.0" y="827.5" width="20" height="20" rx="4.5" fill="#161b22" stroke="#30363d" stroke-width="1"/>
   <g transform="translate(28.0,831.5)" fill="none" stroke="#8b949e" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
     <path d="M6 1.2 10.5 3.6v4.8L6 10.8 1.5 8.4V3.6L6 1.2Z"/>
     <path d="M1.5 3.6 6 6l4.5-2.4M6 6v4.8"/>
   </g>
-  <text x="52" y="842" class="repo-name">FreePDF</text>
+  <text x="52" y="842" class="repo-name">creality-sparkx-widgety</text>
   <rect x="234" y="833.5" width="64" height="8" rx="4" fill="#21262d"/>
   <rect x="234" y="833.5" width="23" height="8" rx="4" fill="url(#greenGrad)"/>
   <text x="367" y="842" text-anchor="middle" class="col-green">14</text>
-  <text x="469" y="842" text-anchor="middle" class="col-cyan">28</text>
-  <text x="562" y="842" text-anchor="middle" class="col-blue">20</text>
+  <text x="469" y="842" text-anchor="middle" class="col-cyan">147</text>
+  <text x="562" y="842" text-anchor="middle" class="col-blue">57</text>
   <text x="658" y="842" text-anchor="middle" class="col-purple">2</text>
-  <text x="836" y="842" text-anchor="end" class="col-date">31st December 2026</text>
+  <text x="836" y="842" text-anchor="end" class="col-date">21st December 2026</text>
   </g>
   <line x1="24" y1="857.5" x2="836" y2="857.5" stroke="#21262d"/>
-  <g><title>Creality-SparkX-Optimizer</title>
+  <g><title>FreePDF</title>
   <rect x="24.0" y="867.5" width="20" height="20" rx="4.5" fill="#161b22" stroke="#30363d" stroke-width="1"/>
   <g transform="translate(28.0,871.5)" fill="none" stroke="#8b949e" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
     <path d="M6 1.2 10.5 3.6v4.8L6 10.8 1.5 8.4V3.6L6 1.2Z"/>
     <path d="M1.5 3.6 6 6l4.5-2.4M6 6v4.8"/>
   </g>
-  <text x="52" y="882" class="repo-name">Creality-SparkX-Optimizer</text>
+  <text x="52" y="882" class="repo-name">FreePDF</text>
   <rect x="234" y="873.5" width="64" height="8" rx="4" fill="#21262d"/>
-  <rect x="234" y="873.5" width="22" height="8" rx="4" fill="url(#greenGrad)"/>
-  <text x="367" y="882" text-anchor="middle" class="col-green">12</text>
-  <text x="469" y="882" text-anchor="middle" class="col-cyan">113</text>
-  <text x="562" y="882" text-anchor="middle" class="col-blue">55</text>
+  <rect x="234" y="873.5" width="23" height="8" rx="4" fill="url(#greenGrad)"/>
+  <text x="367" y="882" text-anchor="middle" class="col-green">14</text>
+  <text x="469" y="882" text-anchor="middle" class="col-cyan">39</text>
+  <text x="562" y="882" text-anchor="middle" class="col-blue">25</text>
   <text x="658" y="882" text-anchor="middle" class="col-purple">2</text>
-  <text x="836" y="882" text-anchor="end" class="col-date">10th November 2026</text>
+  <text x="836" y="882" text-anchor="end" class="col-date">31st December 2026</text>
   </g>
   <line x1="24" y1="897.5" x2="836" y2="897.5" stroke="#21262d"/>
-  <g><title>Fast-SystemEqualizer</title>
+  <g><title>Creality-SparkX-Optimizer</title>
   <rect x="24.0" y="907.5" width="20" height="20" rx="4.5" fill="#161b22" stroke="#30363d" stroke-width="1"/>
   <g transform="translate(28.0,911.5)" fill="none" stroke="#8b949e" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
     <path d="M6 1.2 10.5 3.6v4.8L6 10.8 1.5 8.4V3.6L6 1.2Z"/>
     <path d="M1.5 3.6 6 6l4.5-2.4M6 6v4.8"/>
   </g>
-  <text x="52" y="922" class="repo-name">Fast-SystemEqualizer</text>
+  <text x="52" y="922" class="repo-name">Creality-SparkX-Optimizer</text>
   <rect x="234" y="913.5" width="64" height="8" rx="4" fill="#21262d"/>
-  <rect x="234" y="913.5" width="20" height="8" rx="4" fill="url(#greenGrad)"/>
-  <text x="367" y="922" text-anchor="middle" class="col-green">10</text>
-  <text x="469" y="922" text-anchor="middle" class="col-cyan">66</text>
-  <text x="562" y="922" text-anchor="middle" class="col-blue">33</text>
-  <text x="658" y="922" text-anchor="middle" class="col-purple">1</text>
-  <text x="836" y="922" text-anchor="end" class="col-date">8th September 2026</text>
+  <rect x="234" y="913.5" width="22" height="8" rx="4" fill="url(#greenGrad)"/>
+  <text x="367" y="922" text-anchor="middle" class="col-green">12</text>
+  <text x="469" y="922" text-anchor="middle" class="col-cyan">113</text>
+  <text x="562" y="922" text-anchor="middle" class="col-blue">55</text>
+  <text x="658" y="922" text-anchor="middle" class="col-purple">2</text>
+  <text x="836" y="922" text-anchor="end" class="col-date">10th November 2026</text>
   </g>
 
-  <text x="24" y="961" class="footnote">18 apps · 2,533 release downloads · Log scale</text>
-  <text x="836" y="961" text-anchor="end" class="footnote">Updated 1st January 2027 · 13:42 GMT+1</text>
+  <text x="24" y="961" class="footnote">18 apps · 2,636 release downloads · Log scale</text>
+  <text x="836" y="961" text-anchor="end" class="footnote">Updated 1st January 2027 · 15:42 GMT+1</text>
 </svg>
