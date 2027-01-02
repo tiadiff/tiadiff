@@ -57,7 +57,7 @@
     <path d="M6 1.75v6.25M3.5 5.6 6 8.1l2.5-2.5M2 10.25h8"/>
   </g>
   <text x="55" y="98" class="tile-label">Release Downloads</text>
-  <text x="38" y="125" class="tile-value" fill="#3fb950">3,140</text>
+  <text x="38" y="125" class="tile-value" fill="#3fb950">3,223</text>
   <text x="38" y="142" class="tile-sub">28 repos with downloads</text>
   <rect x="230" y="62" width="194" height="90" rx="9" fill="#161b22" stroke="#30363d" stroke-width="1"/>
   <rect x="244" y="74" width="22" height="3" rx="1.5" fill="#58a6ff"/>
@@ -86,7 +86,7 @@
     <path d="m6 1.4 1.35 2.75 3.05.45-2.2 2.15.52 3.05L6 8.35 3.28 9.8l.52-3.05-2.2-2.15 3.05-.45L6 1.4Z"/>
   </g>
   <text x="673" y="98" class="tile-label">Stars</text>
-  <text x="656" y="125" class="tile-value" fill="#d29922">99</text>
+  <text x="656" y="125" class="tile-value" fill="#d29922">106</text>
   <text x="656" y="142" class="tile-sub">Across 38 public repos</text>
 
   <line x1="24" y1="168" x2="836" y2="168" stroke="#21262d" stroke-width="1"/>
@@ -129,7 +129,7 @@
   <text x="52" y="242" class="repo-name">librecodecs-HEVC_HEIC_AV1…</text>
   <rect x="234" y="233.5" width="64" height="8" rx="4" fill="#21262d"/>
   <rect x="234" y="233.5" width="64" height="8" rx="4" fill="url(#greenGrad)"/>
-  <text x="367" y="242" text-anchor="middle" class="col-green">2,444</text>
+  <text x="367" y="242" text-anchor="middle" class="col-green">2,526</text>
   <text x="469" y="242" text-anchor="middle" class="col-cyan">1,757</text>
   <text x="562" y="242" text-anchor="middle" class="col-blue">390</text>
   <text x="658" y="242" text-anchor="middle" class="col-purple">3</text>
@@ -175,7 +175,7 @@
   </g>
   <text x="52" y="362" class="repo-name">FrameInterpolation-macOS</text>
   <rect x="234" y="353.5" width="64" height="8" rx="4" fill="#21262d"/>
-  <rect x="234" y="353.5" width="33" height="8" rx="4" fill="url(#greenGrad)"/>
+  <rect x="234" y="353.5" width="32" height="8" rx="4" fill="url(#greenGrad)"/>
   <text x="367" y="362" text-anchor="middle" class="col-green">52</text>
   <text x="469" y="362" text-anchor="middle" class="col-cyan">22</text>
   <text x="562" y="362" text-anchor="middle" class="col-blue">16</text>
@@ -190,7 +190,7 @@
   <text x="52" y="402" class="repo-name">DesktopStreamer</text>
   <rect x="234" y="393.5" width="64" height="8" rx="4" fill="#21262d"/>
   <rect x="234" y="393.5" width="32" height="8" rx="4" fill="url(#greenGrad)"/>
-  <text x="367" y="402" text-anchor="middle" class="col-green">47</text>
+  <text x="367" y="402" text-anchor="middle" class="col-green">48</text>
   <text x="469" y="402" text-anchor="middle" class="col-cyan">70</text>
   <text x="562" y="402" text-anchor="middle" class="col-blue">34</text>
   <text x="658" y="402" text-anchor="middle" class="col-purple">2</text>
@@ -327,7 +327,7 @@
   </g>
   <text x="52" y="762" class="repo-name">Fast-SystemEqualizer</text>
   <rect x="234" y="753.5" width="64" height="8" rx="4" fill="#21262d"/>
-  <rect x="234" y="753.5" width="25" height="8" rx="4" fill="url(#greenGrad)"/>
+  <rect x="234" y="753.5" width="24" height="8" rx="4" fill="url(#greenGrad)"/>
   <text x="367" y="762" text-anchor="middle" class="col-green">19</text>
   <text x="469" y="762" text-anchor="middle" class="col-cyan">66</text>
   <text x="562" y="762" text-anchor="middle" class="col-blue">33</text>
@@ -397,6 +397,6 @@
   <text x="836" y="922" text-anchor="end" class="col-date">10th November 2026</text>
   </g>
 
-  <text x="24" y="961" class="footnote">18 apps · 3,082 release downloads · Log scale</text>
-  <text x="836" y="961" text-anchor="end" class="footnote">Updated 1st January 2027 · 23:42 GMT+1</text>
+  <text x="24" y="961" class="footnote">18 apps · 3,165 release downloads · Log scale</text>
+  <text x="836" y="961" text-anchor="end" class="footnote">Updated 2nd January 2027 · 01:42 GMT+1</text>
 </svg>
