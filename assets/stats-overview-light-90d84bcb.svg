@@ -57,7 +57,7 @@
     <path d="M6 1.75v6.25M3.5 5.6 6 8.1l2.5-2.5M2 10.25h8"/>
   </g>
   <text x="55" y="98" class="tile-label">Release Downloads</text>
-  <text x="38" y="125" class="tile-value" fill="#1a7f37">3,643</text>
+  <text x="38" y="125" class="tile-value" fill="#1a7f37">3,767</text>
   <text x="38" y="142" class="tile-sub">28 repos with downloads</text>
   <rect x="230" y="62" width="194" height="90" rx="9" fill="#f6f8fa" stroke="#d8dee4" stroke-width="1"/>
   <rect x="244" y="74" width="22" height="3" rx="1.5" fill="#0969da"/>
@@ -86,7 +86,7 @@
     <path d="m6 1.4 1.35 2.75 3.05.45-2.2 2.15.52 3.05L6 8.35 3.28 9.8l.52-3.05-2.2-2.15 3.05-.45L6 1.4Z"/>
   </g>
   <text x="673" y="98" class="tile-label">Stars</text>
-  <text x="656" y="125" class="tile-value" fill="#9a6700">130</text>
+  <text x="656" y="125" class="tile-value" fill="#9a6700">136</text>
   <text x="656" y="142" class="tile-sub">Across 38 public repos</text>
 
   <line x1="24" y1="168" x2="836" y2="168" stroke="#e5e9ee" stroke-width="1"/>
@@ -129,7 +129,7 @@
   <text x="52" y="242" class="repo-name">librecodecs-HEVC_HEIC_AV1…</text>
   <rect x="234" y="233.5" width="64" height="8" rx="4" fill="#eaeef2"/>
   <rect x="234" y="233.5" width="64" height="8" rx="4" fill="url(#greenGrad)"/>
-  <text x="367" y="242" text-anchor="middle" class="col-green">2,920</text>
+  <text x="367" y="242" text-anchor="middle" class="col-green">3,044</text>
   <text x="469" y="242" text-anchor="middle" class="col-cyan">2,216</text>
   <text x="562" y="242" text-anchor="middle" class="col-blue">509</text>
   <text x="658" y="242" text-anchor="middle" class="col-purple">3</text>
@@ -235,7 +235,7 @@
   <rect x="24.25" y="507.75" width="19.5" height="19.5" rx="4.25" fill="none" stroke="#d8dee4" stroke-width="0.6" opacity="0.7"/>
   <text x="52" y="522" class="repo-name">Creality-SparkX-CronoPrint</text>
   <rect x="234" y="513.5" width="64" height="8" rx="4" fill="#eaeef2"/>
-  <rect x="234" y="513.5" width="29" height="8" rx="4" fill="url(#greenGrad)"/>
+  <rect x="234" y="513.5" width="28" height="8" rx="4" fill="url(#greenGrad)"/>
   <text x="367" y="522" text-anchor="middle" class="col-green">34</text>
   <text x="469" y="522" text-anchor="middle" class="col-cyan">264</text>
   <text x="562" y="522" text-anchor="middle" class="col-blue">75</text>
@@ -389,7 +389,7 @@
   </g>
   <text x="52" y="922" class="repo-name">Creality-SparkX-Optimizer</text>
   <rect x="234" y="913.5" width="64" height="8" rx="4" fill="#eaeef2"/>
-  <rect x="234" y="913.5" width="21" height="8" rx="4" fill="url(#greenGrad)"/>
+  <rect x="234" y="913.5" width="20" height="8" rx="4" fill="url(#greenGrad)"/>
   <text x="367" y="922" text-anchor="middle" class="col-green">12</text>
   <text x="469" y="922" text-anchor="middle" class="col-cyan">113</text>
   <text x="562" y="922" text-anchor="middle" class="col-blue">55</text>
@@ -397,6 +397,6 @@
   <text x="836" y="922" text-anchor="end" class="col-date">10th November 2026</text>
   </g>
 
-  <text x="24" y="961" class="footnote">18 apps · 3,584 release downloads · Log scale</text>
-  <text x="836" y="961" text-anchor="end" class="footnote">Updated 2nd January 2027 · 09:42 GMT+1</text>
+  <text x="24" y="961" class="footnote">18 apps · 3,708 release downloads · Log scale</text>
+  <text x="836" y="961" text-anchor="end" class="footnote">Updated 2nd January 2027 · 11:42 GMT+1</text>
 </svg>
