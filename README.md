@@ -1,7 +1,7 @@
 <!-- STATS:START -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-overview-dark-eab03ad6.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/stats-overview-light-eab03ad6.svg">
-  <img alt="Public release downloads, Git clones, page views and stars. Featured apps list clones and unique cloners over 14 days." src="./assets/stats-overview-light-eab03ad6.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-overview-dark-60f03d5e.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/stats-overview-light-60f03d5e.svg">
+  <img alt="Public release downloads, Git clones, page views and stars. Featured apps list clones and unique cloners over 14 days." src="./assets/stats-overview-light-60f03d5e.svg" width="100%">
 </picture>
 <!-- STATS:END -->

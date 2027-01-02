@@ -6,17 +6,17 @@
     "victory-nvidia-lowstutter"
   ],
   "tracking_since": "2026-12-12",
-  "last_updated": "2027-01-02T04:42:16Z",
+  "last_updated": "2027-01-02T06:42:19Z",
   "summary": {
     "public_repos": 38,
-    "total_clones": 6088,
-    "clones_14d": 6008,
-    "total_unique_cloners": 2401,
-    "unique_cloners_14d": 2077,
-    "total_views": 994,
-    "views_14d": 960,
-    "release_downloads": 3431,
-    "stars": 119,
+    "total_clones": 6743,
+    "clones_14d": 6654,
+    "total_unique_cloners": 2664,
+    "unique_cloners_14d": 2286,
+    "total_views": 1580,
+    "views_14d": 1541,
+    "release_downloads": 3521,
+    "stars": 126,
     "forks": 4,
     "private_repos": 57
   },
@@ -94,7 +94,7 @@
       "stars": 0,
       "forks": 0,
       "releases_count": 1,
-      "release_downloads": 29,
+      "release_downloads": 31,
       "latest_release_at": "2026-12-28T15:40:04Z",
       "last_14d": {
         "clones": 69,
@@ -219,13 +219,13 @@
       "release_downloads": 0,
       "latest_release_at": null,
       "last_14d": {
-        "clones": 57,
-        "unique_cloners": 41,
+        "clones": 65,
+        "unique_cloners": 48,
         "views": 4
       },
       "totals": {
-        "clones": 57,
-        "unique_cloners": 41,
+        "clones": 65,
+        "unique_cloners": 49,
         "views": 4
       },
       "clones_daily": {
@@ -236,6 +236,10 @@
         "2026-12-31": {
           "count": 22,
           "uniques": 15
+        },
+        "2027-01-01": {
+          "count": 8,
+          "uniques": 8
         }
       },
       "views_daily": {
@@ -365,13 +369,13 @@
       "release_downloads": 29,
       "latest_release_at": "2026-12-24T02:48:37Z",
       "last_14d": {
-        "clones": 228,
-        "unique_cloners": 101,
+        "clones": 237,
+        "unique_cloners": 105,
         "views": 0
       },
       "totals": {
-        "clones": 230,
-        "unique_cloners": 120,
+        "clones": 239,
+        "unique_cloners": 125,
         "views": 1
       },
       "clones_daily": {
@@ -430,6 +434,10 @@
         "2026-12-31": {
           "count": 49,
           "uniques": 16
+        },
+        "2027-01-01": {
+          "count": 9,
+          "uniques": 5
         }
       },
       "views_daily": {
@@ -450,13 +458,13 @@
       "release_downloads": 34,
       "latest_release_at": "2026-12-23T10:43:17Z",
       "last_14d": {
-        "clones": 255,
-        "unique_cloners": 71,
+        "clones": 264,
+        "unique_cloners": 75,
         "views": 3
       },
       "totals": {
-        "clones": 256,
-        "unique_cloners": 86,
+        "clones": 265,
+        "unique_cloners": 91,
         "views": 3
       },
       "clones_daily": {
@@ -515,6 +523,10 @@
         "2026-12-31": {
           "count": 132,
           "uniques": 14
+        },
+        "2027-01-01": {
+          "count": 9,
+          "uniques": 5
         }
       },
       "views_daily": {
@@ -611,14 +623,14 @@
       "release_downloads": 24,
       "latest_release_at": "2026-12-29T20:00:30Z",
       "last_14d": {
-        "clones": 765,
-        "unique_cloners": 85,
-        "views": 10
+        "clones": 802,
+        "unique_cloners": 103,
+        "views": 12
       },
       "totals": {
-        "clones": 766,
-        "unique_cloners": 97,
-        "views": 10
+        "clones": 804,
+        "unique_cloners": 119,
+        "views": 12
       },
       "clones_daily": {
         "2026-12-12": {
@@ -672,6 +684,10 @@
         "2026-12-31": {
           "count": 502,
           "uniques": 22
+        },
+        "2027-01-01": {
+          "count": 38,
+          "uniques": 22
         }
       },
       "views_daily": {
@@ -694,6 +710,10 @@
         "2026-12-31": {
           "count": 3,
           "uniques": 2
+        },
+        "2027-01-01": {
+          "count": 2,
+          "uniques": 1
         }
       }
     },
@@ -854,7 +874,7 @@
       "stars": 0,
       "forks": 0,
       "releases_count": 3,
-      "release_downloads": 39,
+      "release_downloads": 41,
       "latest_release_at": "2027-01-01T12:40:08Z",
       "last_14d": {
         "clones": 55,
@@ -931,17 +951,17 @@
       "stars": 0,
       "forks": 0,
       "releases_count": 2,
-      "release_downloads": 48,
+      "release_downloads": 57,
       "latest_release_at": "2026-12-30T11:19:13Z",
       "last_14d": {
-        "clones": 70,
-        "unique_cloners": 34,
-        "views": 11
+        "clones": 91,
+        "unique_cloners": 45,
+        "views": 12
       },
       "totals": {
-        "clones": 73,
-        "unique_cloners": 40,
-        "views": 29
+        "clones": 94,
+        "unique_cloners": 53,
+        "views": 30
       },
       "clones_daily": {
         "2026-12-12": {
@@ -983,6 +1003,10 @@
         "2026-12-31": {
           "count": 16,
           "uniques": 8
+        },
+        "2027-01-01": {
+          "count": 21,
+          "uniques": 13
         }
       },
       "views_daily": {
@@ -1021,6 +1045,10 @@
         "2026-12-30": {
           "count": 4,
           "uniques": 4
+        },
+        "2027-01-01": {
+          "count": 1,
+          "uniques": 1
         }
       }
     },
@@ -1035,13 +1063,13 @@
       "release_downloads": 9,
       "latest_release_at": "2026-08-04T16:18:18Z",
       "last_14d": {
-        "clones": 48,
-        "unique_cloners": 31,
+        "clones": 51,
+        "unique_cloners": 32,
         "views": 1
       },
       "totals": {
-        "clones": 50,
-        "unique_cloners": 35,
+        "clones": 54,
+        "unique_cloners": 37,
         "views": 1
       },
       "clones_daily": {
@@ -1088,6 +1116,10 @@
         "2026-12-31": {
           "count": 4,
           "uniques": 4
+        },
+        "2027-01-01": {
+          "count": 4,
+          "uniques": 2
         }
       },
       "views_daily": {
@@ -1108,13 +1140,13 @@
       "release_downloads": 19,
       "latest_release_at": "2027-01-01T13:12:34Z",
       "last_14d": {
-        "clones": 66,
-        "unique_cloners": 33,
+        "clones": 97,
+        "unique_cloners": 46,
         "views": 3
       },
       "totals": {
-        "clones": 68,
-        "unique_cloners": 39,
+        "clones": 99,
+        "unique_cloners": 56,
         "views": 3
       },
       "clones_daily": {
@@ -1153,6 +1185,10 @@
         "2026-12-31": {
           "count": 2,
           "uniques": 2
+        },
+        "2027-01-01": {
+          "count": 31,
+          "uniques": 17
         }
       },
       "views_daily": {
@@ -1327,13 +1363,13 @@
       "release_downloads": 11,
       "latest_release_at": "2026-10-10T10:08:30Z",
       "last_14d": {
-        "clones": 37,
-        "unique_cloners": 27,
+        "clones": 45,
+        "unique_cloners": 32,
         "views": 8
       },
       "totals": {
-        "clones": 42,
-        "unique_cloners": 32,
+        "clones": 50,
+        "unique_cloners": 37,
         "views": 9
       },
       "clones_daily": {
@@ -1384,6 +1420,10 @@
         "2026-12-31": {
           "count": 4,
           "uniques": 4
+        },
+        "2027-01-01": {
+          "count": 8,
+          "uniques": 5
         }
       },
       "views_daily": {
@@ -1412,13 +1452,13 @@
       "release_downloads": 113,
       "latest_release_at": "2026-12-30T08:51:27Z",
       "last_14d": {
-        "clones": 415,
-        "unique_cloners": 152,
-        "views": 8
+        "clones": 439,
+        "unique_cloners": 160,
+        "views": 6
       },
       "totals": {
-        "clones": 417,
-        "unique_cloners": 169,
+        "clones": 442,
+        "unique_cloners": 178,
         "views": 8
       },
       "clones_daily": {
@@ -1473,6 +1513,10 @@
         "2026-12-31": {
           "count": 22,
           "uniques": 17
+        },
+        "2027-01-01": {
+          "count": 25,
+          "uniques": 9
         }
       },
       "views_daily": {
@@ -1505,14 +1549,14 @@
       "release_downloads": 17,
       "latest_release_at": "2026-04-09T12:22:34Z",
       "last_14d": {
-        "clones": 72,
-        "unique_cloners": 46,
-        "views": 4
-      },
-      "totals": {
-        "clones": 77,
+        "clones": 85,
         "unique_cloners": 53,
         "views": 5
+      },
+      "totals": {
+        "clones": 91,
+        "unique_cloners": 62,
+        "views": 6
       },
       "clones_daily": {
         "2026-12-12": {
@@ -1566,6 +1610,10 @@
         "2026-12-31": {
           "count": 5,
           "uniques": 5
+        },
+        "2027-01-01": {
+          "count": 14,
+          "uniques": 9
         }
       },
       "views_daily": {
@@ -1576,6 +1624,10 @@
         "2026-12-19": {
           "count": 4,
           "uniques": 2
+        },
+        "2027-01-01": {
+          "count": 1,
+          "uniques": 1
         }
       }
     },
@@ -1590,14 +1642,14 @@
       "release_downloads": 2,
       "latest_release_at": "2026-09-25T09:03:41Z",
       "last_14d": {
-        "clones": 61,
-        "unique_cloners": 31,
-        "views": 1
+        "clones": 63,
+        "unique_cloners": 32,
+        "views": 3
       },
       "totals": {
-        "clones": 63,
-        "unique_cloners": 38,
-        "views": 4
+        "clones": 65,
+        "unique_cloners": 39,
+        "views": 6
       },
       "clones_daily": {
         "2026-12-16": {
@@ -1643,6 +1695,10 @@
         "2026-12-31": {
           "count": 1,
           "uniques": 1
+        },
+        "2027-01-01": {
+          "count": 2,
+          "uniques": 1
         }
       },
       "views_daily": {
@@ -1656,6 +1712,10 @@
         },
         "2026-12-27": {
           "count": 1,
+          "uniques": 1
+        },
+        "2027-01-01": {
+          "count": 2,
           "uniques": 1
         }
       }
@@ -1730,20 +1790,20 @@
       "language": "C++",
       "fork": false,
       "archived": false,
-      "stars": 100,
+      "stars": 107,
       "forks": 2,
       "releases_count": 3,
-      "release_downloads": 2729,
+      "release_downloads": 2806,
       "latest_release_at": "2026-12-29T19:06:03Z",
       "last_14d": {
-        "clones": 1757,
-        "unique_cloners": 390,
-        "views": 812
+        "clones": 2216,
+        "unique_cloners": 509,
+        "views": 1390
       },
       "totals": {
-        "clones": 1757,
-        "unique_cloners": 469,
-        "views": 812
+        "clones": 2216,
+        "unique_cloners": 620,
+        "views": 1390
       },
       "clones_daily": {
         "2026-12-23": {
@@ -1781,6 +1841,10 @@
         "2026-12-31": {
           "count": 372,
           "uniques": 107
+        },
+        "2027-01-01": {
+          "count": 459,
+          "uniques": 151
         }
       },
       "views_daily": {
@@ -1807,6 +1871,10 @@
         "2026-12-31": {
           "count": 369,
           "uniques": 174
+        },
+        "2027-01-01": {
+          "count": 578,
+          "uniques": 263
         }
       }
     },
@@ -1821,13 +1889,13 @@
       "release_downloads": 0,
       "latest_release_at": null,
       "last_14d": {
-        "clones": 28,
-        "unique_cloners": 20,
+        "clones": 32,
+        "unique_cloners": 22,
         "views": 1
       },
       "totals": {
-        "clones": 31,
-        "unique_cloners": 24,
+        "clones": 36,
+        "unique_cloners": 27,
         "views": 1
       },
       "clones_daily": {
@@ -1870,6 +1938,10 @@
         "2026-12-31": {
           "count": 2,
           "uniques": 2
+        },
+        "2027-01-01": {
+          "count": 5,
+          "uniques": 3
         }
       },
       "views_daily": {
@@ -1890,14 +1962,14 @@
       "release_downloads": 100,
       "latest_release_at": "2026-02-04T22:19:03Z",
       "last_14d": {
-        "clones": 78,
-        "unique_cloners": 46,
-        "views": 31
+        "clones": 87,
+        "unique_cloners": 50,
+        "views": 30
       },
       "totals": {
-        "clones": 83,
-        "unique_cloners": 52,
-        "views": 37
+        "clones": 93,
+        "unique_cloners": 57,
+        "views": 39
       },
       "clones_daily": {
         "2026-12-14": {
@@ -1951,6 +2023,10 @@
         "2026-12-31": {
           "count": 9,
           "uniques": 7
+        },
+        "2027-01-01": {
+          "count": 10,
+          "uniques": 5
         }
       },
       "views_daily": {
@@ -2021,6 +2097,10 @@
         "2026-12-31": {
           "count": 7,
           "uniques": 4
+        },
+        "2027-01-01": {
+          "count": 2,
+          "uniques": 2
         }
       }
     },
@@ -2116,13 +2196,13 @@
       "release_downloads": 0,
       "latest_release_at": "2026-02-05T02:19:11Z",
       "last_14d": {
-        "clones": 29,
-        "unique_cloners": 21,
+        "clones": 30,
+        "unique_cloners": 22,
         "views": 5
       },
       "totals": {
-        "clones": 32,
-        "unique_cloners": 24,
+        "clones": 34,
+        "unique_cloners": 26,
         "views": 5
       },
       "clones_daily": {
@@ -2165,6 +2245,10 @@
         "2026-12-31": {
           "count": 3,
           "uniques": 3
+        },
+        "2027-01-01": {
+          "count": 2,
+          "uniques": 2
         }
       },
       "views_daily": {
@@ -2540,13 +2624,13 @@
       "release_downloads": 3,
       "latest_release_at": "2026-12-28T15:17:21Z",
       "last_14d": {
-        "clones": 78,
-        "unique_cloners": 34,
+        "clones": 81,
+        "unique_cloners": 35,
         "views": 0
       },
       "totals": {
-        "clones": 84,
-        "unique_cloners": 44,
+        "clones": 88,
+        "unique_cloners": 46,
         "views": 0
       },
       "clones_daily": {
@@ -2581,6 +2665,10 @@
         "2026-12-30": {
           "count": 5,
           "uniques": 3
+        },
+        "2027-01-01": {
+          "count": 4,
+          "uniques": 2
         }
       },
       "views_daily": {}
@@ -2628,13 +2716,13 @@
       "release_downloads": 0,
       "latest_release_at": null,
       "last_14d": {
-        "clones": 20,
-        "unique_cloners": 12,
+        "clones": 21,
+        "unique_cloners": 13,
         "views": 0
       },
       "totals": {
-        "clones": 20,
-        "unique_cloners": 12,
+        "clones": 21,
+        "unique_cloners": 13,
         "views": 0
       },
       "clones_daily": {
@@ -2645,6 +2733,10 @@
         "2026-12-31": {
           "count": 3,
           "uniques": 3
+        },
+        "2027-01-01": {
+          "count": 1,
+          "uniques": 1
         }
       },
       "views_daily": {}
@@ -2660,13 +2752,13 @@
       "release_downloads": 0,
       "latest_release_at": null,
       "last_14d": {
-        "clones": 36,
-        "unique_cloners": 23,
+        "clones": 40,
+        "unique_cloners": 25,
         "views": 0
       },
       "totals": {
-        "clones": 37,
-        "unique_cloners": 25,
+        "clones": 42,
+        "unique_cloners": 28,
         "views": 0
       },
       "clones_daily": {
@@ -2701,6 +2793,10 @@
         "2026-12-31": {
           "count": 4,
           "uniques": 4
+        },
+        "2027-01-01": {
+          "count": 5,
+          "uniques": 3
         }
       },
       "views_daily": {}
